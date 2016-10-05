@@ -145,10 +145,14 @@ Nmatrix uses flat array for n-dimensional matrices which would be taken care of 
 
 
 ### RAM Usage and Benchmarks
+
+Sample code used for benchmarking can be found here: 
+ https://github.com/prasunanand/ArrayFire-rb-benchmark
+
 RAM consumed is upto 3GB RAM for 1e7 elements for both Ruby/JRuby. We ran some benchmark tests on arrays and it was the fastest of all.
 
 ### Addition
-Log graph(to be changed)
+
 
 ### Matrix Multiplication
 
