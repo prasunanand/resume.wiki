@@ -170,3 +170,5 @@ I would be mentored by Pjotr Prins, Naoki Nishida and Charles Nutter.
 * Naoki Nishida: domitry@gmail.com
 * Charles Nutter: headius@headius.com
 
+# Future Work
+After the grant period I intend to add more functionalities to ArrayFire gem by adding wrappers for Signal Processing and Statistics. In future, Ruby will have its own rich machine-learning library like sci-kit learn. ArrayFire gem would definitely add a lot to improving the performance of these libraries.
