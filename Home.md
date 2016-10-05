@@ -21,8 +21,8 @@ Previously, I have contributed to Jquery Foundation and BioJavascript.
 
 Gems Published
 Mitab Parser : A ruby parser for MITab file format.  
-Repo: 
-Gem link: https://rubygems.org/gems/mitab
+* Repo: https://github.com/prasunanand/mitab
+* Gem link: https://rubygems.org/gems/mitab
 
 # Project Title
 
@@ -105,8 +105,6 @@ Place ‘libaf.so’, ‘libafcpu.so’, ‘libafcuda.so’ ,‘libopencl.so’ 
 
 ```ruby
 require ‘arrayfire.so’
-
-<Add code sample>
 ```
 
 ### JRuby implementation
@@ -119,9 +117,6 @@ Arrayfire-java wrapper for matrix-multiplication has already been built. Current
 Place ‘libaf.so’ in the Load path.
 
 ```ruby
-require ‘arrayfire.jar’
-
-<Add code sample>
 require ‘ext/vendor/ArrayFire.jar
 class Af_Array
   attr_accessor :dims, :elements
