@@ -162,11 +162,12 @@ Arrayfire gem with complete support for arrays and matrices will be released.
 NMatrix gem with backend support for opencl.
 
 ## Mentorship
-I would be mentored by Pjotr Prins, Naoki Nishida and Charles Nutter.
+I would be mentored by Pjotr Prins, John Woods, Naoki Nishida and Charles Nutter.
 
 ###Contacts: 
 
 * Pjotr Prins: pjotr2016@thebird.nl
+* John Woods: john.o.woods@gmail.com
 * Naoki Nishida: domitry@gmail.com
 * Charles Nutter: headius@headius.com
 
