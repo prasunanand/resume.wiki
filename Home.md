@@ -2,7 +2,7 @@
 
 Name: Prasun Anand
 
-Email:
+Email: prasunanand.bitsp@gmail.com
 
 Contact:
 
@@ -175,7 +175,7 @@ require 'arrayfire'
 
 # Initialization
 a= Af_Array.identity(3,3)
-pp a 
+pp a
 # prints =>
 # [
 #   [ 1 , 0 , 0 ]
@@ -195,7 +195,7 @@ puts a.det
 
 # Addition of matrix
 b = a + a
-pp b 
+pp b
 # prints =>
 # [
 #   [ 2 , 0 , 0 ]
@@ -291,6 +291,11 @@ plots which can be found here:
 
  https://github.com/prasunanand/ArrayFire-rb-benchmark
 
+Matrix addition and Matrix multiplication have been benchmarked using
+Ruby code on JVM. I was not able to benchmark determinant and lu decomposition
+using Ruby code. So, these functionalities are benchmarked using
+ArrayFire-python.
+
 RAM consumed is up to 3GB RAM for 1e7 elements for both Ruby/JRuby. We
 ran some benchmark tests on arrays and it was the fastest of all.
 
@@ -309,6 +314,10 @@ ran some benchmark tests on arrays and it was the fastest of all.
 ## Matrix LU Decomposition
 
 ![Alt LU Decomposition](./img/lud.png?raw=true "Fig.4. LU Decomposition")
+
+** Result **
+
+ArrayFire is incredibly faster than NMatrix using different backends.
 
 # Project Deliverable
 
