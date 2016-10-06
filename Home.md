@@ -2,42 +2,83 @@
 
 Name: Prasun Anand
 
-Email: 
+Email:
 
-Contact: 
+Contact:
 
 Twitter: prasun_anand
 
 Github: prasunanand
 
-Blog: http://www.prasunanand.com
+Blog: http://www.prasunanand.com/
 
 # Biography
-I am a fourth-year student at BITS Pilani KK Birla Goa Campus, Goa, India pursuing a dual degree in M.Sc. in Biological Sciences and B.E. in Chemical Engineering.
 
-I worked with Ruby Science Foundation on the project “Port NMatrix to JRuby” for GSoC 2016. I successfully ported the SciRuby gems ‘nmatrix’ and ‘mixed_models’. The project report can be found here.
+This summer for the [SciRuby Foundation](http://sciruby.org) Google
+Summer of Code 2016 program I ported the [nmatrix](https://github.com/SciRuby/nmatrix) and
+[mixed_model](https://github.com/agisga/mixed_models) gems and to JRuby with interesting
+[performance results](http://www.prasunanand.com/jruby/2016/08/22/gsoc16-project-report-port-nmatrix-to-jruby.html).
+The project can be found [here](https://summerofcode.withgoogle.com/projects/#5746258761220096) and
+will be added to SciRuby main line shortly.
 
-Previously, I have contributed to Jquery Foundation and BioJavascript.
+Before GSoC I had little experience with Ruby, in earlier days I have
+contributed to Javascript projects, and I have come to love
+programming in Ruby and still learn new things.
 
-Gems Published
-Mitab Parser : A ruby parser for MITab file format.  
-* Repo: https://github.com/prasunanand/mitab
-* Gem link: https://rubygems.org/gems/mitab
+Currently I am a final-year student at BITS Pilani KK Birla Goa Campus, Goa,
+India pursuing a dual degree in M.Sc. in Biological Sciences and
+B.E. in Chemical Engineering. Over the period I can work on this
+project close to full time because I will combine it with a study
+subject which will result in a Ruby gem targeted at analysis of EEG data.
 
 # Project Title
 
-High Performance Computing on Ruby/JRuby
+Transparent GPU-computing for Ruby and JRuby
 
 # Project Details
 
 ## Brief Background
 
-This project aims to harness the power of parallel computing provided by GPUs in a Ruby environment.
-I would like to bring OpenCL to Ruby/JRuby by creating an ArrayFire gem and OpenCL backend for NMatrix using ArrayFire. The ArrayFire gem would be supported on JRuby as well as MRI.  I will be exposing ArrayFire linear algebra functionality to Ruby.
+Few people realise it, but even modest computers today, including
+mobile phones, have powerful GPUs. And these GPUs can be used serially
+and in *parallel* to CPUs, potentially delivering awesome
+performance. This is how LibreOffice Calc achieved 30x-500x
+performance increases, see
+[slide 27](https://archive.fosdem.org/2014/schedule/event/calc_gpu_enabling_a_spreadsheet/attachments/slides/453/export/events/attachments/calc_gpu_enabling_a_spreadsheet/slides/453/libreoffice_gpu.pdf)
+making it faster then a reference spreadsheet.
 
-The ArrayFire accelerated computing library is a free, general-purpose, open-source library that simplifies the process of developing software that targets parallel and massively-parallel architectures including CPUs, GPUs, and other hardware acceleration devices. ArrayFire is used on devices from low-powered mobile phones to high-powered GPU-enabled supercomputers including CPUs from all major vendors (Intel, AMD, Arm), GPUs from the dominant manufacturers (NVIDIA, AMD, and Qualcomm), as well as a variety of other accelerator devices on Windows, Mac, and Linux. 
+In this project I want to make it possible to combine the beauty of
+Ruby with transparent GPU processing so that software developers can
+easily use that power when available and farm out computations
+transparently to GPU and CPU. This will work both on client computers
+and on servers that make use of TESLA's and Intel Xeon Phi solutions.
 
-Last year I worked on porting NMatrix to jruby. After the port I benchmarked the functionalities of NMatrix on MRI and JRuby(link). NMatrix-JRuby was faster for basic operations and functions. But NMatrix-MRI was faster for calculation of determinants and matrix decomposition due to the highly optimised BLAS and LAPACK. These benchmarks prove that if parallelism is properly utilized it gives the best performance.
+One problem with GPUs is that they are different across
+platforms. Recent development in libraries such as [OpenCl](https://www.khronos.org/opencl/) and
+[ArrayFire](http://arrayfire.com/) make it easier to abstract away underlying
+architecture. The ArrayFire gem will support JRuby as well as standard
+Ruby.  Initially I will be exposing ArrayFire linear algebra
+functionality to Ruby.
+
+[OpenCL](https://www.khronos.org/opencl/) is an open source low level API for sending code to GPUs
+and is now commonly available in software distributions.  The
+ArrayFire accelerated computing library is a free, general-purpose,
+open-source library that simplifies the process of developing software
+by abstracting common routines and that targets parallel and
+massively-parallel architectures including CPUs, GPUs, and other
+hardware acceleration devices. ArrayFire is used on devices from
+low-powered mobile phones to high-powered GPU-enabled supercomputers
+including CPUs from all major vendors (Intel, AMD, Arm), GPUs from the
+dominant manufacturers (NVIDIA, AMD, and Qualcomm), as well as a
+variety of other accelerator devices on Windows, Mac, and Linux. Arrayfire
+is also increasingly available in software distributions.
+
+I wrote the NMatrix port to JRuby. After the port I benchmarked the
+functionalities of NMatrix on MRI and JRuby(http://www.prasunanand.com/jruby/2016/08/22/gsoc16-project-report-port-nmatrix-to-jruby.html). NMatrix-JRuby was
+faster for basic operations and functions. But NMatrix-MRI was faster
+for calculation of determinants and matrix decomposition due to the
+highly optimised BLAS and LAPACK libraries. These benchmarks prove
+that if parallelism is utilised it gives the best performance.
 
 Currently, the Ruby community has these projects that bind OpenCL to Ruby:
 
@@ -45,79 +86,178 @@ Currently, the Ruby community has these projects that bind OpenCL to Ruby:
 2. Barracuda: https://github.com/lsegal/barracuda
 3. sgc-ruby-cuda: https://github.com/xman/sgc-ruby-cuda
 
-Developer activity and support for these projects is mixed at best,  and they are tough to use as they involve writing kernels and require a lot of effort to be put in buffer/RAM optimization. 
+Developer activity and support for these projects is mixed at best,
+and they are tough to use as they involve writing kernels and require
+a lot of effort to be put in buffer/RAM optimisation.
 
-ArrayFire-Python, PyOpenCL and PyCUDA are competitors. ArrayFire-Python is rapidly gaining popularity due to its high-level approach, abstracting away from writing kernels and manual optimisation. PyOpenCL is difficult to use but still popular because it has been around for a long time. PyCUDA is limited to NVidia hardware.
+[ArrayFire-Python](https://github.com/arrayfire/arrayfire-python), [PyOpenCL](https://github.com/pyopencl/pyopencl) and [PyCUDA](https://github.com/inducer/pycuda) are the main
+competitors. ArrayFire-Python is rapidly gaining popularity due to its
+high-level approach, abstracting away from writing kernels and manual
+optimisation. PyOpenCL is difficult to use but still popular because
+it has been around for a long time. PyCUDA is limited to NVidia
+hardware.
 
-An ArrayFire gem would create endless possibilities for Scientific computation on Ruby. as it would bring with it the large collection of functionality that is already covered in ArrayFire: linear algebra, data science, machine learning, computer vision, computational fluid dynamics, bioinformatics, etc.
+I have started an ArrayFire gem and bindings for Ruby and JRuby. I
+think it crucial that both Rubies have access to the functionality.
+It will be suitable for any application that requires numeric
+processing.  What excites me particularly is that it will create
+endless possibilities for scientific computation. My gem will bring
+with it the large collection of functionality that is already
+addressed by ArrayFire algorithms for linear algebra, data science,
+machine learning, computer vision, computational fluid dynamics,
+bioinformatics, etc. Performance increases can already be achieved by
+simple summing and sorting of arrays.
 
-There are many libraries that support OpenCL. I prefer ArrayFire because:
+ArrayFire is a great advance over OpenCL because
 
-1. It abstracts away from the tedious tasks of writing kernels, handling memory management, and performing tuning and optimisation. 
-2. It is optimized both for Nvidia and AMD GPUs. 
-3. It has good support and a lot of community developer activity.
+1. It abstracts away from the difficult task of writing kernels for multiple architectures; handling memory management, and performing tuning and optimisation
+2. It is optimised both for common NVIDIA and AMD GPUs
+3. It has great support and a lot of community developer activity
 
-The next step then is to make the ArrayFire gem provide the  OpenCL backend for NMatrix.
+This project is about providing the next step: to make the ArrayFire
+gem provide NMatrix operations. There exists a port of ArrayFire to
+the JVM which I will use for JRuby. These bindings, however, I found
+to be incomplete, so I will need to add more bindings in this library
+too. Similar to my GSoC project I will use the
+[Ruby LMM library](https://github.com/agisga/mixed_models) to measure performance. This library contains
+a number of critical matrix operations and we can operate on different
+sized matrices in real life scenarios. The goal of the LMM developers
+is to run this software on an Intel Xeon Phi supercomputers in New
+Orleans and [Knoxville](https://www.nics.tennessee.edu/beacon), using
+my gem. While this may appear
+ambitious, it is others who will attempt to run this software. Also,
+similar to how Linux works on small and large machines, ArrayFire also
+should work on both ends of the spectrum.
 
-
-
-
-
+After developing the ArrayFire gem I hope we can generalise Ruby
+operations in other parts of Ruby libraries and give Ruby programs a
+free performance boost.
 
 
 ## Implementation Details
-I have already started working on the ruby wrapper called arrayfire-rb. 
+
+I have already started working on the ruby wrapper called arrayfire-rb.
+
 Repo link: https://github.com/arrayfire/arrayfire-rb
 
-```ruby
-def jruby?
-  /java/ === RUBY_PLATFORM
-end
-
-if jruby?
-  require_relative 'jruby/arrayfire'
-else
-  require_relative 'mri/arrayfire'
-end
-```
 
 ### Functionalities
 
-* Array: 
+* Array:
  * Build an Af_Array class and implement array operations on GPU.
  * Implement unary and binary operations on Af_array.
 
-* Blas 
+* Blas
  * matrix multiplication
 
 * Lapack
- *  determinant, 
+ *  Determinant,
  *  Transpose
  *  SVD factorization
  *  LU factorization
  *  Cholesky factorization
  *  QR factorization
- *  Random number generation
+ *  Solve
+
+*  Random
+ * Array with random elements
+
+* Utilities
+ * pretty print
+ * slicing
+ * indexing
+ * reshape
+
+**Defining arrays**
+
+```ruby
+require 'arrayfire'
+
+# Initialization
+a= Af_Array.identity(3,3)
+pp a 
+# prints =>
+# [
+#   [ 1 , 0 , 0 ]
+#   [ 0 , 1 , 0 ]
+#   [ 0 , 0 , 1 ]
+# ]
+
+#Indexing
+puts a[2,1]
+#prints =>
+# 0
+
+#LAPACK feature: determinant calculation
+puts a.det
+# prints=>
+# 1.0
+
+# Addition of matrix
+b = a + a
+pp b 
+# prints =>
+# [
+#   [ 2 , 0 , 0 ]
+#   [ 0 , 2 , 0 ]
+#   [ 0 , 0 , 2 ]
+# ]
+
+# BLAS Feature => Matrix Multiplication
+c = a.dot b
+pp c
+# prints =>
+# [
+#   [ 2 , 0 , 0 ]
+#   [ 0 , 2 , 0 ]
+#   [ 0 , 0 , 2 ]
+# ]
+
+#LAPACK feature: Solve and equation
+lhs = Af_Array.new([3,3], [ 4, 5, 2, 3, 2, 1, -5 , 2, 12 ])
+rhs = Af_Array.new([3,1], [18, 15, 19] )
+sol = lhs.solve(rhs)
+pp sol
+# prints =>
+# [
+#   [ 5 ]
+#   [-2 ]
+#   [ 4 ]
+# ]
+```
+
 
 ### Ruby implementation
 
-Place ‘libaf.so’, ‘libafcpu.so’, ‘libafcuda.so’ ,‘libopencl.so’ in the Load path
+'libaf.so', 'libafcpu.so', 'libafcuda.so' ,'libopencl.so' should be
+loadable shared libraries.
+
+ArrayFire will be loaded as a shared lib
+with
 
 ```ruby
-require ‘arrayfire.so’
+require 'arrayfire'
 ```
 
 ### JRuby implementation
 
-For jruby, I need to work on arrayfire-java and then create a wrapper for it in JRuby. 
-Arrayfire-java had no support for matrices, a month ago.
-Create JNI on arrayfire-java for matrix multiplication, determinant calculation, cholesky factorization, qr factorization, lu decomposition and solve. 
+For JRuby, I need to work on arrayfire-java and then create a wrapper
+for it in JRuby.  Arrayfire-java had no support for matrices, a month
+ago.  Create JNI on arrayfire-java for matrix multiplication,
+determinant calculation, Cholesky factorization, qr factorization, Lu
+decomposition and solve.
 
-Arrayfire-java wrapper for matrix-multiplication has already been built. Currently the java wrapper for determinant and cholesky factorization is a work in progress as there is a small bug in dimension. Repo Link: https://github.com/arrayfire/arrayfire-java
-Place ‘libaf.so’ in the Load path.
+Arrayfire-java wrapper for matrix-multiplication has already been
+built. Currently the java wrapper for determinant and Cholesky
+factorization is a work in progress as there is a small bug in
+dimension.
+
+Repo Link: https://github.com/arrayfire/arrayfire-java
+
+Place 'libaf.so' in the Load path.
 
 ```ruby
-require ‘ext/vendor/ArrayFire.jar
+require 'ext/vendor/ArrayFire.jar'
 class Af_Array
   attr_accessor :dims, :elements
   def matmul(other)
@@ -128,39 +268,75 @@ end
 
 ### Garbage Collection
 
-The major issue for large arrays would be Garbage collection since Scientific computation is RAM intensive. The NMatrix library has enough notes regarding garbage collection for large arrays when building C extension.
+The major issue for large arrays would be Garbage collection since
+Scientific computation is RAM intensive. The NMatrix library has
+enough notes regarding garbage collection for large arrays when
+building C extension.
 
-When I developed NMatrix-Jruby I learnt a lot of optimization techniques for developing a JRuby library. I shall be using java_methods for fast looping and it saves a lot of RAM.
-
+When I developed NMatrix-JRuby I learnt a lot of optimisation
+techniques for developing a JRuby library. I shall be using
+java_methods for fast looping and it saves a lot of RAM.
 
 ### NMatrix-backend
-Nmatrix uses flat array for n-dimensional matrices which would be taken care of by array class. The opencl backend will reside in nmatrix/ext/opencl directory 
 
-
+NMatrix uses flat array for n-dimensional matrices which would be
+taken care of by array class. The opencl backend will reside in
+nmatrix/ext/opencl directory
 
 
 ### RAM Usage and Benchmarks
 
-Sample code used for benchmarking can be found here: 
+I wrote the sample code used for bench marking and generating below
+plots which can be found here:
+
  https://github.com/prasunanand/ArrayFire-rb-benchmark
 
-RAM consumed is upto 3GB RAM for 1e7 elements for both Ruby/JRuby. We ran some benchmark tests on arrays and it was the fastest of all.
+RAM consumed is up to 3GB RAM for 1e7 elements for both Ruby/JRuby. We
+ran some benchmark tests on arrays and it was the fastest of all.
 
-### Addition
+### Matrix Addition
 
+![Alt Matrix Addition](./img/add.png?raw=true "Fig.1. Matrix Addition")
 
 ### Matrix Multiplication
 
-# Project Deliverables
+![Alt Matrix Multiplication](./img/matmul.png?raw=true "Fig.2. Matrix Multiplication")
+
+## Matrix determinant
+
+![Alt Matrix Determinant](./img/det.png?raw=true "Fig.3. Matrix Determinant")
+
+## Matrix LU Decomposition
+
+![Alt LU Decomposition](./img/lud.png?raw=true "Fig.4. LU Decomposition")
+
+# Project Deliverable
 
 ## Mid Term:
-Arrayfire gem with complete support for arrays and matrices will be released. 
+
+Arrayfire gem with complete support for arrays and matrices will be released.
 
 ## Final Term:
 
-NMatrix gem with backend support for opencl.
+NMatrix gem with backend support for opencl tested on LMM.
 
 ## Mentorship
-I would be mentored by Pjotr Prins, John Woods, Naoki Nishida and Charles Nutter.
+
+The following people are enthusiastic about my project and will mentor
+me:
+
+* Pjotr Prins: with Ruby since 2002, has access to TESLA's
+  and the Knoxville supercomputer and mentors students annually for the
+  SciRuby foundation
+* John Woods: rocket scientist at @Int_Machines and leader of the
+  SciRuby foundation
+* Naoki Nishida: author of interactive web based plots for Ruby
+* Charles Nutter: does headius need introduction?
+
 # Future Work
-After the grant period I intend to add more functionalities to ArrayFire gem by adding wrappers for Signal Processing and Statistics. In future, Ruby will have its own rich machine-learning library like sci-kit learn. ArrayFire gem would definitely add a lot to improving the performance of these libraries.
+
+After the grant period I intend to add more functionalities to
+ArrayFire gem by adding wrappers for Signal Processing and
+Statistics. In future, Ruby will have its own rich machine-learning
+library like sci-kit learn. ArrayFire gem would definitely add a lot
+to improving the performance of these libraries.
