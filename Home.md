@@ -168,7 +168,7 @@ Repo link: https://github.com/arrayfire/arrayfire-rb
  * indexing
  * reshape
 
-**Defining arrays**
+**Example**
 
 ```ruby
 require 'arrayfire'
@@ -236,7 +236,7 @@ ArrayFire will be loaded as a shared lib
 with
 
 ```ruby
-require 'arrayfire'
+require 'arrayfire.so'
 ```
 
 ### JRuby implementation
