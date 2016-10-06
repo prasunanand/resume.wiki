@@ -2,9 +2,9 @@
 
 Name: Prasun Anand
 
-Email: prasunanand.bitsp@gmail.com
+Email: 
 
-Contact: +919767903984
+Contact: 
 
 Twitter: prasun_anand
 
@@ -162,13 +162,5 @@ NMatrix gem with backend support for opencl.
 
 ## Mentorship
 I would be mentored by Pjotr Prins, John Woods, Naoki Nishida and Charles Nutter.
-
-###Contacts: 
-
-* Pjotr Prins: pjotr2016@thebird.nl
-* John Woods: john.o.woods@gmail.com
-* Naoki Nishida: domitry@gmail.com
-* Charles Nutter: headius@headius.com
-
 # Future Work
 After the grant period I intend to add more functionalities to ArrayFire gem by adding wrappers for Signal Processing and Statistics. In future, Ruby will have its own rich machine-learning library like sci-kit learn. ArrayFire gem would definitely add a lot to improving the performance of these libraries.
