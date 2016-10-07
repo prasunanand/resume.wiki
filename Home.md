@@ -323,6 +323,11 @@ ArrayFire is incredibly faster than NMatrix using different backends.
 
 The grant period starts from 23rd October. Before 23rd October, I will make sure that arrayfire-java wrapper has complete support for linear algebra functionalities. I have already wrapped matrix-multiplication functionality from BLAS. A few functionalities of LAPACK have been implemented but there is a bug in dimension. I am working with ArrayFire team on resolving the bug. Later, other LAPACK functionalities will be implemented.
 
+The architecture of ArrayFire gem can be divided into three components: 
+1. Ruby Frontend
+2. MRI Backend
+3. JRuby Backend
+
 The main goal of the project would be to have complete support for double data type. I will implement Complex data type if all the goals are achieved early. The architecture of the application would ensure that Complex data type can be easily be built upon it.
 
 ## Mid Term:
@@ -336,11 +341,67 @@ For the mid term review I intend to release Arrayfire gem with complete support 
 * Utilities for Af_Array
 
 **Initialization of Af_Array(1 dimension and 2 dimension/matrix)**
+MRI backend : Af_Array will use C extension to store the dimension and elements of array. Like NMatrix, C++ would be mostly used to write the Ruby backend. 
+
+If a templated global C++ function needs to be accessed from C (e.g., for either API or the Ruby interface), the following convention is utilized(*borrowed from NMatrix*):
+* The C++ function is placed in a namespace (e.g., namespace af { }) or is declared static if possible. The C function receives the prefix af_, e.g., af_multiply() (this function also happens to be static).
+* C macros are capitalized and generally have the prefix AF_, as with AF_DTYPE().
+* C functions (and macros, for consistency) are placed within extern “C” { } blocks to turn off C++ mangling.
+* C macros (in extern blocks) may represent C++ constants (which are always defined in namespace af {} or a child thereof).
+
+AF_ALLOC(type) and AF_FREE(type) would be use to manage memory.
+
+```C
+static VALUE nm_init(int argc, VALUE* argv, VALUE nm);
+
+rb_define_method(cNMatrix, "initialize", (METHOD)nm_init, -1);
+
+static VALUE nm_init(int argc, VALUE* argv, VALUE af) {
+  AF_CONSERVATIVE(af_register_value(&af));
+  AF_CONSERVATIVE(af_register_values(argv, argc));
+  
+  AFARRAY afarray;
+
+  afarray->dim = argv[0]
+  afarray-> elements = argv[1]
+  
+  AF_CONSERVATIVE(af_unregister_values(argv, argc));
+  AF_CONSERVATIVE(af_unregister_value(&af));
+
+  return afarray;
+
+  }
+```
+
+JRuby backend : 
+```ruby
+require_relative './ext/ArrayFire.jar'
+java_import 'com.arrayfire.Array'
+
+class Af_Array
+  def initialize(dims, elements)
+    @dims = dims
+    @elements = elements
+  end
+end
+```
+
+
 **Indexing and slicing of Af_Array**
+
+
 **Elementwise_operators for Af_Array**
+
+
 **BLAS functionalities for Af_Array**
+
+
 **LAPACK functionalities for Af_Array**
+
+
 **Utilities for Af_Array**
+
+
 
 ## Final Term:
 
@@ -352,8 +413,14 @@ The major goals would be:
 * Test mixed_models(LMM) gem to use NMatrix with OpenCL backend
 
 **NMatrix initialization using ArrayFire gem**
+
+
 **Modify NMatrix frontend to use OpenCL backend**
+
+
 **Test mixed_models(LMM) gem to use NMatrix with OpenCL backend**
+
+
 
 ## Optional Deliverables
 These can also be done outside the grant period:
