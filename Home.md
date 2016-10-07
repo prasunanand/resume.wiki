@@ -327,22 +327,33 @@ The main goal of the project would be to have complete support for double data t
 
 ## Mid Term:
 
-* For the mid term review I intend to release Arrayfire gem with complete support for arrays and matrices. The major goals would be:
- * Initialization of Af_Array(1 dimension and 2 dimension/matrix)
- * Indexing and slicing of Af_Array
- * Elementwise_operators for Af_Array
- * BLAS functionalities for Af_Array
- * LAPACK functionalities for Af_Array
- * Utilities for Af_Array
+For the mid term review I intend to release Arrayfire gem with complete support for arrays and matrices. The major goals would be:
+* Initialization of Af_Array(1 dimension and 2 dimension/matrix)
+* Indexing and slicing of Af_Array
+* Elementwise_operators for Af_Array
+* BLAS functionalities for Af_Array
+* LAPACK functionalities for Af_Array
+* Utilities for Af_Array
+
+**Initialization of Af_Array(1 dimension and 2 dimension/matrix)**
+**Indexing and slicing of Af_Array**
+**Elementwise_operators for Af_Array**
+**BLAS functionalities for Af_Array**
+**LAPACK functionalities for Af_Array**
+**Utilities for Af_Array**
 
 ## Final Term:
 
-* For the final term review I intend build OpenCL backend for NMatrix using ArrayFire gem and integrate it into the main codebase. Also, I will be testing mixed_models(LMM) with new NMatrix gem on Intel Xeon Phi supercomputers.
+For the final term review I intend build OpenCL backend for NMatrix using ArrayFire gem and integrate it into the main codebase. Also, I will be testing mixed_models(LMM) with new NMatrix gem on Intel Xeon Phi supercomputers.
 
 The major goals would be:
-* NMatrix initialization using ArrayFire gem.
-* Modify NMatrix frontend to use OpenCL backend.
-* Test mixed_models(LMM) gem to use NMatrix with OpenCL backend.
+* NMatrix initialization using ArrayFire gem
+* Modify NMatrix frontend to use OpenCL backend
+* Test mixed_models(LMM) gem to use NMatrix with OpenCL backend
+
+**NMatrix initialization using ArrayFire gem**
+**Modify NMatrix frontend to use OpenCL backend**
+**Test mixed_models(LMM) gem to use NMatrix with OpenCL backend**
 
 ## Optional Deliverables
 These can also be done outside the grant period:
