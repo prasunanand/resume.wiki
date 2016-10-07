@@ -344,7 +344,7 @@ For the mid term review I intend to release Arrayfire gem with complete support 
 
 ArrayFire-python wrapper is not great at memory allocation. I will use the NMatrix/NArray strategy to optimize memory use.
 
-MRI backend : Af_Array will use C extension to store the dimension and elements of array. Like NMatrix, C++ would be mostly used to write the Ruby backend. 
+**MRI backend :** Af_Array will use C extension to store the dimension and elements of array. Like NMatrix, C++ would be mostly used to write the Ruby backend. 
 
 If a templated global C++ function needs to be accessed from C (e.g., for either API or the Ruby interface), the following convention is utilized(*borrowed from NMatrix*):
 * The C++ function is placed in a namespace (e.g., namespace af { }) or is declared static if possible. The C function receives the prefix af_, e.g., af_multiply() (this function also happens to be static).
@@ -380,7 +380,7 @@ static VALUE nm_init(int argc, VALUE* argv, VALUE af) {
   }
 ```
 
-JRuby backend : 
+**JRuby backend: **
 ```ruby
 require_relative './ext/ArrayFire.jar'
 java_import 'com.arrayfire.Array'
@@ -400,13 +400,13 @@ Slicing and Indexing feature would be implemented to access the elements along t
 It will also help in indexing elements thus allowing to implement pretty_print.
 Also enums will can be easily implemented when indexing and slicing are set up. The implementation would be similar to NArray/NMatrix.
 
-Ruby frontend:
+**Ruby frontend:**
 
 **Elementwise_operators for Af_Array**
 
 The elementwise_operators can be easily implemented using ArrayFire apis. Binary operations like addition, subtraction, elementwise multiplication, elementwise division and inequality operators.
 
-MRI backend
+**MRI backend:**
 ```c
 #define DEF_ELEMENTWISE_RUBY_ACCESSOR(oper, name)             \
 static VALUE af_ew_##name(VALUE left_val, VALUE right_val) {  \
@@ -418,7 +418,7 @@ DEF_ELEMENTWISE_RUBY_ACCESSOR(ADD, add)
 
 ```
 
-JRuby backend
+**JRuby backend:**
 ```ruby
 class Af_Array
 
@@ -441,12 +441,12 @@ end
 **BLAS functionalities for Af_Array**
 Blas functionality matmul has been already tested on JRuby. Other BLAS functionalities include transposing a matrix after matrix multiplication and transposing one of the matrices before multiplying. These apis can be easily wrapped.
 
-MRI backend:
+**MRI backend:**
 ```c
 static VALUE af_matmul(VALUE left_v, VALUE right_v) {
 ```
 
-JRuby backend :
+**JRuby backend :**
 ```ruby
 class Af_Array
   def matmul(other)
@@ -460,12 +460,12 @@ end
 ```
 **LAPACK functionalities for Af_Array**
 
-MRI backend:
+**MRI backend:**
 ```c
 static VALUE af_solve(VALUE left_v, VALUE right_v) {
 ```
 
-JRuby backend :
+**JRuby backend:**
 ```ruby
 class Af_Array
   def solve(other)
@@ -480,9 +480,27 @@ end
 
 
 **Utilities for Af_Array**
+
 The reshaping functionality can be implemented through the Ruby frontend itself. Just change the dimension.
 A lot of utilities can be implemented that wrap ArrayFire's existing apis.
 
+**Ruby frontend**:
+```ruby
+class NMatrix
+  def reshape new_shape,*shapes
+    if new_shape.is_a?Fixnum
+      newer_shape =  [new_shape]+shapes
+    else  # new_shape is an Array
+      newer_shape = new_shape
+    end
+    t = reshape_clone_structure(newer_shape)
+    left_params  = [:*]*newer_shape.size
+    right_params = [:*]*self.shape.size
+    t[*left_params] = self[*right_params]
+    t
+  end
+end
+```
 
 ## Final Term:
 
