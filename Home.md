@@ -16,18 +16,18 @@ Blog: http://www.prasunanand.com/
 
 This summer for the [SciRuby Foundation](http://sciruby.org) Google
 Summer of Code 2016 program I ported the [nmatrix](https://github.com/SciRuby/nmatrix) and
-[mixed_model](https://github.com/agisga/mixed_models) gems and to JRuby with interesting
+[mixed_model](https://github.com/agisga/mixed_models) gems to JRuby with interesting
 [performance results](http://www.prasunanand.com/jruby/2016/08/22/gsoc16-project-report-port-nmatrix-to-jruby.html).
 The project can be found [here](https://summerofcode.withgoogle.com/projects/#5746258761220096) and
 will be added to SciRuby main line shortly.
 
-Before GSoC I had little experience with Ruby, in earlier days I have
+Before GSoC I had little experience with Ruby. In earlier days I have
 contributed to Javascript projects, and I have come to love
 programming in Ruby and still learn new things.
 
 Currently I am a final-year student at BITS Pilani KK Birla Goa Campus, Goa,
 India pursuing a dual degree in M.Sc. in Biological Sciences and
-B.E. in Chemical Engineering. Over the period I can work on this
+B.E. in Chemical Engineering. Over the GSoC period I can work on this
 project close to full time because I will combine it with a study
 subject which will result in a Ruby gem targeted at analysis of EEG data.
 
@@ -43,20 +43,20 @@ Few people realise it, but even modest computers today, including
 mobile phones, have powerful GPUs. And these GPUs can be used serially
 and in *parallel* to CPUs, potentially delivering awesome
 performance. This is how LibreOffice Calc achieved 30x-500x
-performance increases, see
-[slide 27](https://archive.fosdem.org/2014/schedule/event/calc_gpu_enabling_a_spreadsheet/attachments/slides/453/export/events/attachments/calc_gpu_enabling_a_spreadsheet/slides/453/libreoffice_gpu.pdf)
-making it faster then a reference spreadsheet.
+performance increases (see
+[slide 27](https://archive.fosdem.org/2014/schedule/event/calc_gpu_enabling_a_spreadsheet/attachments/slides/453/export/events/attachments/calc_gpu_enabling_a_spreadsheet/slides/453/libreoffice_gpu.pdf)),
+making it faster than a reference spreadsheet.
 
 In this project I want to make it possible to combine the beauty of
 Ruby with transparent GPU processing so that software developers can
-easily use that power when available and farm out computations
+easily use that power when available, and farm out computations
 transparently to GPU and CPU. This will work both on client computers
 and on servers that make use of TESLA's and Intel Xeon Phi solutions.
 
 One problem with GPUs is that they are different across
-platforms. Recent development in libraries such as [OpenCl](https://www.khronos.org/opencl/) and
+platforms. Recent development in libraries such as [OpenCL](https://www.khronos.org/opencl/) and
 [ArrayFire](http://arrayfire.com/) make it easier to abstract away underlying
-architecture. The ArrayFire gem will support JRuby as well as standard
+architecture. The ArrayFire gem I intend to develop will support JRuby as well as standard
 Ruby.  Initially I will be exposing ArrayFire linear algebra
 functionality to Ruby.
 
@@ -64,18 +64,18 @@ functionality to Ruby.
 and is now commonly available in software distributions.  The
 ArrayFire accelerated computing library is a free, general-purpose,
 open-source library that simplifies the process of developing software
-by abstracting common routines and that targets parallel and
+by abstracting common routines, targeting parallel and
 massively-parallel architectures including CPUs, GPUs, and other
-hardware acceleration devices. ArrayFire is used on devices from
-low-powered mobile phones to high-powered GPU-enabled supercomputers
-including CPUs from all major vendors (Intel, AMD, Arm), GPUs from the
+hardware acceleration devices. ArrayFire works on devices from
+low-powered mobile phones to high-powered GPU-enabled supercomputers,
+including CPUs from all major vendors (Intel, AMD, ARM), GPUs from the
 dominant manufacturers (NVIDIA, AMD, and Qualcomm), as well as a
 variety of other accelerator devices on Windows, Mac, and Linux. Arrayfire
 is also increasingly available in software distributions.
 
 I wrote the NMatrix port to JRuby. After the port I benchmarked the
-functionalities of NMatrix on MRI and JRuby(http://www.prasunanand.com/jruby/2016/08/22/gsoc16-project-report-port-nmatrix-to-jruby.html). NMatrix-JRuby was
-faster for basic operations and functions. But NMatrix-MRI was faster
+functionality of NMatrix on MRI and JRuby(http://www.prasunanand.com/jruby/2016/08/22/gsoc16-project-report-port-nmatrix-to-jruby.html). NMatrix-JRuby was
+faster for basic operations and functions. NMatrix-MRI was faster
 for calculation of determinants and matrix decomposition due to the
 highly optimised BLAS and LAPACK libraries. These benchmarks prove
 that if parallelism is utilised it gives the best performance.
@@ -97,7 +97,7 @@ optimisation. PyOpenCL is difficult to use but still popular because
 it has been around for a long time. PyCUDA is limited to NVidia
 hardware.
 
-I have started an ArrayFire gem and bindings for Ruby and JRuby. I
+I have started work on an ArrayFire gem and bindings for Ruby and JRuby. I
 think it crucial that both Rubies have access to the functionality.
 It will be suitable for any application that requires numeric
 processing.  What excites me particularly is that it will create
@@ -105,10 +105,10 @@ endless possibilities for scientific computation. My gem will bring
 with it the large collection of functionality that is already
 addressed by ArrayFire algorithms for linear algebra, data science,
 machine learning, computer vision, computational fluid dynamics,
-bioinformatics, etc. Performance increases can already be achieved by
+bioinformatics, etc. Performance increases can already be achieved for
 simple summing and sorting of arrays.
 
-ArrayFire is a great advance over OpenCL because
+ArrayFire brings a great advance over OpenCL because
 
 1. It abstracts away from the difficult task of writing kernels for multiple architectures; handling memory management, and performing tuning and optimisation
 2. It is optimised both for common NVIDIA and AMD GPUs
@@ -116,18 +116,15 @@ ArrayFire is a great advance over OpenCL because
 
 This project is about providing the next step: to make the ArrayFire
 gem provide NMatrix operations. There exists a port of ArrayFire to
-the JVM which I will use for JRuby. These bindings, however, I found
-to be incomplete, so I will need to add more bindings in this library
-too. Similar to my GSoC project I will use the
+the JVM which I will use for JRuby. Its bindings, however, are
+incomplete, so I will also need to add bindings to this library.
+As in my GSoC project I will use the
 [Ruby LMM library](https://github.com/agisga/mixed_models) to measure performance. This library contains
-a number of critical matrix operations and we can operate on different
+a number of critical matrix operations, which we will apply to different
 sized matrices in real life scenarios. The goal of the LMM developers
-is to run this software on an Intel Xeon Phi supercomputers in New
+is to run this software on Intel Xeon Phi supercomputers in New
 Orleans and [Knoxville](https://www.nics.tennessee.edu/beacon), using
-my gem. While this may appear
-ambitious, it is others who will attempt to run this software. Also,
-similar to how Linux works on small and large machines, ArrayFire also
-should work on both ends of the spectrum.
+my gem.
 
 After developing the ArrayFire gem I hope we can generalise Ruby
 operations in other parts of Ruby libraries and give Ruby programs a
@@ -141,17 +138,17 @@ I have already started working on the ruby wrapper called arrayfire-rb.
 Repo link: https://github.com/arrayfire/arrayfire-rb
 
 
-### Functionalities
+### Targeted functionality
 
 * Array:
- * Build an Af_Array class and implement array operations on GPU.
- * Implement unary and binary operations on Af_array.
+ * An `Af_Array` class implementing array operations on GPU.
+ * Implemented unary and binary operations on `Af_array`.
 
-* Blas
+* BLAS
  * matrix multiplication
 
-* Lapack
- *  Determinant,
+* LAPACK
+ *  Determinant
  *  Transpose
  *  SVD factorization
  *  LU factorization
@@ -183,17 +180,12 @@ pp a
 #   [ 0 , 0 , 1 ]
 # ]
 
-#Indexing
+# Indexing
 puts a[2,1]
 #prints =>
 # 0
 
-#LAPACK feature: determinant calculation
-puts a.det
-# prints=>
-# 1.0
-
-# Addition of matrix
+# Matrix addition
 b = a + a
 pp b
 # prints =>
@@ -203,7 +195,12 @@ pp b
 #   [ 0 , 0 , 2 ]
 # ]
 
-# BLAS Feature => Matrix Multiplication
+# LAPACK feature: determinant calculation
+puts a.det
+# prints=>
+# 1.0
+
+# BLAS Feature: matrix multiplication
 c = a.dot b
 pp c
 # prints =>
@@ -213,7 +210,7 @@ pp c
 #   [ 0 , 0 , 2 ]
 # ]
 
-#LAPACK feature: Solve an equation
+# LAPACK feature: solve system of equations
 lhs = Af_Array.new([3,3], [ 4, 5, 2, 3, 2, 1, -5 , 2, 12 ])
 rhs = Af_Array.new([3,1], [18, 15, 19] )
 sol = lhs.solve(rhs)
@@ -229,7 +226,7 @@ pp sol
 
 ### Ruby implementation
 
-'libaf.so', 'libafcpu.so', 'libafcuda.so' ,'libopencl.so' should be
+`libaf.so`, `libafcpu.so`, `libafcuda.so` ,`libopencl.so` should be
 loadable shared libraries.
 
 ArrayFire will be loaded as a shared lib
@@ -241,16 +238,14 @@ require 'ext/arrayfire.so'
 
 ### JRuby implementation
 
-For JRuby, I need to work on arrayfire-java and then create a wrapper
-for it in JRuby.  Arrayfire-java had no support for matrices, a month
-ago.  Create JNI on arrayfire-java for matrix multiplication,
+For JRuby, I need to extend ArrayFire-Java and create a wrapper
+for it in JRuby.  Arrayfire-Java had no support for matrices up to a month
+ago.  Create JNI on ArrayFire-Java for matrix multiplication,
 determinant calculation, Cholesky factorization, qr factorization, Lu
 decomposition and solve.
 
-Arrayfire-java wrapper for matrix-multiplication has already been
-built. Currently the java wrapper for determinant and Cholesky
-factorization is a work in progress as there is a small bug in
-dimension.
+The ArrayFire-Java wrapper for matrix multiplication is done; 
+the wrapper for determinant and Cholesky factorization is in progress.
 
 Repo Link: https://github.com/arrayfire/arrayfire-java
 
@@ -268,36 +263,36 @@ end
 
 ### Garbage Collection
 
-The major issue for large arrays would be Garbage collection since
+A major issue for large arrays is garbage collection.
 Scientific computation is RAM intensive. The NMatrix library has
 enough notes regarding garbage collection for large arrays when
 building C extension.
 
 When I developed NMatrix-JRuby I learnt a lot of optimisation
-techniques for developing a JRuby library. I shall be using
-java_methods for fast looping and it saves a lot of RAM.
+techniques for developing a JRuby library. I will be using
+java_methods for fast looping and for large reductions in RAM usage.
 
 ### NMatrix-backend
 
-NMatrix uses flat array for n-dimensional matrices which would be
-taken care of by array class. The opencl backend will reside in
-nmatrix/ext/opencl directory
+NMatrix uses flat arrays for n-dimensional matrices which would be
+taken care of by the array class. The OpenCL backend will reside in
+nmatrix/ext/opencl.
 
 
 ### RAM Usage and Benchmarks
 
-I wrote the sample code used for bench marking and generating below
-plots which can be found here:
+I wrote the sample code used for benchmarking and generating the plots below
+which can be found here:
 
- https://github.com/prasunanand/ArrayFire-rb-benchmark
+https://github.com/prasunanand/ArrayFire-rb-benchmark
 
-Matrix addition and Matrix multiplication have been benchmarked using
-Ruby code on JVM. I was not able to benchmark determinant and lu decomposition
+Matrix addition and matrix multiplication have been benchmarked using
+Ruby code on the JVM. I was not able to benchmark determinant and lu decomposition
 using Ruby code. So, these functionalities are benchmarked using
 ArrayFire-python.
 
-RAM consumed is up to 3GB RAM for 1e7 elements for both Ruby/JRuby. We
-ran some benchmark tests on arrays and it was the fastest of all.
+RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. We
+ran some benchmark tests on arrays where it was the fastest of all.
 
 ### Matrix Addition
 
@@ -317,22 +312,22 @@ ran some benchmark tests on arrays and it was the fastest of all.
 
 **Results**
 
-ArrayFire is incredibly faster than NMatrix using different backends.
+ArrayFire is incredibly much faster than NMatrix using different backends.
 
 # Project Deliverables
 
-The grant period starts from 23rd October. Before 23rd October, I will make sure that arrayfire-java wrapper has complete support for linear algebra functionalities. I have already wrapped matrix-multiplication functionality from BLAS. A few functionalities of LAPACK have been implemented but there is a bug in dimension. I am working with ArrayFire team on resolving the bug. Later, other LAPACK functionalities will be implemented.
+The grant period starts from 23rd October. Before 23rd October, I will make sure that the ArrayFire-Java wrapper has complete support for linear algebra functionality. I have already wrapped matrix-multiplication functionality from BLAS. A few functionalities of LAPACK have been implemented but have exposed a bug in dimension handling. I am working with the ArrayFire team to resolve the bug. Later, other LAPACK functionality will be implemented.
 
-The architecture of ArrayFire gem can be divided into three components: 
+The architecture of the ArrayFire gem can be divided into three components: 
 1. Ruby Frontend
 2. MRI Backend
 3. JRuby Backend
 
-The main goal of the project would be to have complete support for double data type. I will implement Complex data type if all the goals are achieved early. The architecture of the application would ensure that Complex data type can be easily be built upon it.
+The main goal of the project is to have complete support for the double data type. I will implement the Complex data type if all the goals are achieved early. Otherwise, the architecture of the application will be such that the Complex data type can be easily added.
 
-## Mid Term:
+## Mid Term deliverables
 
-For the mid term review I intend to release Arrayfire gem with complete support for arrays and matrices. The major goals would be:
+For the mid term review I intend to release the Arrayfire gem with complete support for arrays and matrices. The major goals would be:
 * Initialization of Af_Array(1 dimension and 2 dimension/matrix)
 * Indexing and slicing of Af_Array
 * Elementwise_operators for Af_Array
@@ -342,9 +337,9 @@ For the mid term review I intend to release Arrayfire gem with complete support 
 
 **Initialization of Af_Array(1 dimension and 2 dimension/matrix)**
 
-ArrayFire-python wrapper is not great at memory allocation. I will use the NMatrix/NArray strategy to optimize memory use.
+The ArrayFire-python wrapper is not great at memory allocation. I will use the NMatrix/NArray strategy to optimize memory use.
 
-MRI backend : Af_Array will use C extension to store the dimension and elements of array. Like NMatrix, C++ would be mostly used to write the Ruby backend. 
+MRI backend : Af_Array will use a C extension to store the dimension and elements of array. Like NMatrix, C++ would be mostly used to write the Ruby backend. 
 
 If a templated global C++ function needs to be accessed from C (e.g., for either API or the Ruby interface), the following convention is utilized(*borrowed from NMatrix*):
 * The C++ function is placed in a namespace (e.g., namespace af { }) or is declared static if possible. The C function receives the prefix af_, e.g., af_multiply() (this function also happens to be static).
@@ -352,7 +347,7 @@ If a templated global C++ function needs to be accessed from C (e.g., for either
 * C functions (and macros, for consistency) are placed within extern "C" { } blocks to turn off C++ mangling.
 * C macros (in extern blocks) may represent C++ constants (which are always defined in namespace af {} or a child thereof).
 
-AF_ALLOC(type), AF_CONSERVATIVE and AF_FREE(type) would be use to manage memory.
+AF_ALLOC(type), AF_CONSERVATIVE and AF_FREE(type) would be used to manage memory.
 
 ```C
 #include <arrayfire.h>
@@ -548,29 +543,57 @@ end
 ```
 Other utilities would creating an identity matrix, matrix of random elements with specified dimensions.
 
-## Final Term:
+## Final Term deliverables
 
-For the final term review I intend build OpenCL backend for NMatrix using ArrayFire gem and integrate it into the main codebase. Also, I will be testing mixed_models(LMM) with new NMatrix gem on Intel Xeon Phi supercomputers.
+For the final term review I intend to build the OpenCL backend for NMatrix using the ArrayFire gem and integrate it into the main code base. Also, I will produce test result for running mixed_models(LMM) with the new NMatrix gem on Intel Xeon Phi supercomputers.
 
 The major goals would be:
-* NMatrix initialization using ArrayFire gem
-* Modify NMatrix frontend to use OpenCL backend
+* NMatrix with an OpenCL backend
 * Test mixed_models(LMM) gem to use NMatrix with OpenCL backend
 
-**NMatrix initialization using ArrayFire gem**
+**NMatrix with an OpenCL backend**
+This is going to be tricky as we need to implement OpenCL backend for Ruby/JRuby. The code
+for OpenCL backend will reside in ext/opencl directory. The issue with Numpy and PyCUDA
+libraries is they are not properly linked which creates overhead due to copying when running Numpy with
+GPU.  
+Copying data from NMatrix object to an Af_Array would be implemented using the C code as its 
+a lot faster than Ruby code. Similarly, java methods would be used to copy data in case
+of JRuby. 
 
+In the nmatrix/lib/opencl directory there would be all the NMatrix wrappers that call the
+ArrayFire-rb equivalents. The frontend decides to call BLAS and LAPACK(CPU) routines
+or ArrayFire methods.
 
-**Modify NMatrix frontend to use OpenCL backend**
+For example, if I need to configure NMatrix#det to use ArrayFire I just need to
+add the following code in lib/nmatrix/nmatrix-opencl.rb
+```ruby
+class NMatrix
+  def det
+    af = Af_Array.new(@shape,@s)
+    af.det
+  end
+end
+```
 
+The final outcome should be that any program that uses NMatrix can switch to GPU by
+adding:
+```ruby
+require 'nmatrix/nmatrix-opencl'
+```
+
+Next, add changes to NMatrix tests. All the tests for NMatrix should be cleared.
 
 **Test mixed_models(LMM) gem to use NMatrix with OpenCL backend**
-
-
+When NMatrix is ready with an OpenCL backend, I will get all the tests for
+mixed_models to pass. NMatrix is a dependency for mixed_models gem. I would have make
+just a few changes to get mixed_models running on OpenCL.
+Next, I would be testing it on Knoxville and New Orleans supercomputer with the help of my mentors.
 
 ## Optional Deliverables
+
 These can also be done outside the grant period:
-* Release docs for ArrayFire gem. 
-* Write blog posts explaining how to utilize ArrayFire gem for High Performance Computing. This will involve writing iruby notebooks. 
+* Release docs for the ArrayFire gem. 
+* Write blog posts explaining how to utilize the ArrayFire gem for High Performance Computing. This will involve writing iruby notebooks. 
 
 ## Mentorship
 
@@ -582,13 +605,15 @@ me:
   SciRuby foundation
 * John Woods: rocket scientist at @Int_Machines and leader of the
   SciRuby foundation
+* Alexej Gossman: author of LMM for Ruby and has access to
+  the New Orleans supercomputer
 * Naoki Nishida: author of interactive web based plots for Ruby
 * Charles Nutter: does headius need introduction?
 
 # Future Work
 
-After the grant period I intend to add more functionalities to
-ArrayFire gem by adding wrappers for Signal Processing and
-Statistics. In future, Ruby will have its own rich machine-learning
-library like sci-kit learn. ArrayFire gem would definitely add a lot
-to improving the performance of these libraries.
+After the grant period I intend to add more functionality to
+the ArrayFire gem by adding wrappers for Signal Processing and
+Statistics. In the future, Ruby will have its own rich machine-learning
+libraries like sci-kit learn. The ArrayFire gem would certainly contribute a lot
+to the performance of these libraries.
