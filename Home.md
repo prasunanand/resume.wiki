@@ -472,6 +472,7 @@ end
 
 
 **BLAS functionalities for Af_Array**
+
 Blas functionality matmul has been already tested on JRuby. Other BLAS functionalities include transposing a matrix after matrix multiplication and transposing one of the matrices before multiplying. These apis can be easily wrapped.
 
 MRI backend:
