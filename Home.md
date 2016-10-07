@@ -434,8 +434,8 @@ static VALUE elementwise_op(af::ewop_t op, VALUE left_val, VALUE right_val) {
   AF_CONSERVATIVE(af_register_value(&left_val));
   AF_CONSERVATIVE(af_register_value(&right_val));
 
-  NMATRIX* left;
-  NMATRIX* result;
+  AFARRAY* left;
+  AFARRAY* result;
 
   VALUE symv = rb_intern(sym.c_str());
   sym = "__elementwise_" + af::EWOP_NAMES[op] + "__";
@@ -477,7 +477,7 @@ Blas functionality matmul has been already tested on JRuby. Other BLAS functiona
 
 MRI backend:
 ```c
-rb_define_method(cNMatrix, "dot", (METHOD)af_multiply, 1);
+rb_define_method(cAfArray, "dot", (METHOD)af_multiply, 1);
 static VALUE af_multiply(VALUE left_v, VALUE right_v) {
   res = af_matmul(left_v,right_v, AF_MAT_NONE, AF_MAT_NONE);
   return res;
@@ -502,7 +502,7 @@ end
 MRI backend:
 ```c
 
-rb_define_method(cNMatrix, "dot", (METHOD)af_solve, 1);
+rb_define_method(cAfArray, "dot", (METHOD)af_solve, 1);
 
 static VALUE af_solve(VALUE left_v, VALUE right_v) {
   res = af_solve(left_v, right_v,  AF_MAT_NONE, AF_MAT_NONE, false);
@@ -531,7 +531,7 @@ The reshaping functionality can be implemented through the Ruby frontend itself.
 
 Ruby frontend:
 ```ruby
-class NMatrix
+class Af_Array
   def reshape new_shape,*shapes
     if new_shape.is_a?Fixnum
       newer_shape =  [new_shape]+shapes
