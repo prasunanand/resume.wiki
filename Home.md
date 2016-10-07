@@ -429,17 +429,21 @@ static VALUE af_ew_##name(VALUE left_val, VALUE right_val) {  \
   return elementwise_op(af::EW_##oper, left_val, right_val);  \
 }
 
-static VALUE elementwise_op(nm::ewop_t op, VALUE left_val, VALUE right_val) {
+static VALUE elementwise_op(af::ewop_t op, VALUE left_val, VALUE right_val) {
 
-  NM_CONSERVATIVE(nm_register_value(&left_val));
-  NM_CONSERVATIVE(nm_register_value(&right_val));
+  AF_CONSERVATIVE(af_register_value(&left_val));
+  AF_CONSERVATIVE(af_register_value(&right_val));
 
   NMATRIX* left;
   NMATRIX* result;
 
-  NM_CONSERVATIVE(nm_unregister_value(&left_val));
-  NM_CONSERVATIVE(nm_unregister_value(&right_val));
-  return Data_Wrap_Struct(CLASS_OF(left_val), nm_mark, nm_delete, result);
+  VALUE symv = rb_intern(sym.c_str());
+  sym = "__elementwise_" + af::EWOP_NAMES[op] + "__";
+  AF_CONSERVATIVE(af_unregister_value(&left_val));
+  AF_CONSERVATIVE(af_unregister_value(&right_val));
+  return rb_funcall(left_val, symv, 1, right_val);
+
+  return Data_Wrap_Struct(CLASS_OF(left_val), af_mark, af_delete, result);
 }
 
 DEF_ELEMENTWISE_RUBY_ACCESSOR(ADD, add)
@@ -472,36 +476,48 @@ Blas functionality matmul has been already tested on JRuby. Other BLAS functiona
 
 MRI backend:
 ```c
-static VALUE af_matmul(VALUE left_v, VALUE right_v) {
+rb_define_method(cNMatrix, "dot", (METHOD)af_multiply, 1);
+static VALUE af_multiply(VALUE left_v, VALUE right_v) {
+  res = af_matmul(left_v,right_v, AF_MAT_NONE, AF_MAT_NONE);
+  return res;
+}
 ```
 
 JRuby backend:
 ```ruby
 class Af_Array
-  def matmul(other)
+  def dot(other)
     result = create_dummy_af_array
     #check dimension
     raise(ShapeError, "Cannot multiply matrices with different dimension") if (@dim[1] != other.dim[0])
     result.s = Blas.matmul(self, other)
     result
   end
+  alias :matmul :dot
 end
 ```
 **LAPACK functionalities for Af_Array**
 
 MRI backend:
 ```c
+
+rb_define_method(cNMatrix, "dot", (METHOD)af_solve, 1);
+
 static VALUE af_solve(VALUE left_v, VALUE right_v) {
+  res = af_solve(left_v, right_v,  AF_MAT_NONE, AF_MAT_NONE, false);
+  return res;
+}
 ```
 
 JRuby backend:
 ```ruby
 class Af_Array
-  def solve(other)
+  def solve(rhs)
     result = create_dummy_af_array
-    #check dimension
-    raise(ShapeError, "Cannot solve the equation") if (@dim[1] != other.dim[0])
-    result.s = Blas.solve(self, other)
+    raise(ShapeError, "Must be called on square matrix") unless self.dim == 2 && self.shape[0] == self.shape[1]
+    raise(ShapeError, "number of rows of b must equal number of cols of self") if 
+      self.shape[1] != rhs.shape[0]
+    result.s = Lapack.solve(self.elements, rhs.elements)
     result
   end
 end
@@ -511,7 +527,6 @@ end
 **Utilities for Af_Array**
 
 The reshaping functionality can be implemented through the Ruby frontend itself. Just change the dimension.
-A lot of utilities can be implemented that wrap ArrayFire's existing apis.
 
 Ruby frontend:
 ```ruby
@@ -530,6 +545,7 @@ class NMatrix
   end
 end
 ```
+Other utilities would creating an identity matrix, matrix of random elements with specified dimensions.
 
 ## Final Term:
 
