@@ -213,7 +213,7 @@ pp c
 #   [ 0 , 0 , 2 ]
 # ]
 
-#LAPACK feature: Solve and equation
+#LAPACK feature: Solve an equation
 lhs = Af_Array.new([3,3], [ 4, 5, 2, 3, 2, 1, -5 , 2, 12 ])
 rhs = Af_Array.new([3,1], [18, 15, 19] )
 sol = lhs.solve(rhs)
@@ -236,7 +236,7 @@ ArrayFire will be loaded as a shared lib
 with
 
 ```ruby
-require 'arrayfire.so'
+require 'ext/arrayfire.so'
 ```
 
 ### JRuby implementation
@@ -315,19 +315,39 @@ ran some benchmark tests on arrays and it was the fastest of all.
 
 ![Alt LU Decomposition](./img/lud.png?raw=true "Fig.4. LU Decomposition")
 
-** Result **
+**Results**
 
 ArrayFire is incredibly faster than NMatrix using different backends.
 
-# Project Deliverable
+# Project Deliverables
+
+The grant period starts from 23rd October. Before 23rd October, I will make sure that arrayfire-java wrapper has complete support for linear algebra functionalities. I have already wrapped matrix-multiplication functionality from BLAS. A few functionalities of LAPACK have been implemented but there is a bug in dimension. I am working with ArrayFire team on resolving the bug. Later, other LAPACK functionalities will be implemented.
+
+The main goal of the project would be to have complete support for double data type. I will implement Complex data type if all the goals are achieved early. The architecture of the application would ensure that Complex data type can be easily be built upon it.
 
 ## Mid Term:
 
-Arrayfire gem with complete support for arrays and matrices will be released.
+* For the mid term review I intend to release Arrayfire gem with complete support for arrays and matrices. The major goals would be:
+ * Initialization of Af_Array(1 dimension and 2 dimension/matrix)
+ * Indexing and slicing of Af_Array
+ * Elementwise_operators for Af_Array
+ * BLAS functionalities for Af_Array
+ * LAPACK functionalities for Af_Array
+ * Utilities for Af_Array
 
 ## Final Term:
 
-NMatrix gem with backend support for opencl tested on LMM.
+* For the final term review I intend build OpenCL backend for NMatrix using ArrayFire gem and integrate it into the main codebase. Also, I will be testing mixed_models(LMM) with new NMatrix gem on Intel Xeon Phi supercomputers.
+
+The major goals would be:
+* NMatrix initialization using ArrayFire gem.
+* Modify NMatrix frontend to use OpenCL backend.
+* Test mixed_models(LMM) gem to use NMatrix with OpenCL backend.
+
+## Optional Deliverables
+These can also be done outside the grant period:
+* Release docs for ArrayFire gem. 
+* Write blog posts explaining how to utilize ArrayFire gem for High Performance Computing. This will involve writing iruby notebooks. 
 
 ## Mentorship
 
