@@ -347,7 +347,7 @@ If a templated global C++ function needs to be accessed from C (e.g., for either
 * C functions (and macros, for consistency) are placed within extern "C" { } blocks to turn off C++ mangling.
 * C macros (in extern blocks) may represent C++ constants (which are always defined in namespace af {} or a child thereof).
 
-AF_ALLOC(type), AF_CONSERVATIVE and AF_FREE(type) would be used to manage memory.
+I will define ArrayFire-specific allocation macros that mirror the ruby ones(*borrowed from NMatrix*).AF_ALLOC(type), AF_CONSERVATIVE and AF_FREE(type) would be used to manage memory. More information can be found[here](https://github.com/SciRuby/nmatrix/wiki/NMatrix-Developer-Guide).
 
 ```C
 #include <arrayfire.h>
@@ -557,7 +557,8 @@ The major goals would be:
 This is going to be tricky as we need to implement OpenCL backend for Ruby/JRuby. The code
 for OpenCL backend will reside in ext/opencl directory. The issue with Numpy and PyCUDA
 libraries is they are not properly linked which creates overhead due to copying when running Numpy with
-GPU.  
+GPU.
+  
 Copying data from NMatrix object to an Af_Array would be implemented using the C code as its 
 a lot faster than Ruby code. Similarly, java methods would be used to copy data in case
 of JRuby. 
