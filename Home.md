@@ -600,7 +600,7 @@ These can also be done outside the grant period:
 The following people are enthusiastic about my project and will mentor
 me:
 
-* Pjotr Prins: with Ruby since 2002, has access to TESLA's
+* Pjotr Prins: with Ruby since [2002](http://www.linuxjournal.com/article/5915), has access to TESLA's
   and the Knoxville supercomputer and mentors students annually for the
   SciRuby foundation
 * John Woods: rocket scientist at @Int_Machines and leader of the
