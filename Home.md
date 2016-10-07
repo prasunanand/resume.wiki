@@ -551,7 +551,9 @@ The major goals would be:
 * NMatrix with an OpenCL backend
 * Test mixed_models(LMM) gem to use NMatrix with OpenCL backend
 
+
 **NMatrix with an OpenCL backend**
+
 This is going to be tricky as we need to implement OpenCL backend for Ruby/JRuby. The code
 for OpenCL backend will reside in ext/opencl directory. The issue with Numpy and PyCUDA
 libraries is they are not properly linked which creates overhead due to copying when running Numpy with
@@ -584,6 +586,7 @@ require 'nmatrix/nmatrix-opencl'
 Next, add changes to NMatrix tests. All the tests for NMatrix should be cleared.
 
 **Test mixed_models(LMM) gem to use NMatrix with OpenCL backend**
+
 When NMatrix is ready with an OpenCL backend, I will get all the tests for
 mixed_models to pass. NMatrix is a dependency for mixed_models gem. I would have make
 just a few changes to get mixed_models running on OpenCL.
