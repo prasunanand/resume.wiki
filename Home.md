@@ -349,7 +349,7 @@ MRI backend : Af_Array will use C extension to store the dimension and elements 
 If a templated global C++ function needs to be accessed from C (e.g., for either API or the Ruby interface), the following convention is utilized(*borrowed from NMatrix*):
 * The C++ function is placed in a namespace (e.g., namespace af { }) or is declared static if possible. The C function receives the prefix af_, e.g., af_multiply() (this function also happens to be static).
 * C macros are capitalized and generally have the prefix AF_, as with AF_DTYPE().
-* C functions (and macros, for consistency) are placed within extern “C” { } blocks to turn off C++ mangling.
+* C functions (and macros, for consistency) are placed within extern "C" { } blocks to turn off C++ mangling.
 * C macros (in extern blocks) may represent C++ constants (which are always defined in namespace af {} or a child thereof).
 
 AF_ALLOC(type), AF_CONSERVATIVE and AF_FREE(type) would be use to manage memory.
