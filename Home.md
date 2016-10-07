@@ -388,7 +388,7 @@ java_import 'com.arrayfire.Array'
 class Af_Array
   def initialize(dims, elements)
     @dims = dims
-    @elements = elements
+    @elements = Af_Array.new elements
   end
 end
 ```
@@ -425,10 +425,10 @@ class Af_Array
   def +(other)
     result = create_dummy_af_array
     #check dimension
-    raise(ShapeError, "Cannot add matrices with different dimension") if (@dim != other.dim)
+    raise(ShapeError, "Cannot add matrices with different dimension") if (@dim.length != other.dim.length)
     #check shape
     (0...dim).each do |i|
-      raise(ShapeError, "Cannot add matrices with different shapes") if (@shape[i] != other.shape[i])
+      raise(ShapeError, "Cannot add matrices with different shapes") if (@dim[i] != other.dim[i])
     end
     result.s = Arith.add(self, other)
     result
@@ -441,20 +441,18 @@ end
 **BLAS functionalities for Af_Array**
 Blas functionality matmul has been already tested on JRuby. Other BLAS functionalities include transposing a matrix after matrix multiplication and transposing one of the matrices before multiplying. These apis can be easily wrapped.
 
-MRI backend
+MRI backend:
 ```c
 static VALUE af_matmul(VALUE left_v, VALUE right_v) {
 ```
+
+JRuby backend :
 ```ruby
 class Af_Array
   def matmul(other)
     result = create_dummy_af_array
     #check dimension
     raise(ShapeError, "Cannot multiply matrices with different dimension") if (@dim[1] != other.dim[0])
-    #check shape
-    (0...dim).each do |i|
-      raise(ShapeError, "Cannot add matrices with different shapes") if (@shape[i] != other.shape[i])
-    end
     result.s = Blas.matmul(self, other)
     result
   end
@@ -462,11 +460,28 @@ end
 ```
 **LAPACK functionalities for Af_Array**
 
+MRI backend:
+```c
+static VALUE af_solve(VALUE left_v, VALUE right_v) {
+```
 
+JRuby backend :
+```ruby
+class Af_Array
+  def solve(other)
+    result = create_dummy_af_array
+    #check dimension
+    raise(ShapeError, "Cannot solve the equation") if (@dim[1] != other.dim[0])
+    result.s = Blas.solve(self, other)
+    result
+  end
+end
+```
 
 
 **Utilities for Af_Array**
-
+The reshaping functionality can be implemented through the Ruby frontend itself. Just change the dimension.
+A lot of utilities can be implemented that wrap ArrayFire's existing apis.
 
 
 ## Final Term:
