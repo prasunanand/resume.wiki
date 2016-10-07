@@ -341,6 +341,9 @@ For the mid term review I intend to release Arrayfire gem with complete support 
 * Utilities for Af_Array
 
 **Initialization of Af_Array(1 dimension and 2 dimension/matrix)**
+
+ArrayFire-python wrapper is not great at memory allocation. I will use the NMatrix/NArray strategy to optimize memory use.
+
 MRI backend : Af_Array will use C extension to store the dimension and elements of array. Like NMatrix, C++ would be mostly used to write the Ruby backend. 
 
 If a templated global C++ function needs to be accessed from C (e.g., for either API or the Ruby interface), the following convention is utilized(*borrowed from NMatrix*):
@@ -349,26 +352,30 @@ If a templated global C++ function needs to be accessed from C (e.g., for either
 * C functions (and macros, for consistency) are placed within extern “C” { } blocks to turn off C++ mangling.
 * C macros (in extern blocks) may represent C++ constants (which are always defined in namespace af {} or a child thereof).
 
-AF_ALLOC(type) and AF_FREE(type) would be use to manage memory.
+AF_ALLOC(type), AF_CONSERVATIVE and AF_FREE(type) would be use to manage memory.
 
 ```C
+#include <arrayfire.h>
+
 static VALUE nm_init(int argc, VALUE* argv, VALUE nm);
 
-rb_define_method(cNMatrix, "initialize", (METHOD)nm_init, -1);
+cAfArray = rb_define_class("Af_Array", rb_cObject);
+rb_define_method(cAfArray, "initialize", (METHOD)nm_init, -1);
 
 static VALUE nm_init(int argc, VALUE* argv, VALUE af) {
   AF_CONSERVATIVE(af_register_value(&af));
   AF_CONSERVATIVE(af_register_values(argv, argc));
   
   AFARRAY afarray;
-
+  
   afarray->dim = argv[0]
   afarray-> elements = argv[1]
-  
+
+  Unwrap(afarray,af)
   AF_CONSERVATIVE(af_unregister_values(argv, argc));
   AF_CONSERVATIVE(af_unregister_value(&af));
 
-  return afarray;
+  return af;
 
   }
 ```
@@ -389,14 +396,73 @@ end
 
 **Indexing and slicing of Af_Array**
 
+Slicing and Indexing feature would be implemented to access the elements along the rank of a matrix.
+It will also help in indexing elements thus allowing to implement pretty_print.
+Also enums will can be easily implemented when indexing and slicing are set up. The implementation would be similar to NArray/NMatrix.
+
+Ruby frontend:
 
 **Elementwise_operators for Af_Array**
 
+The elementwise_operators can be easily implemented using ArrayFire apis. Binary operations like addition, subtraction, elementwise multiplication, elementwise division and inequality operators.
+
+MRI backend
+```c
+#define DEF_ELEMENTWISE_RUBY_ACCESSOR(oper, name)             \
+static VALUE af_ew_##name(VALUE left_val, VALUE right_val) {  \
+  return elementwise_op(af::EW_##oper, left_val, right_val);  \
+}
+
+DEF_ELEMENTWISE_RUBY_ACCESSOR(ADD, add)
+
+
+```
+
+JRuby backend
+```ruby
+class Af_Array
+
+  def +(other)
+    result = create_dummy_af_array
+    #check dimension
+    raise(ShapeError, "Cannot add matrices with different dimension") if (@dim != other.dim)
+    #check shape
+    (0...dim).each do |i|
+      raise(ShapeError, "Cannot add matrices with different shapes") if (@shape[i] != other.shape[i])
+    end
+    result.s = Arith.add(self, other)
+    result
+  end
+
+end
+```
+
 
 **BLAS functionalities for Af_Array**
+Blas functionality matmul has been already tested on JRuby. Other BLAS functionalities include transposing a matrix after matrix multiplication and transposing one of the matrices before multiplying. These apis can be easily wrapped.
 
-
+MRI backend
+```c
+static VALUE af_matmul(VALUE left_v, VALUE right_v) {
+```
+```ruby
+class Af_Array
+  def matmul(other)
+    result = create_dummy_af_array
+    #check dimension
+    raise(ShapeError, "Cannot multiply matrices with different dimension") if (@dim[1] != other.dim[0])
+    #check shape
+    (0...dim).each do |i|
+      raise(ShapeError, "Cannot add matrices with different shapes") if (@shape[i] != other.shape[i])
+    end
+    result.s = Blas.matmul(self, other)
+    result
+  end
+end
+```
 **LAPACK functionalities for Af_Array**
+
+
 
 
 **Utilities for Af_Array**
