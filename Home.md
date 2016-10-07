@@ -400,17 +400,46 @@ Slicing and Indexing feature would be implemented to access the elements along t
 It will also help in indexing elements thus allowing to implement pretty_print.
 Also enums will can be easily implemented when indexing and slicing are set up. The implementation would be similar to NArray/NMatrix.
 
-Ruby frontend:
+This feature won't be tough to code as we would be dealing only with one and two dimension. 
+
+For JRuby we need to use Java code for conversion of flat_arrays to matrix because:
+
+1. Java loops are 1000 times faster for large arrays.
+2. A lot of memory is saved as the JRuby compiler doesn't guess type at runtime.
+3. The Garbage collector doesn't need to work a lot for optimizing memory.
 
 **Elementwise_operators for Af_Array**
 
 The elementwise_operators can be easily implemented using ArrayFire apis. Binary operations like addition, subtraction, elementwise multiplication, elementwise division and inequality operators.
 
+Ruby Frontend
+```ruby
+class Af_Array
+  {add: :+, sub: :-, mul: :*, div: :/, pow: :**, mod: :%}.each_pair do |ewop, op|
+    define_method("af_elementwise_#{ewop}__") do |rhs|
+      self._map_pair__(rhs) { |l,r| l.send(op,r) }
+    end
+  end
+end
+```
 MRI backend:
 ```c
 #define DEF_ELEMENTWISE_RUBY_ACCESSOR(oper, name)             \
 static VALUE af_ew_##name(VALUE left_val, VALUE right_val) {  \
   return elementwise_op(af::EW_##oper, left_val, right_val);  \
+}
+
+static VALUE elementwise_op(nm::ewop_t op, VALUE left_val, VALUE right_val) {
+
+  NM_CONSERVATIVE(nm_register_value(&left_val));
+  NM_CONSERVATIVE(nm_register_value(&right_val));
+
+  NMATRIX* left;
+  NMATRIX* result;
+
+  NM_CONSERVATIVE(nm_unregister_value(&left_val));
+  NM_CONSERVATIVE(nm_unregister_value(&right_val));
+  return Data_Wrap_Struct(CLASS_OF(left_val), nm_mark, nm_delete, result);
 }
 
 DEF_ELEMENTWISE_RUBY_ACCESSOR(ADD, add)
