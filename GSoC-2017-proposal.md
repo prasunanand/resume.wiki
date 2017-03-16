@@ -50,9 +50,25 @@ I am a fifth-year student at BITS Pilani KK Birla Goa Campus, Goa, India pursuin
 
 **Research Area:**
 
-BioInformatics, High Performance Computing
-Compiler Design => I am exploring this field   
+I am interested in BioInformatics. It has a vast set of problems that needs to be solved with the help
+of cross-disciplinary knowledge in Biology, Maths and Computer Science. I find it interesting to process
+large amount of data by handling large amount of data where availability of processing resource is a constraint.
+I also like how visualization tools help in making sense of a large amount of data. Since, last year I have been
+exploring High Performance Computing for fast algorithms and processing Big Data. Hacking the ArrayFire codebase
+was an interesting journey and I enjoy it a lot.
 
+I am very keen to explore the field of Compiler Design. I am inspired by the works in field of LLVM, 
+truffleRuby, JRuby and MRI. My goal is to hack the MRI garbage collector to handle large amount of data. For example, 
+MRI garbage collector has evolved a lot as Rails grew. Now its high time for Ruby Garbage Collector to evolve to 
+cater to the needs of Number Crunching.   
+
+**Talks and Presentations:**
+1. Speaker at Ruby Conference India, 2017 to talk about [Scientific Computing on JRuby](http://rubyconfindia.org/program/#prasun-anand).
+
+   [Slides](https://www.slideshare.net/PrasunAnand2/scientific-computing-on-jruby)| [Video](https://www.youtube.com/watch?v=mZEZ13nr-LQ)
+2. Speaker at Ruby DevRoom at FOSDEM, 2017 to talk about [Scientific Computing on JRuby](https://fosdem.org/2017/schedule/event/ruby_scientific_computing_on_jruby/). The trip to Brussels, Belgium was sponsored by [Emerging Technology Trust](https://twitter.com/ETT_India).
+
+   [Slides](https://www.slideshare.net/PrasunAnand2/fosdem2017-scientific-computing-on-jruby)| [Video](https://video.fosdem.org/2017/K.4.201/ruby_scientific_computing_on_jruby.mp4)
 
 **Have you offered any pull requests for SciRuby or contributed in other ways? Please provide links, if possible. Past contributions are required, and must be in the form of code. Documentation contributions are also beneficial.**
 
