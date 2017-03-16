@@ -261,6 +261,16 @@ extern "C" {
 
 **JRuby Backend:**
 
+For JRuby, I need to extend ArrayFire-Java and create a wrapper for it in JRuby.
+
+Create JNI on ArrayFire-Java for `matrix multiplication`, `determinant` calculation, `Cholesky factorization`, `QR factorization`, `LU decomposition` and `solve`.
+
+The ArrayFire-Java wrapper for matrix multiplication is done; the wrapper for determinant and Cholesky factorization is in progress.
+
+Repo Link: https://github.com/arrayfire/arrayfire-java
+
+Place `1libaf.so` in the Load path.
+
 ```ruby
 require 'ext/vendor/ArrayFire.jar'
 class Af_Array
@@ -274,6 +284,15 @@ end
 **Ruby Frontend:**
 
 **Benchmarks:**
+
+I wrote the sample code used for benchmarking and generating the plots below which can be found here:
+
+https://github.com/prasunanand/ArrayFire-rb-benchmark
+
+Matrix addition and matrix multiplication have been benchmarked using Ruby and JRuby. I was to benchmark determinant and lu decomposition on MRI only.
+
+RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some benchmark tests on arrays where it was the fastest of all.
+
 [[https://github.com/prasunanand/resume/blob/master/img/arf/add.png|alt=Matrix Addition]]
 
 [[https://github.com/prasunanand/resume/blob/master/img/arf/matmul.png|alt=Matrix Multiplication]]
