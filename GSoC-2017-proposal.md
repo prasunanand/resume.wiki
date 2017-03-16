@@ -274,12 +274,13 @@ end
 **Ruby Frontend:**
 
 **Benchmarks:**
+[[https://github.com/prasunanand/resume/blob/master/img/arf/add.png|alt=Matrix Addition]]
 
+[[https://github.com/prasunanand/resume/blob/master/img/arf/matmul.png|alt=Matrix Multiplication]]
 
+[[https://github.com/prasunanand/resume/blob/master/img/arf/det.png|alt=Matrix Determinat]]
 
-
-
-
+[[https://github.com/prasunanand/resume/blob/master/img/arf/lud.png|alt=Matrix LU Decomposition]]
 
 **Interfacing with NMatrix**
 
