@@ -127,9 +127,10 @@ One problem with GPUs is that they are different across platforms. Recent develo
 OpenCL is an open source low level API for sending code to GPUs and is now commonly available in software distributions. The ArrayFire accelerated computing library is a free, general-purpose, open-source library that simplifies the process of developing software by abstracting common routines, targeting parallel and massively-parallel architectures including CPUs, GPUs, and other hardware acceleration devices. ArrayFire works on devices from low-powered mobile phones to high-powered GPU-enabled supercomputers, including CPUs from all major vendors (Intel, AMD, ARM), GPUs from the dominant manufacturers (NVIDIA, AMD, and Qualcomm), as well as a variety of other accelerator devices on Windows, Mac, and Linux. Arrayfire is also increasingly available in software distributions.
 
 Currently, the Ruby community has these projects that bind OpenCL to Ruby:
-opencl-ruby: https://github.com/Nanosim-LIG/opencl-ruby
-Barracuda: https://github.com/lsegal/barracuda
-sgc-ruby-cuda: https://github.com/xman/sgc-ruby-cuda
+
+1. **opencl-ruby:** https://github.com/Nanosim-LIG/opencl-ruby
+2. **Barracuda:** https://github.com/lsegal/barracuda
+3. **sgc-ruby-cuda:** https://github.com/xman/sgc-ruby-cuda
 
 Developer activity and support for these projects is mixed at best, and they are tough to use as they involve writing kernels and require a lot of effort to be put in buffer/RAM optimisation.
 
@@ -168,7 +169,7 @@ I target the following Ruby runtimes for ArrayFire-rb:
 1. MRI
 2. JRuby
 
-**Implementation:**
+## Implementation:
 
 The implementation of ArrayFire-rb is highly inspired by NMatrix and NArray. The architecture of ArrayFire-rb can be represented by Fig. x.x and categorised into three parts:
 
@@ -242,7 +243,7 @@ extern "C" {
 }
 ```
 
-JRuby Backend:
+**JRuby Backend:**
 
 ```ruby
 require 'ext/vendor/ArrayFire.jar'
@@ -254,19 +255,17 @@ class Af_Array
 end
 ```
 
-Ruby Frontend:
+**Ruby Frontend:**
 
-Benchmarks:
-
-
+**Benchmarks:**
 
 
 
 
 
-Interfacing with NMatrix
 
 
+**Interfacing with NMatrix**
 
 
 
@@ -281,7 +280,9 @@ Interfacing with NMatrix
 
 
 
-Please provide a specific timeline for your project from application period until pencils-down. What benchmarks will you set for yourself? The greater the detail on this question and the previous, the better.
+
+
+**Please provide a specific timeline for your project from application period until pencils-down. What benchmarks will you set for yourself? The greater the detail on this question and the previous, the better.**
 
 
 # Timeline
