@@ -269,7 +269,7 @@ The ArrayFire-Java wrapper for matrix multiplication is done; the wrapper for de
 
 Repo Link: https://github.com/arrayfire/arrayfire-java
 
-Place `1libaf.so` in the Load path.
+Place `libaf.so` in the Load path.
 
 ```ruby
 require 'ext/vendor/ArrayFire.jar'
@@ -323,47 +323,93 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 
 # Timeline
 
-**Community bonding period**
+## Community bonding period
 
 
-Coding Period
+## Coding Period
 
-Week 1 - Week 2 (May 30 June 14 )
-MRI  n-Dimensional APIs 
+* Week 1 - Week 2 (May 30 June 14 )
+**MRI  n-Dimensional APIs**
 
-Week 3 - Week 4 ( June 15 - June 26)
-JRuby 2-Dimensional APIs
+***
+ 
 
-First Evaluation (June 26 - 30, 2017)
-Deliverables
+* Week 3 - Week 4 ( June 15 - June 26)
+**JRuby 2-Dimensional APIs**
 
-Week 5 - Week 6 (June 27 - July 11)
-JRuby n-dimensional APIs 
-
-Week 7 - Week 8 ( July 12 - July 26)
-Interfacing ArrayFire with NMatrix and NArray
-
-Second Evaluation July 24 - 28, 2017
-Deliverables
+***
 
 
-Week 9 - Week 10 (July 27 - August 11 ) 
-Testing ArrayFire on SuperComputers
+* First Evaluation (June 26 - 30, 2017)
+**Deliverables**
 
-Week 11 (August 11 - August 18)
-Buffer Period
+***
 
-Week 12 ( August 18 - August 30 )
-Documentation and Tutorials
+* Week 5 - Week 6 (June 27 - July 11)
+**JRuby n-dimensional APIs**
+
+***
+
+* Week 7 - Week 8 ( July 12 - July 26)
+**Interfacing ArrayFire with NMatrix and NArray**
+
+This is going to be tricky as we need to implement OpenCL backend for Ruby/JRuby. 
+
+Copying data from NMatrix object to an Af_Array would be implemented using the C code as its a lot faster than Ruby code. Similarly, java methods would be used to copy data in case of JRuby.
+
+In the nmatrix/lib/opencl directory there would be all the NMatrix wrappers that call the ArrayFire-rb equivalents. The frontend decides to call BLAS and LAPACK(CPU) routines or ArrayFire methods.
+
+For example, if I need to configure NMatrix#det to use ArrayFire I just need to add the following code in `lib/nmatrix/nmatrix-opencl.rb`
+
+```ruby
+class NMatrix
+  def det
+    af = Af_Array.new(@shape,@s)
+    af.det
+  end
+end
+```
+
+The final outcome should be that any program that uses NMatrix can switch to GPU by adding:
+
+```ruby
+require 'nmatrix/nmatrix-opencl'
+```
+
+Next, add changes to NMatrix tests. All the tests for NMatrix should be cleared.
+
+Test mixed_models(LMM) gem to use NMatrix with OpenCL backend
+
+When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed_models to pass. NMatrix is a dependency for mixed_models gem. I have to make just a few changes to get mixed_models running on OpenCL. 
+***
+
+* Second Evaluation July 24 - 28, 2017
+
+**Deliverables**
 
 
+***
 
+* Week 9 - Week 10 (July 27 - August 11 ) 
 
+**Testing ArrayFire on SuperComputers**
 
+***
 
+* Week 11 (August 11 - August 18)
 
+**Buffer Period**
 
+***
 
+* Week 12 ( August 18 - August 30 )
+
+**Documentation and Tutorials**
+
+* Release docs for the ArrayFire gem.
+* Write blog posts explaining how to utilize the ArrayFire gem for High Performance Computing. This will involve writing iruby notebooks.
+
+***
 
 **What is one long-term vision for something you'd like scientific software to be able to do. Think big picture, not necessarily realistic in the short term.**
 
