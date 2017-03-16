@@ -1,17 +1,21 @@
 # Contact information
 
 Name : Prasun Anand
+
 Email : prasunanand.bitsp@gmail.com
+
 Github Username: prasunanand
+
 Phone : +919767903984
 
-*Why do you like Ruby, and why do you want to work on SciRuby?
+**Why do you like Ruby, and why do you want to work on SciRuby?**
+
 As a web developer, I was introduced to Ruby initially via Ruby on Rails and soon the beauty and the productivity of the language got me hooked on to it. In addition to the elegance of the language, a wonderful ecosystem and a very helpful community made it impossible for me to leave Ruby and this has been my go to language for all tasks, ranging from a simple script to complex web apps.
 
 There is one thing that always bothered me though, people often associate ruby with only rails and usually do not know about other use cases of Ruby. Projects like SciRuby bring the best out of both worlds, increased productivity due to Ruby and also it opens up a whole new world of scientific tools to the Ruby community. I hope to see Ruby beyond just a language for web development, and for that I feel SciRuby is an excellent platform. 
 
 
-What do you like about science and why? What area do you like best?
+**What do you like about science and why? What area do you like best?**
 
 Science is all about how things work. It addresses a fundamental human need of curiosity. Human beings by nature are curious about figuring stuff out for themselves and once they have figured out the reason they want to develop on it creatively. Science provides this opportunity for reasoning and creativity to merge into one another. As a student there is perhaps no other field that lets me explore my creative and reasoning potential to an extent like science.
 
@@ -20,7 +24,7 @@ Science is all about how things work. It addresses a fundamental human need of c
 
 
 
-*Describe your experience with the following: Ruby, C, C++, other languages.*
+**Describe your experience with the following: Ruby, C, C++, other languages.**
 
 C is the language through which I was introduced to Computer Programming in my first year of college. I prefer C for competitive coding. 
 
@@ -38,69 +42,85 @@ I came across some great libraries that have made GPU computing very easy by the
 
 Very recently, 	I got a chance to explore D(which claims to be a better C when considering a Systems Programming Language). I worked on GWAS tool which is used for analysis of mixed-models. D lacks a mature linear-algebra library. Thanks to my GSoC 2016 project, I could easily build a linear-algebra core from scratch. I intend to release it separately in future as a library called “Dmatrix”.
 
-* Describe your educational background (school, degree plan, major, past degrees, research area, publications, etc.). *
-*Education:* 
+**Describe your educational background (school, degree plan, major, past degrees, research area, publications, etc.).**
+
+**Education:** 
 
 I am a fifth-year student at BITS Pilani KK Birla Goa Campus, Goa, India pursuing a dual degree in M.Sc. in Biological Sciences and B.E. in Chemical Engineering. I am inclined more towards Biological Sciences.
 
-*Research Area:*
+**Research Area:**
+
 BioInformatics, High Performance Computing
 Compiler Design => I am exploring this field   
 
 
-Have you offered any pull requests for SciRuby or contributed in other ways? Please provide links, if possible. Past contributions are required, and must be in the form of code. Documentation contributions are also beneficial.
-Work Experience:
+**Have you offered any pull requests for SciRuby or contributed in other ways? Please provide links, if possible. Past contributions are required, and must be in the form of code. Documentation contributions are also beneficial.**
 
-Open-source Contributions
-BioJavascript:
-Created the growth curve for the stats page of BioJS. The website is hosted at stats.biojs.net. Worked with stockchart.js. Merged PR : [1]
-Developed the new UI of edu page of BioJS. The website is hosted at edu.biojs.net. Worked with Jekyll, Bootstrap. Merged PR : [2], 
-	      2. Jquery Foundation:
-Worked on the CSS-Chassis project. Added Semantic UI and Kendo-UI to the performance testing. Merged PRs : [3], [4]
-	      3. SciRuby
-Port NMatrix to JRuby: Google Summer of Code 2016
-	      4. ArrayFire
-Working on ArrayFire-Ruby and ArrayFire-D
-                  5. Faster_lmm_d 
-A fast LMM for Genome-Wise Association Studies. Since, D currently doesn’t have a mature linear algebra core, I wrote a lot of linear algebra code myself and it will released as a separate library in near future.
+**Work Experience:**
 
-Gems Published
+**Open-source Contributions**
 
-Mitab Parser : A ruby parser for PSI-MITab files.  https://rubygems.org/gems/mitab
+1. BioJavascript:
+  * Created the growth curve for the stats page of BioJS. The website is hosted at stats.biojs.net. 
+  * Worked with stockchart.js. 
+  * Merged PR : [1]
+  * Developed the new UI of edu page of BioJS. The website is hosted at edu.biojs.net. Worked with Jekyll, Bootstrap. 
+  * Merged PR : [2]
 
-*What other commitments do you have this summer aside from GSoC? What obstacles do you foresee this summer as far as contributing the full forty hours per week during the GSoC period?*
+2. Jquery Foundation:
+  * Worked on the CSS-Chassis project. Added Semantic UI and Kendo-UI to the performance testing. 
+  * Merged PRs : [3], [4]
+
+3. SciRuby
+  * Port NMatrix to JRuby: Google Summer of Code 2016
+	      
+4. ArrayFire
+  * Working on ArrayFire-Ruby and ArrayFire-D
+                  
+5. Faster_lmm_d 
+  * A fast LMM for Genome-Wise Association Studies. Since, D currently doesn’t have a mature linear algebra core, I wrote a lot of linear algebra code myself and it will released as a separate library in near future.
+
+**Gems Published**
+
+**Mitab Parser** : A ruby parser for PSI-MITab files.  https://rubygems.org/gems/mitab
+
+**What other commitments do you have this summer aside from GSoC? What obstacles do you foresee this summer as far as contributing the full forty hours per week during the GSoC period?**
 
 None.
 
 I do not think any obstacles would arise that would prevent me from committing forty hours per week in the summer period. If any unexpected obstacles do arise I would do my best to overcome them as I am quite excited to work in this project and it would take priority over everything else.
 
-*Are you planning any fun vacations this summer?*
+**Are you planning any fun vacations this summer?**
+
 No
 
-*How many classes are you taking this summer?*
+**How many classes are you taking this summer?**
+
 0
 
-*Do you have any other employment this summer?*
+**Do you have any other employment this summer?**
+
 No
 
-Please talk a bit about any past GSoC projects in which you have participated. If you've done GSoC before, how could we reach your mentor(s)?
-	GSoC 2016 with Ruby Science Foundation
+**Please talk a bit about any past GSoC projects in which you have participated. If you've done GSoC before, how could we reach your mentor(s)?**
 
-Please propose a project you would like to work on. Successful proposals will require advanced planning, communication with the project administrators and mentors, and likely a great deal of research on specific methods for achieving your project goals (e.g., what algorithms will you use? What frameworks?). A good place to start is the Ideas Page. You should also consider lurking on our IRC channel (#sciruby on FreeNode). Participation in listserv discussions is strongly recommended.
+GSoC 2016 with Ruby Science Foundation
 
-Project Proposal
+**Please propose a project you would like to work on. Successful proposals will require advanced planning, communication with the project administrators and mentors, and likely a great deal of research on specific methods for achieving your project goals (e.g., what algorithms will you use? What frameworks?). A good place to start is the Ideas Page. You should also consider lurking on our IRC channel (#sciruby on FreeNode). Participation in listserv discussions is strongly recommended.**
 
-Title
+# Project Proposal
+
+## Title
 
 Creating the fastest math libraries for Ruby by using the GPU through OpenCL and ArrayFire.
 
-Abstract
+## Abstract
 
 Few people realise it, but even modest computers today, including mobile phones, have powerful GPUs. And these GPUs can be used serially and in parallel to CPUs, potentially delivering awesome performance.
 
 In this project I want to make it possible to combine the beauty of Ruby with transparent GPU processing so that software developers can easily use that power when available, and farm out computations transparently to GPU and CPU. This will work both on client computers and on servers that make use of TESLA's and Intel Xeon Phi solutions.
 
-Background
+## Background
 
 One problem with GPUs is that they are different across platforms. Recent development in libraries such as OpenCL and ArrayFire make it easier to abstract away underlying architecture. The ArrayFire gem I intend to develop will support JRuby as well as standard Ruby. Initially I will be exposing ArrayFire linear algebra functionality to Ruby.
 
@@ -128,44 +148,50 @@ This project is about providing the next step: to make the ArrayFire gem provide
 After developing the ArrayFire gem I hope we can generalise Ruby operations in other parts of Ruby libraries and give Ruby programs a free performance boost.
 
 
-Technical Description
+## Technical Description
 
-Dtypes: 
+**Dtypes:**
+
 For GSoC period I will work only on doubles(float64).
 
-Stypes:
+**Stypes:**
+
 For GSoC period I will work on dense matrices.
 
-Dimensions:
+**Dimensions:**
+
 ArrayFire is targeted for matrices of at-most 4 dimension for sets of problems, it targets to solve. I am mostly concerned for 2 dimensional matrices for GSoC period.
 
-Ruby Runtimes:
-I target the following Ruby runtimes for ArrayFire-rb;
-MRI
-JRuby
+**Ruby Runtimes:**
 
-Implementation:
+I target the following Ruby runtimes for ArrayFire-rb:
+1. MRI
+2. JRuby
+
+**Implementation:**
+
 The implementation of ArrayFire-rb is highly inspired by NMatrix and NArray. The architecture of ArrayFire-rb can be represented by Fig. x.x and categorised into three parts:
-Ruby Frontend
-MRI Frontend
-JRuby backend
 
-MRI backend
+1. Ruby Frontend
+2. MRI Frontend
+3. JRuby backend
+
+**MRI backend**
+
 Af_Array will use a C extension to store the dimension and elements of array. Like NMatrix, C++ would be mostly used to write the Ruby backend. ArrayFire is implemented in C++ and it is easy to use C++ for implementing the backend once mangling issues are taken care of.
-
-
 
 If a templated global C++ function needs to be accessed from C (e.g., for either API or the Ruby interface), the following convention is utilized(borrowed from NMatrix):
 
 The C++ function is placed in a namespace (e.g., namespace arf { }) or is declared static if possible. The C function receives the prefix af_, e.g., arf_multiply() (this function also happens to be static).
 
-Note: ArrayFire uses namespace af. So, care must be taken while binding to the Ruby Frontend(ruby_nmatrix.c).
+**Note: ArrayFire uses namespace af. So, care must be taken while binding to the Ruby Frontend(ruby_nmatrix.c).**
 
-C macros are capitalized and generally have the prefix ARF_, as with ARF_DTYPE().
-C functions (and macros, for consistency) are placed within extern "C" { } blocks to turn off C++ mangling.
-C macros (in extern blocks) may represent C++ constants (which are always defined in namespace af {} or a child thereof).
-I will define ArrayFire-specific allocation macros that mirror the ruby ones(borrowed from NMatrix).ARF_ALLOC(type), ARF_CONSERVATIVE and ARF_FREE(type) would be used to manage memory. More information can be found here.
+* C macros are capitalized and generally have the prefix ARF_, as with ARF_DTYPE().
+* C functions (and macros, for consistency) are placed within extern "C" { } blocks to turn off C++ mangling.
+* C macros (in extern blocks) may represent C++ constants (which are always defined in namespace af {} or a child thereof).
+* I will define ArrayFire-specific allocation macros that mirror the ruby ones(borrowed from NMatrix).ARF_ALLOC(type), ARF_CONSERVATIVE and ARF_FREE(type) would be used to manage memory. More information can be found here.
 
+```c
 #include <ruby.h>
 typedef struct AF_STRUCT
 {
@@ -180,7 +206,9 @@ void Init_arrayfire() {
  Blas = rb_define_class_under(ArrayFire, "BLAS", rb_cObject);
  rb_define_singleton_method(Blas, "matmul", (METHOD)arf_matmul, 2);
 }
+```
 
+```cpp
 static VALUE arf_matmul(VALUE self, VALUE left_val, VALUE right_val){
  afstruct* left;
  afstruct* right;
@@ -212,9 +240,11 @@ namespace arf {
 extern "C" {
    #include "arrayfire.c"
 }
+```
 
 JRuby Backend:
 
+```ruby
 require 'ext/vendor/ArrayFire.jar'
 class Af_Array
   attr_accessor :dims, :elements
@@ -222,6 +252,7 @@ class Af_Array
     Blas.matmul(self.arr, other)
   end
 end
+```
 
 Ruby Frontend:
 
@@ -253,9 +284,9 @@ Interfacing with NMatrix
 Please provide a specific timeline for your project from application period until pencils-down. What benchmarks will you set for yourself? The greater the detail on this question and the previous, the better.
 
 
-Timeline
+# Timeline
 
-Community bonding period
+**Community bonding period**
 
 
 Coding Period
@@ -297,27 +328,27 @@ Documentation and Tutorials
 
 
 
-What is one long-term vision for something you'd like scientific software to be able to do. Think big picture, not necessarily realistic in the short term.
+**What is one long-term vision for something you'd like scientific software to be able to do. Think big picture, not necessarily realistic in the short term.**
 
 I would like the scientific software to decrease the computation time to such an extent that even the largest practical data sets be computed within milli-seconds. Scientific softwares must not make the users wait for the output.
 
-What are your hobbies, aside from coding? Tell us a little about yourself that isn't reflected in the rest of your application. What do you want to do with your life (if you have any idea)?
+**What are your hobbies, aside from coding? Tell us a little about yourself that isn't reflected in the rest of your application. What do you want to do with your life (if you have any idea)?**
 
 I was brought up in this typical Indian home where studying was the thing that all kids did. As I entered my university I continued to do the same. I discovered coding here. Coding became my hobby and gradually over the years it became my passion. Whenever I am tired and stressed out with coding I turn to movies and TV shows. 
-In the past three years I have developed a growing interest in the Indian political scenario. I like to watch televised debates between leaders over various issues of national and local importance. I actively follow the policies and bills passed and read on different forums what the public is thinking and come to terms with it by forming my own opinions. This hobby was started quite recently and I would like to develop a critical outlook to comment, critique and suggest changes on a public scale.
-Regarding what I want to with my life, I haven’t formed a clear idea in my mind but there is something that drives me towards entrepreneurship. I see myself as CTO of a startup, that is disruptive and actively growing a few years down the line. What the startup will be about and with whom I will be working, I have no idea, but things will work out.
+
+Regarding what I want to with my life, this last year I have come to appreciate Science as a future career prospect and where I want to end up working on. I am highly interested in applying for a Ph.D. program where I can improve and use my skills to work on complex problems, optimize the solutions and contribute to the society. If not, open-source will always be there to support me.
 
 
-What else do you think we should have asked but didn't? Propose a question of your own and answer it here.
+**What else do you think we should have asked but didn't? Propose a question of your own and answer it here.**
 
-Why should you contribute to open-source software?
+**Why should you contribute to open-source software?**
 
 I think open-source software development is about helping the community with high-quality software engineered with the best ideas and methodologies that we can come-up with. The Open-source community continuously comes up with new ideas and tries to make things better.
 Also, it’s about how one can become a better programmer. Contributing to Open-source software development teaches me to write better code, learn the best coding practices and the latest software stack.
 
 I feel contributing to open-source adds a lot to my own skills and resume. For example, anyone can use a framework for software development; but it’s challenging to develop one. It is also exciting when you successfully develop a framework, and the community appreciates it.
 
-Bonus question: One aim of the Ruby Science Foundation (SciRuby) is to increase diversity in open source science software development. How do we get more women interested in open source software development and science? How do we get more people from underrepresented groups involved?
+**Bonus question: One aim of the Ruby Science Foundation (SciRuby) is to increase diversity in open source science software development. How do we get more women interested in open source software development and science? How do we get more people from underrepresented groups involved?**
 
 
 Ruby Science Foundation could have outreach programs for the underrepresented by setting up 48-hours workshops free-of-cost.
