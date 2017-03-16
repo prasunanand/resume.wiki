@@ -303,21 +303,6 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 
 **Interfacing with NMatrix**
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Please provide a specific timeline for your project from application period until pencils-down. What benchmarks will you set for yourself? The greater the detail on this question and the previous, the better.**
 
 
@@ -329,28 +314,33 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 ## Coding Period
 
 * Week 1 - Week 2 (May 30 June 14 )
+
 **MRI  n-Dimensional APIs**
 
 ***
  
 
 * Week 3 - Week 4 ( June 15 - June 26)
+
 **JRuby 2-Dimensional APIs**
 
 ***
 
 
 * First Evaluation (June 26 - 30, 2017)
+
 **Deliverables**
 
 ***
 
 * Week 5 - Week 6 (June 27 - July 11)
+
 **JRuby n-dimensional APIs**
 
 ***
 
 * Week 7 - Week 8 ( July 12 - July 26)
+
 **Interfacing ArrayFire with NMatrix and NArray**
 
 This is going to be tricky as we need to implement OpenCL backend for Ruby/JRuby. 
