@@ -137,11 +137,11 @@ ArrayFire-Python, PyOpenCL and PyCUDA are the main competitors. ArrayFire-Python
 
 I have started working on an ArrayFire gem and bindings for Ruby and JRuby. I think it crucial that both Rubies have access to the functionality. It will be suitable for any application that requires numeric processing. What excites me particularly is that it will create endless possibilities for scientific computation. My gem will bring with it the large collection of functionality that is already addressed by ArrayFire algorithms for linear algebra, data science, machine learning, computer vision, computational fluid dynamics, bioinformatics, etc. Performance increases can already be achieved for simple summing and sorting of arrays.
 
-ArrayFire brings a great advance over OpenCL because
+ArrayFire brings a great advance over OpenCL because:
 
-It abstracts away from the difficult task of writing kernels for multiple architectures; handling memory management, and performing tuning and optimisation.
-It is optimised both for common NVIDIA and AMD GPUs.
-It has great support and a lot of community developer activity.
+1. It abstracts away from the difficult task of writing kernels for multiple architectures; handling memory management, and performing tuning and optimisation.
+2. It is optimised both for common NVIDIA and AMD GPUs.
+3. It has great support and a lot of community developer activity.
 
 This project is about providing the next step: to make the ArrayFire gem provide NMatrix operations. There exists a port of ArrayFire to the JVM which I will use for JRuby. Its bindings, however, are incomplete, so I will also need to add bindings to this library. As in my GSoC project I will use the Ruby LMM library to measure performance. This library contains a number of critical matrix operations, which we will apply to different sized matrices in real life scenarios. The goal of the LMM developers is to run this software on Intel Xeon Phi supercomputers in New Orleans and Knoxville, using my gem.
 
