@@ -398,6 +398,12 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 * Week 9 - Week 10 (July 27 - August 11 ) 
 
 **Testing ArrayFire on SuperComputers**
+* Searching and Sorting
+* Sum
+* Maximum/ Minimum
+* Mean and Deviation along dimension
+* Shortcuts
+* Frobenius Norm
 
 ***
 
