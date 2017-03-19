@@ -27,11 +27,11 @@ Programming started as a hobby when I wanted to develop some cool websites. I ta
 
 After that, I learnt Python, Django and AngularJS to develop the very basic prototype of a discussion platform at [Awaremonk](www.awaremonk.com) where I was interning in the summers after my third year of college.
 
-Developing the new site for edu.biojs.net I had to learn Ruby to work with the existing codebase. Gradually, I learnt Ruby on Rails to develop websites.
+Developing the new site for [edu.biojs.net](http://edu.biojs.net) I had to learn Ruby to work with the existing codebase. Gradually, I learnt Ruby on Rails to develop websites.
 
-And contributing to [css-chassis]() project for Jquery Foundation, I dived deep into Javascript, learnt nodejs.
+And contributing to [css-chassis](https://github.com/jquery/css-chassis/commits?author=prasunanand) project for Jquery Foundation, I dived deep into Javascript, learnt nodejs.
 
-I worked on “Port NMatrix to JRuby” in the context of GSoC 2016.
+I worked on “Port NMatrix to JRuby” in the context of GSoC 2016. During this period, I learnt a lot about Java, Ruby, C, C++ in detail.
 
 After GSoC 2016, I got even more interest in scientific computing and number crunching. I explored GPU computation technologies like OpenCL and Nvidia CUDA. Heterogeneous Parallel Computing is extremely interesting for me as it enhances the speed of programs handling Big Data.
  
@@ -278,8 +278,15 @@ class Af_Array
   end
 end
 ```
+The jruby backend will need to ensure:
+1. Copying doesn't take place.
+2. Coercion of values doesn't take place.
+3. Chaining to Java methods for speed.
 
 **Ruby Frontend:**
+
+Once the core is implemented, Ruby frontend will be used to enhance the capabilities of the existing methods. 
+`#each_with_indices` will be used to implement `#rank` and `#pretty_print`. Similarly, shortcuts for matrix generation will be implemented , for example `#zeros`, `#ones`, `#diagonal` , etc.
 
 **Benchmarks:**
 
@@ -287,7 +294,7 @@ I wrote the sample code used for benchmarking and generating the plots below whi
 
 https://github.com/prasunanand/ArrayFire-rb-benchmark
 
-Matrix addition and matrix multiplication have been benchmarked using Ruby and JRuby. I was to benchmark determinant and lu decomposition on MRI only.
+Matrix addition and matrix multiplication have been benchmarked using Ruby and JRuby. I was able to benchmark determinant and lu decomposition on MRI only.
 
 RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some benchmark tests on arrays where it was the fastest of all.
 
@@ -420,13 +427,13 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 
 * Week 9 - Week 10 (July 27 - August 11 ) 
 
-**Testing ArrayFire on SuperComputers**
 * Searching and Sorting
 * Sum
 * Maximum/ Minimum
 * Mean and Deviation along dimension
-* Shortcuts
 * Frobenius Norm
+* Shortcuts
+
 
 ***
 
@@ -444,6 +451,10 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 * Write blog posts explaining how to utilize the ArrayFire gem for High Performance Computing. This will involve writing iruby notebooks.
 
 ***
+
+## Future Work
+
+After the grant period I intend to add more functionality to the ArrayFire gem by adding wrappers for Signal Processing and Statistics. In the future, Ruby will have its own rich machine-learning libraries like sci-kit learn. The ArrayFire gem would certainly contribute a lot to the performance of these libraries.
 
 **What is one long-term vision for something you'd like scientific software to be able to do. Think big picture, not necessarily realistic in the short term.**
 
