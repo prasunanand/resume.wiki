@@ -352,6 +352,8 @@ ArrayFire for JRuby will depend on ArrayFire.jar which will be compiled and pack
 
 An Af_Array can be easily implemented to store the elements of an n-dimensional Ruby. Currently ArrayFire-java uses Array class instead of Af_Array to store the matrix. This results in warnings when importing the Array class. 
 
+Creating an Af_Array is as simple as:
+
 ```ruby
 require_relative './ext/ArrayFire.jar'
 java_import 'com.arrayfire.Array'
@@ -362,11 +364,6 @@ class Af_Array
     @elements = Af_Array.new elements
   end
 end
-```
-
-Creating an Af_Array is as simple as:
-
-```ruby
 ```
 
 * BLAS functionalities
@@ -418,9 +415,14 @@ end
 
 **JRuby n-dimensional APIs**
 
-* Strides
-* Enumerators
+* Strides and Enumerators
+
+For enumerators, I will use Java code to prevent any issues with speed and error
+with type coercion. Strides can be calculated just like [NMatrix for JRuby](https://github.com/SciRuby/nmatrix/blob/master/lib/nmatrix/jruby/slice.rb#L59). 
+
 * Helper Functions
+
+It will be implemented on Ruby frontend and would already be covered by MRI.
 
 ***
 
