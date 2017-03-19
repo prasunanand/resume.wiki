@@ -6,41 +6,38 @@ Email : prasunanand.bitsp@gmail.com
 
 Github Username: prasunanand
 
-Phone : +919767903984
+Phone : 
 
 **Why do you like Ruby, and why do you want to work on SciRuby?**
 
-As a web developer, I was introduced to Ruby initially via Ruby on Rails and soon the beauty and the productivity of the language got me hooked on to it. In addition to the elegance of the language, a wonderful ecosystem and a very helpful community made it impossible for me to leave Ruby and this has been my go to language for all tasks, ranging from a simple script to complex web apps.
+As a web developer, I was introduced to Ruby initially via Ruby on Rails and soon the beauty and the productivity of the language got me hooked. In addition to the elegance of the language, a wonderful ecosystem and a very helpful community it has become my favorite language for all tasks, ranging from a simple script to complex web apps.
 
-There is one thing that always bothered me though, people often associate ruby with only rails and usually do not know about other use cases of Ruby. Projects like SciRuby bring the best out of both worlds, increased productivity due to Ruby and also it opens up a whole new world of scientific tools to the Ruby community. I hope to see Ruby beyond just a language for web development, and for that I feel SciRuby is an excellent platform. 
-
+SciRuby bring the best out of two worlds: increased productivity due to Ruby and a whole new world of scientific tools for the Ruby community. I hope to see Ruby beyond just a language for web development, and for that I feel SciRuby is an excellent platform.
 
 **What do you like about science and why? What area do you like best?**
 
-Science is all about how things work. It addresses a fundamental human need of curiosity. Human beings by nature are curious about figuring stuff out for themselves and once they have figured out the reason they want to develop on it creatively. Science provides this opportunity for reasoning and creativity to merge into one another. As a student there is perhaps no other field that lets me explore my creative and reasoning potential to an extent like science.
-
-
-
-
-
+Science is about how things work. It addresses a fundamental human need of curiosity. Science provides an opportunity for reasoning and creativity to merge into one.
+-- add--
 
 **Describe your experience with the following: Ruby, C, C++, other languages.**
 
-C is the language through which I was introduced to Computer Programming in my first year of college. I prefer C for competitive coding. 
+C is the language through which I was introduced to Computer Programming in my first year of college.
 
-I am a self-taught Computer Programmer. It started as a hobby when I wanted to develop some cool websites. I taught myself HTML, CSS, JS and PHP. I interned at Biotech Park, Lucknow, India, where I set-up a standalone BLAST server and developed a CRUD based application to study gene based biomarkers.
+Programming started as a hobby when I wanted to develop some cool websites. I taught myself HTML, CSS, JS and PHP. I interned at Biotech Park, Lucknow, India, where I set-up a standalone BLAST server and developed a CRUD based application to study gene based biomarkers.
 
-After that, I learnt Python, Django and AngularJS to develop the website where I was interning in the summers after my third year of college.
+After that, I learnt Python, Django and AngularJS to develop the very basic prototype of a discussion platform at [Awaremonk](www.awaremonk.com) where I was interning in the summers after my third year of college.
 
-Ruby is very elegant. The coding style is what I like the most. While developing the new site for edu.biojs.net I had to learn Ruby to work with the existing codebase. Gradually, I learnt Ruby on Rails to develop websites.
+Developing the new site for edu.biojs.net I had to learn Ruby to work with the existing codebase. Gradually, I learnt Ruby on Rails to develop websites.
 
-While contributing to css-chassis project for Jquery Foundation, I dived deep into Javascript, learnt nodejs.
+And contributing to [css-chassis]() project for Jquery Foundation, I dived deep into Javascript, learnt nodejs.
 
-After GSoC 2016, I got even more interest in scientific computing and number crunching. I explored GPU computation technologies like OpenCL and Nvidia CUDA. Heterogeneous Parallel Computing is extremely interesting for me that enhances the speed of programs handling Big Data.
+I worked on “Port NMatrix to JRuby” in the context of GSoC 2016.
 
+After GSoC 2016, I got even more interest in scientific computing and number crunching. I explored GPU computation technologies like OpenCL and Nvidia CUDA. Heterogeneous Parallel Computing is extremely interesting for me as it enhances the speed of programs handling Big Data.
+ 
 I came across some great libraries that have made GPU computing very easy by the set of APIs provided, for example, ArrayFire. The presence of GPU computing libraries for Ruby is next to non-existent. I took the task of creating ArrayFire wrapper for Ruby and was successful in implementing a few of the functionalities.
 
-Very recently, 	I got a chance to explore D(which claims to be a better C when considering a Systems Programming Language). I worked on GWAS tool which is used for analysis of mixed-models. D lacks a mature linear-algebra library. Thanks to my GSoC 2016 project, I could easily build a linear-algebra core from scratch. I intend to release it separately in future as a library called “Dmatrix”.
+Very recently, 	I got a chance to explore D(which claims to be a better C when considering a Systems Programming Language). I worked on [faster_lmm_d](https://github.com/prasunanand/faster_lmm_d), a GWAS tool, under the mentorship of Pjotr Prins, which is used for analysis of mixed-models. D lacks a mature linear-algebra library. Thanks to my GSoC 2016 project, I could easily build a linear-algebra core from scratch. I intend to release it separately in future as a library called “Dmatrix”.
 
 **Describe your educational background (school, degree plan, major, past degrees, research area, publications, etc.).**
 
@@ -55,10 +52,10 @@ of cross-disciplinary knowledge in Biology, Maths and Computer Science. I find i
 large amount of data by handling large amount of data where availability of processing resource is a constraint.
 I also like how visualization tools help in making sense of a large amount of data. Since, last year I have been
 exploring High Performance Computing for fast algorithms and processing Big Data. Hacking the ArrayFire codebase
-was an interesting journey and I enjoy it a lot.
+was an interesting journey and I still enjoy it.
 
 I am very keen to explore the field of Compiler Design. I am inspired by the works in field of LLVM, 
-truffleRuby, JRuby and MRI. My goal is to hack the MRI garbage collector to handle large amount of data. For example, 
+truffleRuby, JRuby and MRI. My goal is to hack the MRI garbage collector to handle large amount of objects. For example, 
 MRI garbage collector has evolved a lot as Rails grew. Now its high time for Ruby Garbage Collector to evolve to 
 cater to the needs of Number Crunching.   
 
@@ -79,26 +76,27 @@ cater to the needs of Number Crunching.
 1. BioJavascript:
   * Created the growth curve for the stats page of BioJS. The website is hosted at stats.biojs.net. 
   * Worked with stockchart.js. 
-  * Merged PR : [1]
-  * Developed the new UI of edu page of BioJS. The website is hosted at edu.biojs.net. Worked with Jekyll, Bootstrap. 
-  * Merged PR : [2]
+  * Merged PR : [1](https://github.com/biojs/biojs-stats/pull/1)
+  * Developed the new UI of [tutorial website](https://edu.biojs.net) of BioJS. Worked with Jekyll, Bootstrap. 
+  * Merged PR : [2](https://github.com/biojs/biojs-stats/pull/1)
 
 2. Jquery Foundation:
   * Worked on the CSS-Chassis project. Added Semantic UI and Kendo-UI to the performance testing. 
-  * Merged PRs : [3], [4]
+  * Merged PRs : [3](https://github.com/jquery/css-chassis/pull/46), [4](https://github.com/jquery/css-chassis/pull/55)
 
 3. SciRuby
   * Port NMatrix to JRuby: Google Summer of Code 2016
+  * Merged PR: [1](https://github.com/SciRuby/nmatrix/pull/558)
 	      
 4. ArrayFire
-  * Working on ArrayFire-Ruby and ArrayFire-D
+  * Working on [ArrayFire-Ruby](https://github.com/arrayfire/arrayfire-rb) and ArrayFire-D(https://github.com/arrayfire/arrayfire-d)
                   
 5. Faster_lmm_d 
   * A fast LMM for Genome-Wise Association Studies. Since, D currently doesn’t have a mature linear algebra core, I wrote a lot of linear algebra code myself and it will released as a separate library in near future.
 
 **Gems Published**
 
-**Mitab Parser** : A ruby parser for PSI-MITab files.  https://rubygems.org/gems/mitab
+**Mitab Parser** : A ruby parser for PSI-MITab files. [Link](https://rubygems.org/gems/mitab)
 
 **What other commitments do you have this summer aside from GSoC? What obstacles do you foresee this summer as far as contributing the full forty hours per week during the GSoC period?**
 
@@ -120,7 +118,7 @@ No
 
 **Please talk a bit about any past GSoC projects in which you have participated. If you've done GSoC before, how could we reach your mentor(s)?**
 
-GSoC 2016 with Ruby Science Foundation
+[GSoC 2016 with Ruby Science Foundation](https://summerofcode.withgoogle.com/archive/2016/projects/4640058522992640/)
 
 **Please propose a project you would like to work on. Successful proposals will require advanced planning, communication with the project administrators and mentors, and likely a great deal of research on specific methods for achieving your project goals (e.g., what algorithms will you use? What frameworks?). A good place to start is the Ideas Page. You should also consider lurking on our IRC channel (#sciruby on FreeNode). Participation in listserv discussions is strongly recommended.**
 
@@ -430,7 +428,7 @@ I would like the scientific software to decrease the computation time to such an
 
 I was brought up in this typical Indian home where studying was the thing that all kids did. As I entered my university I continued to do the same. I discovered coding here. Coding became my hobby and gradually over the years it became my passion. Whenever I am tired and stressed out with coding I turn to movies and TV shows. 
 
-Regarding what I want to with my life, this last year I have come to appreciate Science as a future career prospect and where I want to end up working on. I am highly interested in applying for a Ph.D. program where I can improve and use my skills to work on complex problems, optimize the solutions and contribute to the society. If not, open-source will always be there to support me.
+Regarding what I want to with my life, this last year I have come to appreciate Science as a future career prospect and where I want to end up working on. I am highly interested in applying for a Ph.D. program where I can improve and use my skills to work on complex problems, optimize the existing solutions. If not, open-source will always be there to help me to show my skills and creativity.
 
 
 **What else do you think we should have asked but didn't? Propose a question of your own and answer it here.**
