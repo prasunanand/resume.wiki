@@ -322,18 +322,22 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 
 **MRI  n-Dimensional APIs**
 
-* Strides
+* Strides and Enumerators
+
+Strides and Enumerators are necessary so that it can also be used as an independent library.
 
 Storing an n-dimensional array when dimension is greater than 2, we need to calculate the stride along different dimensions. This helps in accessing the corresponding elements and elements along a particular dimension/rank.
-Thus #[] and #[]= will be implemented to get and set the elements of an array.
+Thus `#[]` and `#[]=` will be implemented to get and set the elements of an array.
 
-* Enumerators
+The beauty and simplicity of the ArrayFire library will greatly depend on methods like `#row` `#column` `#rank` to easily access the element(s). This will depend on implementing `#each` and `#each_with_indices` that can map to specific elements and yield according to the blocks passed. For MRI, this can be easily implemented by borrowing relevant code from NMatrix-MRI.
 
-The beauty and simplicity of the ArrayFire library will greatly depend on methods like #row #column #rank to easily access the element(s). This will depend on implementing #each and #each_with_indeces that can map to specific elements and yield according to the blocks passed. For MRI, this can be easily implemented by borrowing relevant code from NMatrix-MRI.
+`#each_with_indices` can be implemented as [link](https://github.com/SciRuby/nmatrix/blob/fd69224618e80ee3f65543cb78fc296995b0ef07/ext/nmatrix/storage/dense.cpp#L192).
+
+
 
 * Helper Functions
 
-Implement #pretty_print #to_a , just like NMatrix.
+Implement `#pretty_print` and `#to_a` , just like [NMatrix](https://github.com/SciRuby/nmatrix/blob/master/lib/nmatrix/nmatrix.rb#L175).
 
 ***
  
