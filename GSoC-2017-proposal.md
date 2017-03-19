@@ -313,9 +313,13 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 
 ## Coding Period
 
-* Week 1 - Week 2 (May 30 June 14 )
+* Week 1 - Week 2 (May 30 - June 14 )
 
 **MRI  n-Dimensional APIs**
+
+* Strides
+* Enumerators
+* Helper Functions
 
 ***
  
@@ -324,6 +328,10 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 
 **JRuby 2-Dimensional APIs**
 
+* Creation  of Af_Array
+* BLAS functionalities
+* LAPACK functionalities
+
 ***
 
 
@@ -331,11 +339,18 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 
 **Deliverables**
 
+1. Linear Algebra Support for N-dimensional matrices using ArrayFire on MRI
+2. Linear Algebra Support for 2-dimensional matrices using ArrayFire on JRuby
+
 ***
 
 * Week 5 - Week 6 (June 27 - July 11)
 
 **JRuby n-dimensional APIs**
+
+* Strides
+* Enumerators
+* Helper Functions
 
 ***
 
