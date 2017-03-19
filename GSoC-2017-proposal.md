@@ -348,6 +348,18 @@ ArrayFire for JRuby will depend on ArrayFire.jar which will be compiled and pack
 
 An Af_Array can be easily implemented to store the elements of an n-dimensional Ruby. Currently ArrayFire-java uses Array class instead of Af_Array to store the matrix. This results in warnings when importing the Array class. 
 
+```ruby
+require_relative './ext/ArrayFire.jar'
+java_import 'com.arrayfire.Array'
+
+class Af_Array
+  def initialize(dims, elements)
+    @dims = dims
+    @elements = Af_Array.new elements
+  end
+end
+```
+
 Creating an Af_Array is as simple as:
 
 ```ruby
@@ -357,10 +369,34 @@ Creating an Af_Array is as simple as:
 
 Implement BLAS functionalities #matMul #matMulT to get dot of a matrix with another with or without Transpose.
 
+```ruby
+class BLAS
+  def self.matMul(other)
+    result = create_dummy_af_array
+    #check dimension
+    raise(ShapeError, "Cannot multiply matrices with different dimension") if (@dim[1] != other.dim[0])
+    result.s = Blas.matmul(self, other)
+    result
+  end
+end
+```
+
 * LAPACK functionalities
 
 Implement LAPACK functionalities, determinants, LU Factorization, Cholesky Factorization, QR factorization, Singular Vector Decomposition.
 
+```ruby
+class LAPACK
+  def self.solve(lhs, rhs)
+    result = create_dummy_af_array
+    raise(ShapeError, "Must be called on square matrix") unless lhs.dim == 2 && lhs.shape[0] == lhs.shape[1]
+    raise(ShapeError, "number of rows of b must equal number of cols of self") if 
+      lhs.shape[1] != rhs.shape[0]
+    result.s = Lapack.solve(lhs.elements, rhs.elements)
+    result
+  end
+end
+```
 
 ***
 
