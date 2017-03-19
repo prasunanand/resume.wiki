@@ -316,8 +316,17 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 **MRI  n-Dimensional APIs**
 
 * Strides
+
+Storing an n-dimensional array when dimension is greater than 2, we need to calculate the stride along different dimensions. This helps in accessing the corresponding elements and elements along a particular dimension/rank.
+Thus #[] and #[]= will be implemented to get and set the elements of an array.
+
 * Enumerators
+
+The beauty and simplicity of the ArrayFire library will greatly depend on methods like #row #column #rank to easily access the element(s). This will depend on implementing #each and #each_with_indeces that can map to specific elements and yield according to the blocks passed. For MRI, this can be easily implemented by borrowing relevant code from NMatrix-MRI.
+
 * Helper Functions
+
+Implement #pretty_print #to_a , just like NMatrix.
 
 ***
  
@@ -326,9 +335,25 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 
 **JRuby 2-Dimensional APIs**
 
+ArrayFire for JRuby will depend on ArrayFire.jar which will be compiled and packaged from ArrayFire-java. 
+
 * Creation  of Af_Array
+
+An Af_Array can be easily implemented to store the elements of an n-dimensional Ruby. Currently ArrayFire-java uses Array class instead of Af_Array to store the matrix. This results in warnings when importing the Array class. 
+
+Creating an Af_Array is as simple as:
+
+```ruby
+```
+
 * BLAS functionalities
+
+Implement BLAS functionalities #matMul #matMulT to get dot of a matrix with another with or without Transpose.
+
 * LAPACK functionalities
+
+Implement LAPACK functionalities, determinants, LU Factorization, Cholesky Factorization, QR factorization, Singular Vector Decomposition.
+
 
 ***
 
