@@ -78,7 +78,7 @@ cater to the needs of Number Crunching.
   * Worked with stockchart.js. 
   * Merged PR : [1](https://github.com/biojs/biojs-stats/pull/1)
   * Developed the new UI of [tutorial website](https://edu.biojs.net) of BioJS. Worked with Jekyll, Bootstrap. 
-  * Merged PR : [2](https://github.com/biojs/biojs-stats/pull/1)
+  * Merged PR : [2](https://github.com/biojs/edu/pull/32)
 
 2. Jquery Foundation:
   * Worked on the CSS-Chassis project. Added Semantic UI and Kendo-UI to the performance testing. 
@@ -89,7 +89,7 @@ cater to the needs of Number Crunching.
   * Merged PR: [1](https://github.com/SciRuby/nmatrix/pull/558)
 	      
 4. ArrayFire
-  * Working on [ArrayFire-Ruby](https://github.com/arrayfire/arrayfire-rb) and ArrayFire-D(https://github.com/arrayfire/arrayfire-d)
+  * Working on [ArrayFire-Ruby](https://github.com/arrayfire/arrayfire-rb) and [ArrayFire-D](https://github.com/arrayfire/arrayfire-d)
                   
 5. Faster_lmm_d 
   * A fast LMM for Genome-Wise Association Studies. Since, D currently doesn’t have a mature linear algebra core, I wrote a lot of linear algebra code myself and it will released as a separate library in near future.
