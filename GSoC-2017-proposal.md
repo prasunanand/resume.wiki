@@ -183,6 +183,9 @@ I target the following Ruby runtimes for ArrayFire-rb:
 1. MRI
 2. JRuby
 
+I am targeting these two runtimes as MRI has been there for a long time and a lot of Ruby users start with MRI.
+JRuby has been picking up due to the concurrency it offers and absence of GIL. Its  
+
 ## Implementation:
 
 The implementation of ArrayFire-rb is highly inspired by NMatrix and NArray. The architecture of ArrayFire-rb can be represented by Fig. x.x and categorised into three parts:
@@ -308,6 +311,20 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 
 **Interfacing with NMatrix**
 
+ArrayFire would be a standalone library but I would also work on making it easy to interface it with NMatrix.
+
+```code
+static void matmul(afstruct *result, afstruct *left, afstruct *right)
+ {
+   array l = array(left->dimension[0], left->dimension[1], left->array);
+   array r = array(right->dimension[0], right->dimension[1], right->array);
+   array res = matmul(l,r);
+   result->array = res.host<double>(); #copying elements from GPU to CPU.
+ }
+```
+`res.host<double>()` would be used to interface ArrayFire with NMatrix. This can also be used to interface 
+ArrayFire with NArray and ActiveRecords in Rails but it would be out of scope for GSoC.
+
 **Please provide a specific timeline for your project from application period until pencils-down. What benchmarks will you set for yourself? The greater the detail on this question and the previous, the better.**
 
 
@@ -431,6 +448,8 @@ It will be implemented on Ruby frontend and would already be covered by MRI.
 **Interfacing ArrayFire with NMatrix and NArray**
 
 This is going to be tricky as we need to implement OpenCL backend for Ruby/JRuby. 
+
+Copying data from GPU RAM to CPU RAM will be done using `res.host<double>()` as explained in Technical Description section.
 
 Copying data from NMatrix object to an Af_Array would be implemented using the C code as its a lot faster than Ruby code. Similarly, java methods would be used to copy data in case of JRuby.
 
