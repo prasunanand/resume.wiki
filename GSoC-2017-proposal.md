@@ -31,7 +31,7 @@ Developing the new site for [edu.biojs.net](http://edu.biojs.net) I had to learn
 
 And contributing to [css-chassis](https://github.com/jquery/css-chassis/commits?author=prasunanand) project for Jquery Foundation, I dived deep into Javascript, learnt nodejs.
 
-I worked on “Port NMatrix to JRuby” in the context of GSoC 2016. During this period, I learnt a lot about Java, Ruby, C, C++ in detail.
+I worked on “Port NMatrix to JRuby” in the context of GSoC 2016. During this period, I learnt a lot about Java, Ruby, C, C++ in depth.
 
 After GSoC 2016, I got even more interest in scientific computing and number crunching. I explored GPU computation technologies like OpenCL and Nvidia CUDA. Heterogeneous Parallel Computing is extremely interesting for me as it enhances the speed of programs handling Big Data.
  
