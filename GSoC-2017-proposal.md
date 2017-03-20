@@ -367,6 +367,38 @@ Implement the following functions using ArrayFire C++ APIs.
 5. Numeric functions: `floor`, `round`, `min`, `max`, etc. 
 6. Trigonometric functions: `sin`, `cos`, `tan`, etc. 
 
+`Af_Array#+` has been implemented as:
+
+```ruby
+static VALUE elementwise_op(arf::ewop_t op, VALUE left_val, VALUE right_val) {
+
+  afstruct* left;
+  afstruct* right;
+  afstruct* result = ALLOC(afstruct);
+
+  Data_Get_Struct(left_val, afstruct, left);
+  Data_Get_Struct(right_val, afstruct, right);
+
+
+  result->ndims = left->ndims;
+  result->dimension = left->dimension;
+  result->count = left->count;
+  arf::add(result, left, right);
+
+  return Data_Wrap_Struct(CLASS_OF(left_val), NULL, arf_free, result);
+}
+```
+
+```ruby
+  static void add(afstruct *result, afstruct *left, afstruct *right)
+  {
+    array l = array(left->dimension[0], left->dimension[1], left->array);
+    array r = array(right->dimension[0], right->dimension[1], right->array);
+    array res = operator+(l,r);
+    result->array = res.host<double>();
+  }
+```
+
 ***
  
 
@@ -461,6 +493,17 @@ Implement the following functions using ArrayFire Java.
 5. Numeric functions: `floor`, `round`, `min`, `max`, etc. 
 6. Trigonometric functions: `sin`, `cos`, `tan`, etc. 
 
+`Af_Array#+` would be implemented as:
+
+```ruby
+class Af_Array
+  def + rha
+    Arith.add(result, @elements, rha.elements)
+    Af_Array.new(@shape, result)
+  end
+end
+```
+
 ***
 
 * Week 7 - Week 8 ( July 12 - July 26)
@@ -516,21 +559,21 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 4. median
 5. stdev
 6. var
-7. Shortcuts
-
 
 ***
 
-* Week 11 (August 11 - August 18)
+* Week 11 -12 (August 12 - August 26)
 
-**Optimization and Buffer Period**
+**Optimization and Shortcut methods**
 
 This period would be used as to optimize the functionalities of ArrayFire by benchmarking them.
-Also, if everything works perfectly, I will try to get my hands dirty with sparse matrices.
+
+Creating shortcut methods would be an optional deliverable as I would keep this time as a buffer period.
+I will work on implementing shortcut methods for ArrayFire, like [NMatrix](https://github.com/SciRuby/nmatrix/blob/master/lib/nmatrix/shortcuts.rb) that will rely on Ruby frontend only.
 
 ***
 
-* Week 12 ( August 18 - August 30 )
+* Week 13 ( August 26 - August 30 )
 
 **Documentation and Tutorials**
 
