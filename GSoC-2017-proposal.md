@@ -484,6 +484,8 @@ with type coercion. Strides can be calculated just like [NMatrix for JRuby](http
 
 It will be implemented on Ruby frontend and would already be covered by MRI.
 
+* Mathematical Functions
+
 Implement the following functions using ArrayFire Java.
 
 1. Arithmetic operations: `+`,`-`, `*`, `/`, `>>`, `<<` 
@@ -546,6 +548,8 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 
 **Deliverables**
 
+1. Linear Algebra Support for N-dimensional matrices using ArrayFire on JRuby
+2. NMatrix integrated with ArrayFire with maximum test coverage for dense stype and double dtype.
 
 ***
 
