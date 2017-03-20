@@ -586,6 +586,15 @@ I will work on implementing shortcut methods for ArrayFire, like [NMatrix](https
 
 ***
 
+* Final Evaluation
+
+**Deliverables**
+
+1. ArrayFire gem for Ruby supported on MRI as well as JRuby.
+2. NMatrix integrated with ArrayFire.
+
+***
+
 ## Future Work
 
 After the grant period I intend to add more functionality to the ArrayFire gem by adding wrappers for Signal Processing and Statistics. In the future, Ruby will have its own rich machine-learning libraries like sci-kit learn. The ArrayFire gem would certainly contribute a lot to the performance of these libraries.
