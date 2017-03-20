@@ -184,7 +184,7 @@ I target the following Ruby runtimes for ArrayFire-rb:
 2. JRuby
 
 I am targeting these two runtimes as MRI has been there for a long time and a lot of Ruby users start with MRI.
-JRuby has been picking up due to the concurrency it offers and absence of GIL. Its  
+JRuby has been picking up due to the better concurrency paradigm it offers and absence of GIL. This [article](https://pragtob.wordpress.com/2017/01/24/benchmarking-a-go-ai-in-ruby-cruby-vs-rubinius-vs-jruby-vs-truffle-a-year-later/) summarises the performance of MRI, JRuby and TruffleRuby. JRuby performs better than MRI. However, with JRuby switching to GraalVM, in place of traditional JVM, even better performance can be expected. TruffleRuby is still under development phase. 
 
 ## Implementation:
 
