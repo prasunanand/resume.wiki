@@ -509,18 +509,24 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 * Week 9 - Week 10 (July 27 - August 11 ) 
 
 * Searching and Sorting
-* Sum
-* Maximum/ Minimum
-* Mean and Deviation along dimension
-* Frobenius Norm
-* Shortcuts
+* Implementing Statistics Basic statistics functions:
+1. corrcoef
+2. cov
+3. mean
+4. median
+5. stdev
+6. var
+7. Shortcuts
 
 
 ***
 
 * Week 11 (August 11 - August 18)
 
-**Buffer Period**
+**Optimization and Buffer Period**
+
+This period would be used as to optimize the functionalities of ArrayFire by benchmarking them.
+Also, if everything works perfectly, I will try to get my hands dirty with sparse matrices.
 
 ***
 
