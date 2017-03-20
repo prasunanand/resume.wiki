@@ -356,6 +356,17 @@ The beauty and simplicity of the ArrayFire library will greatly depend on method
 
 Implement `#pretty_print` and `#to_a` , just like [NMatrix](https://github.com/SciRuby/nmatrix/blob/master/lib/nmatrix/nmatrix.rb#L175).
 
+* Mathematical Functions
+
+Implement the following functions using ArrayFire C++ APIs.
+
+1. Arithmetic operations: `+`,`-`, `*`, `/`, `>>`, `<<` 
+2. Exponential and logarithmic functions: `exp`, `log`, `expm1`, `log1p`, etc. 
+3. Hyperbolic functions: `sinh`, `cosh`, `tanh`, etc. 
+4. Logical operations: `&&`, `||`, `|`, `&`, `<`, `>`, `<=`, `>=`,`==`, `!` 
+5. Numeric functions: `floor`, `round`, `min`, `max`, etc. 
+6. Trigonometric functions: `sin`, `cos`, `tan`, etc. 
+
 ***
  
 
@@ -440,6 +451,15 @@ with type coercion. Strides can be calculated just like [NMatrix for JRuby](http
 * Helper Functions
 
 It will be implemented on Ruby frontend and would already be covered by MRI.
+
+Implement the following functions using ArrayFire Java.
+
+1. Arithmetic operations: `+`,`-`, `*`, `/`, `>>`, `<<` 
+2. Exponential and logarithmic functions: `exp`, `log`, `expm1`, `log1p`, etc. 
+3. Hyperbolic functions: `sinh`, `cosh`, `tanh`, etc. 
+4. Logical operations: `&&`, `||`, `|`, `&`, `<`, `>`, `<=`, `>=`,`==`, `!` 
+5. Numeric functions: `floor`, `round`, `min`, `max`, etc. 
+6. Trigonometric functions: `sin`, `cos`, `tan`, etc. 
 
 ***
 
