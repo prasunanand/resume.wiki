@@ -363,9 +363,11 @@ static void matmul(afstruct *result, afstruct *left, afstruct *right)
 ArrayFire with NArray and ActiveRecords in Rails but it would be out of scope for GSoC.
 
 
-** TDD
+**TDD**
 
 I am using `rspec` currently for developing [test-suite](https://github.com/prasunanand/arrayfire-rb/tree/temp/spec) for ArrayFire-rb.
+
+An example test for `Af_Array#+`
 
 ```ruby
 require 'spec_helper'
@@ -381,6 +383,8 @@ describe ArrayFire::Af_Array do
   end
 end
 ```
+
+The test-suite would consist of `creation_spec`, `device_spec`, `BLAS_spec`, `LAPACK_spec`, `math_spec`, `accessors_spec`, `statistics_spec` , `shortcuts_spec` to cover all the ArrayFire functionalities for linear-algebra.
 
 **Please provide a specific timeline for your project from application period until pencils-down. What benchmarks will you set for yourself? The greater the detail on this question and the previous, the better.**
 
