@@ -202,19 +202,19 @@ After developing the ArrayFire gem I hope we can generalise Ruby operations in o
 
 ## Technical Description
 
-**Dtypes:**
+### Dtypes:
 
 For GSoC period I will work only on doubles(float64).
 
-**Stypes:**
+### Stypes:
 
 For GSoC period I will work on dense matrices.
 
-**Dimensions:**
+### Dimensions:
 
 ArrayFire is targeted for matrices of at-most 4 dimension for sets of problems, it targets to solve. I am mostly concerned for 2 dimensional matrices for GSoC period.
 
-**Ruby Runtimes:**
+### Ruby Runtimes:
 
 I target the following Ruby runtimes for ArrayFire-rb:
 1. MRI
@@ -231,13 +231,13 @@ The implementation of ArrayFire-rb is highly inspired by NMatrix and NArray. The
 2. MRI Frontend
 3. JRuby backend
 
-**MRI backend**
+### MRI backend
 
 Af_Array will use a C extension to store the dimension and elements of array. Like NMatrix, C++ would be mostly used to write the Ruby backend. ArrayFire is implemented in C++ and it is easy to use C++ for implementing the backend once mangling issues are taken care of.
 
 If a templated global C++ function needs to be accessed from C (e.g., for either API or the Ruby interface), the following convention is utilized(borrowed from NMatrix):
 
-The C++ function is placed in a namespace (e.g., namespace arf { }) or is declared static if possible. The C function receives the prefix af_, e.g., arf_multiply() (this function also happens to be static).
+* The C++ function is placed in a namespace (e.g., namespace arf { }) or is declared static if possible. The C function receives the prefix af_, e.g., arf_multiply() (this function also happens to be static).
 
 **Note: ArrayFire uses namespace af. So, care must be taken while binding to the Ruby Frontend(ruby_nmatrix.c).**
 
@@ -297,7 +297,7 @@ extern "C" {
 }
 ```
 
-**JRuby Backend:**
+### JRuby Backend:
 
 For JRuby, I need to extend ArrayFire-Java and create a wrapper for it in JRuby.
 
@@ -323,7 +323,7 @@ The jruby backend will need to ensure:
 2. Coercion of values doesn't take place.
 3. Chaining to Java methods for speed.
 
-**Ruby Frontend:**
+### Ruby Frontend:
 
 Once the core is implemented, Ruby frontend will be used to enhance the capabilities of the existing methods. 
 `#each_with_indices` will be used to implement `#rank` and `#pretty_print`. Similarly, shortcuts for matrix generation will be implemented , for example `#zeros`, `#ones`, `#diagonal` , etc.
@@ -346,7 +346,7 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 
 [[https://github.com/prasunanand/resume/blob/master/img/arf/lud.png|alt=Matrix LU Decomposition]]
 
-**Interfacing with NMatrix**
+## Interfacing with NMatrix
 
 ArrayFire would be a standalone library but I would also work on making it easy to interface it with NMatrix.
 
@@ -363,7 +363,7 @@ static void matmul(afstruct *result, afstruct *left, afstruct *right)
 ArrayFire with NArray and ActiveRecords in Rails but it would be out of scope for GSoC.
 
 
-**TDD**
+## TDD
 
 I am using `rspec` currently for developing [test-suite](https://github.com/prasunanand/arrayfire-rb/tree/temp/spec) for ArrayFire-rb.
 
@@ -385,6 +385,64 @@ end
 ```
 
 The test-suite would consist of `creation_spec`, `device_spec`, `BLAS_spec`, `LAPACK_spec`, `math_spec`, `accessors_spec`, `statistics_spec` , `shortcuts_spec` to cover all the ArrayFire functionalities for linear-algebra.
+
+## Targeted Functionality for End-User
+
+```ruby
+require 'arrayfire'
+
+# Initialization
+a= ArrayFire::Af_Array.identity(3,3)
+pp a
+# prints =>
+# [
+#   [ 1 , 0 , 0 ]
+#   [ 0 , 1 , 0 ]
+#   [ 0 , 0 , 1 ]
+# ]
+
+# Indexing
+puts a[2,1]
+#prints =>
+# 0
+
+# Matrix addition
+b = a + a
+pp b
+# prints =>
+# [
+#   [ 2 , 0 , 0 ]
+#   [ 0 , 2 , 0 ]
+#   [ 0 , 0 , 2 ]
+# ]
+
+# LAPACK feature: determinant calculation
+puts ArrayFire::LAPACK.det(a)
+# prints=>
+# 1.0
+
+# BLAS Feature: matrix multiplication
+c = ArrayFire::BLAS.matmul(a, b)
+pp c
+# prints =>
+# [
+#   [ 2 , 0 , 0 ]
+#   [ 0 , 2 , 0 ]
+#   [ 0 , 0 , 2 ]
+# ]
+
+# LAPACK feature: solve system of equations
+lhs = ArrayFire::Af_Array.new(2, [3,3], [ 4, 5, 2, 3, 2, 1, -5 , 2, 12 ])
+rhs = ArrayFire::Af_Array.new(2, [3,1], [18, 15, 19] )
+sol = ArrayFire::LAPACK.solve(lhs, rhs)
+pp sol
+# prints =>
+# [
+#   [ 5 ]
+#   [-2 ]
+#   [ 4 ]
+# ]
+```
 
 **Please provide a specific timeline for your project from application period until pencils-down. What benchmarks will you set for yourself? The greater the detail on this question and the previous, the better.**
 
