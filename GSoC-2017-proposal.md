@@ -25,7 +25,7 @@ C is the language through which I was introduced to Computer Programming in my f
 
 Programming started as a hobby when I wanted to develop some cool websites. I taught myself HTML, CSS, JS and PHP. I interned at Biotech Park, Lucknow, India, where I set-up a standalone BLAST server and developed a CRUD based application to study gene based biomarkers.
 
-After that, I learnt Python, Django and AngularJS to develop the very basic prototype of a discussion platform at [Awaremonk](www.awaremonk.com) where I was interning in the summers after my third year of college.
+After that, I learnt Python, Django and AngularJS to develop the very basic prototype of a discussion platform at [Awaremonk](http://www.awaremonk.com) where I was interning in the summers after my third year of college.
 
 Developing the new site for [edu.biojs.net](http://edu.biojs.net) I had to learn Ruby to work with the existing codebase. Gradually, I learnt Ruby on Rails to develop websites.
 
@@ -451,6 +451,8 @@ pp sol
 
 ## Community bonding period
 
+I have been active on SciRuby since last year. I would use this period to get more familiarity with what Ruby
+users expect a GPU library to look like on SciRuby Slack channel. Also, I would be interacting more with the ArrayFire team.
 
 ## Coding Period
 
