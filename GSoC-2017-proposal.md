@@ -194,10 +194,23 @@ ArrayFire brings a great advance over OpenCL because:
 3. It has great support and a lot of community developer activity.
 4. Just In Time compilation makes it faster than most of the other GPGPU libraries.
 
+## Device Support
 
-This project is about providing the next step: to make the ArrayFire gem provide NMatrix operations. There exists a port of ArrayFire to the JVM which I will use for JRuby. Its bindings, however, are incomplete, so I will also need to add bindings to this library. As in my GSoC project I will use the Ruby LMM library to measure performance. This library contains a number of critical matrix operations, which we will apply to different sized matrices in real life scenarios. The goal of the LMM developers is to run this software on Intel Xeon Phi supercomputers in New Orleans and Knoxville, using my gem.
+This project is about providing the next step: to make the ArrayFire gem provide NMatrix operations. There exists a port of ArrayFire to the JVM which I will use for JRuby. Its bindings, however, are incomplete, so I will also need to add bindings to this library. As in my GSoC project I will use the Ruby LMM library to measure performance. 
 
-After developing the ArrayFire gem I hope we can generalise Ruby operations in other parts of Ruby libraries and give Ruby programs a free performance boost.
+### Matrix Size
+
+ArrayFire allows matrix operations exceeding GPU RAM. It contains a number of critical matrix operations, which we will apply to different sized matrices in real life scenarios. It has bindings of `clBLAS` and `clLAPACK`. 
+The [design](https://github.com/clMathLibraries/clBLAS/wiki/Design#common-organization) of `clBLAS` and `clLAPACK` ensure that the best decomposition block sizes are generated for the problem from the kernel database file. ArrayFire provides an edge because the routines provided by `clBLAS` and 
+`clLAPACK` are JITted which improve startup time and memory.
+
+### NVIDIA and AMD GPUs
+
+Nvidia with its proprietary CUDA libraries also [supports OpenCL](https://developer.nvidia.com/opencl). AMD is also a great [supporter](http://developer.amd.com/tools-and-sdks/opencl-zone/) of OpenCL.
+
+I read in a [blog](https://cnugteren.github.io/tutorial/pages/page15.html) that NVIDIA provides more GFLOPS than AMD GPUs but I haven't tried benchmarking myself as I don't have access to an AMD GPU.
+
+After developing the ArrayFire gem I hope we can generalize Ruby operations in other parts of Ruby libraries and give Ruby programs a free performance boost.
 
 
 ## Technical Description
