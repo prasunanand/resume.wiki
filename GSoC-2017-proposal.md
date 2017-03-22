@@ -690,14 +690,20 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 
 * Week 9 - Week 10 (July 27 - August 11 ) 
 
-* Searching and Sorting
-* Implementing Statistics Basic statistics functions:
+* Implementing Basic Statistics functions:
 1. corrcoef
 2. cov
 3. mean
 4. median
 5. stdev
 6. var
+
+* Searching and Sorting
+
+ArrayFire provides Sorting functionalities using the following methods:
+1. sort
+2. sortByKey
+3. sortIndex
 
 ***
 
