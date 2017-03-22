@@ -158,7 +158,7 @@ A typical scenario would be when a Ruby programmer needs to add two arrays using
 
 **The OpenCL way:**
 
-He starts coding a host application in C or C++ which he will bind to Ruby. Every host application requires five data structures: cl_device_id, cl_kernel, cl_program, cl_command_queue, and cl_context.
+He starts coding a host application in C or C++ which he will bind to Ruby. Every host application requires five data structures: `cl_device_id`, `cl_kernel`, `cl_program`, `cl_command_queue`, and `cl_context`.
 (A [tutorial](https://www.olcf.ornl.gov/tutorials/opencl-vector-addition/) to add two arrays in OpenCL.)
 
 He needs to determine the devices(GPU) available to him on which the addition will execute.
@@ -361,6 +361,26 @@ static void matmul(afstruct *result, afstruct *left, afstruct *right)
 ```
 `res.host<double>()` would be used to interface ArrayFire with NMatrix. This can also be used to interface 
 ArrayFire with NArray and ActiveRecords in Rails but it would be out of scope for GSoC.
+
+
+** TDD
+
+I am using `rspec` currently for developing [test-suite](https://github.com/prasunanand/arrayfire-rb/tree/temp/spec) for ArrayFire-rb.
+
+```ruby
+require 'spec_helper'
+describe ArrayFire::Af_Array do
+  context '#addition' do
+    let(:a) { ArrayFire::Af_Array.new 2, [2,2],[1,2,3,4] }
+    let(:b) { ArrayFire::Af_Array.new 2, [2,2],[1,2,3,4] }
+    let(:c) { ArrayFire::Af_Array.new 2, [2,2],[2,4,6,8] }
+    subject {c}
+    it {expect(a+b).to eq c}
+    it {expect(c.ndims).to eq a.ndims}
+    it {expect(c.dimension).to eq a.dimension}
+  end
+end
+```
 
 **Please provide a specific timeline for your project from application period until pencils-down. What benchmarks will you set for yourself? The greater the detail on this question and the previous, the better.**
 
