@@ -741,9 +741,9 @@ I feel contributing to open-source adds a lot to my own skills and resume. For e
 **Bonus question: One aim of the Ruby Science Foundation (SciRuby) is to increase diversity in open source science software development. How do we get more women interested in open source software development and science? How do we get more people from underrepresented groups involved?**
 
 
-Ruby Science Foundation could have outreach programs for the underrepresented by setting up 48-hours workshops free-of-cost.
-We could use leading content creators of local fame in specific localities to create awareness regarding Sciruby.
-We could organise Women-centric coding marathons around the year.
-We could have sciruby reps in women universities to create an interest among them.
-Tie-up with schools and institutions in marginalised areas for creating awareness about coding in general and Sciruby in particular.
-Create video tutorials that are immersive and interactive and collaborate with educational websites like codecademy, udemy, coursera etc. so that we could capture the interest of young minds from diverse groups at a developing age.
+* Ruby Science Foundation could have outreach programs for the underrepresented by setting up 48-hours workshops free-of-cost.
+* We could use leading content creators of local fame in specific localities to create awareness regarding Sciruby.
+* We could organise Women-centric coding marathons around the year.
+* We could have sciruby reps in women universities to create an interest among them.
+* Tie-up with schools and institutions in marginalised areas for creating awareness about coding in general and Sciruby in particular.
+* Create video tutorials that are immersive and interactive and collaborate with educational websites like codecademy, udemy, coursera etc. so that we could capture the interest of young minds from diverse groups at a developing age.
