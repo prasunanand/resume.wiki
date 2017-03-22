@@ -152,11 +152,48 @@ ArrayFire-Python, PyOpenCL and PyCUDA are the main competitors. ArrayFire-Python
 
 I have started working on an ArrayFire gem and bindings for Ruby and JRuby. I think it crucial that both Rubies have access to the functionality. It will be suitable for any application that requires numeric processing. What excites me particularly is that it will create endless possibilities for scientific computation. My gem will bring with it the large collection of functionality that is already addressed by ArrayFire algorithms for linear algebra, data science, machine learning, computer vision, computational fluid dynamics, bioinformatics, etc. Performance increases can already be achieved for simple summing and sorting of arrays.
 
+### Comparing OpenCL and ArrayFire
+
+A typical scenario would be when a Ruby programmer needs to add two arrays using GPU. 
+
+**The OpenCL way:**
+
+He starts coding a host application in C or C++ which he will bind to Ruby. Every host application requires five data structures: cl_device_id, cl_kernel, cl_program, cl_command_queue, and cl_context.
+(A [tutorial](https://www.olcf.ornl.gov/tutorials/opencl-vector-addition/) to add two arrays in OpenCL.)
+
+He needs to determine the devices(GPU) available to him on which the addition will execute.
+Next he starts writing a program as a `add.cl` file which is loaded into the host application. The program `add.cl` compiles leading to kernels that are functions which will execute on the device. The host application
+must create a queue that make sure that kernels execute in the right order determined by the context.
+
+If everything goes well, he can add arrays. But when the size of array elements exceeds 800 elements, it
+just leads to a Segmentation Fault. He can't believe that the program consumed all the memory as the GPU RAM to his disposal is 4GB. Now he starts working on optimization.
+
+After spending long hours, he gives up and starts looking for OpenCL Math libraries. Unfortunately, he finds 
+that he doesn't have any options in Ruby. He must write his own bindings to a GPU Math library.
+
+**The ArrayFire way:**
+
+After, the ArrayFire gem is ready, the Rubyist can simply add two arrays in a single line of code without caring
+for Segmentation Fault.
+
+```ruby
+require 'arrayfire'
+
+a = ArrayFire::Af_Array.new 2, [2,2],[1,2,3,4]
+b = ArrayFire::Af_Array.new 2, [2,2],[4,12,1,0]
+
+c = a + b
+
+puts c
+```
+
 ArrayFire brings a great advance over OpenCL because:
 
 1. It abstracts away from the difficult task of writing kernels for multiple architectures; handling memory management, and performing tuning and optimisation.
 2. It is optimised both for common NVIDIA and AMD GPUs.
 3. It has great support and a lot of community developer activity.
+4. Just In Time compilation makes it faster than most of the other GPGPU libraries.
+
 
 This project is about providing the next step: to make the ArrayFire gem provide NMatrix operations. There exists a port of ArrayFire to the JVM which I will use for JRuby. Its bindings, however, are incomplete, so I will also need to add bindings to this library. As in my GSoC project I will use the Ruby LMM library to measure performance. This library contains a number of critical matrix operations, which we will apply to different sized matrices in real life scenarios. The goal of the LMM developers is to run this software on Intel Xeon Phi supercomputers in New Orleans and Knoxville, using my gem.
 
@@ -184,7 +221,7 @@ I target the following Ruby runtimes for ArrayFire-rb:
 2. JRuby
 
 I am targeting these two runtimes as MRI has been there for a long time and a lot of Ruby users start with MRI.
-JRuby has been picking up due to the better concurrency paradigm it offers and absence of GIL. This [article](https://pragtob.wordpress.com/2017/01/24/benchmarking-a-go-ai-in-ruby-cruby-vs-rubinius-vs-jruby-vs-truffle-a-year-later/) summarises the performance of MRI, JRuby and TruffleRuby. JRuby performs better than MRI. However, with JRuby switching to GraalVM, in place of traditional JVM, even better performance can be expected. TruffleRuby is still under development phase. 
+JRuby has been picking up due to the better concurrency paradigm it offers and absence of GIL. This [article](https://pragtob.wordpress.com/2017/01/24/benchmarking-a-go-ai-in-ruby-cruby-vs-rubinius-vs-jruby-vs-truffle-a-year-later/) summarises the performance of MRI, JRuby and TruffleRuby. JRuby performs better than MRI in most of the cases. However, with JRuby switching to GraalVM, in place of traditional JVM, even better performance can be expected. TruffleRuby is still under development phase. 
 
 ## Implementation:
 
