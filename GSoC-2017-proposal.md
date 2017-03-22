@@ -364,13 +364,13 @@ RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some bench
 
 ArrayFire would be a standalone library but I would also work on making it easy to interface it with NMatrix.
 
-```code
+```C
 static void matmul(afstruct *result, afstruct *left, afstruct *right)
  {
    array l = array(left->dimension[0], left->dimension[1], left->array);
    array r = array(right->dimension[0], right->dimension[1], right->array);
    array res = matmul(l,r);
-   result->array = res.host<double>(); #copying elements from GPU to CPU.
+   result->array = res.host<double>(); //copying elements from GPU to CPU.
  }
 ```
 `res.host<double>()` would be used to interface ArrayFire with NMatrix. This can also be used to interface 
