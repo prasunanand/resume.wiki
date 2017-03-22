@@ -193,6 +193,7 @@ ArrayFire brings a great advance over OpenCL because:
 2. It is optimised both for common NVIDIA and AMD GPUs.
 3. It has great support and a lot of community developer activity.
 4. Just In Time compilation makes it faster than most of the other GPGPU libraries.
+5. When a user runs ArrayFire for computations, it first **checks for presence of CUDA, then it falls to OpenCL, and next to CPU**, which makes it possible to harvest the maximum GFLOPS from the machine.
 
 ## Device Support
 
