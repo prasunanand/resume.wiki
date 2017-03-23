@@ -485,8 +485,6 @@ The beauty and simplicity of the ArrayFire library will greatly depend on method
 
 `#each_with_indices` can be implemented as [link](https://github.com/SciRuby/nmatrix/blob/fd69224618e80ee3f65543cb78fc296995b0ef07/ext/nmatrix/storage/dense.cpp#L192).
 
-
-
 * Helper Functions
 
 Implement `#pretty_print` and `#to_a` , just like [NMatrix](https://github.com/SciRuby/nmatrix/blob/master/lib/nmatrix/nmatrix.rb#L175).
@@ -533,6 +531,11 @@ static VALUE elementwise_op(arf::ewop_t op, VALUE left_val, VALUE right_val) {
     result->array = res.host<double>();
   }
 ```
+
+* Spec
+
+Tests will be added to `creation_spec`,  `math_spec`, `accessors_spec`, to cover the MRI tests for n-dimensional 
+matrices.
 
 ***
  
@@ -596,6 +599,8 @@ end
 
 ***
 
+* Spec 
+As JRuby will be introduced in this period, I need to make sure that the tests in `creation_spec`, `BLAS_spec`, `LAPACK_spec` pass for JRuby.
 
 * First Evaluation (June 26 - 30, 2017)
 
