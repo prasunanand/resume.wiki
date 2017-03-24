@@ -600,6 +600,7 @@ end
 ***
 
 * Spec 
+
 As JRuby will be introduced in this period, I need to make sure that the tests in `creation_spec`, `BLAS_spec`, `LAPACK_spec` pass for JRuby.
 
 * First Evaluation (June 26 - 30, 2017)
@@ -645,7 +646,9 @@ class Af_Array
   end
 end
 ```
+* Spec
 
+The goal would be to make the tests for `creation_spec`, `math_spec`, `accessors_spec` pass on JRuby.
 ***
 
 * Week 7 - Week 8 ( July 12 - July 26)
@@ -681,6 +684,8 @@ Next, add changes to NMatrix tests. All the tests for NMatrix should be cleared.
 
 Test mixed_models(LMM) gem to use NMatrix with OpenCL backend
 
+*Spec 
+
 When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed_models to pass. NMatrix is a dependency for mixed_models gem. I have to make just a few changes to get mixed_models running on OpenCL. 
 ***
 
@@ -709,6 +714,11 @@ ArrayFire provides Sorting functionalities using the following methods:
 1. sort
 2. sortByKey
 3. sortIndex
+
+*Spec 
+
+Add tests to `statistics_spec` and `math_spec`. NMatrix would be used as reference for specifications to ensure
+full compatibility.
 
 ***
 
