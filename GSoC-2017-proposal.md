@@ -41,7 +41,7 @@ I came across some great libraries that have made GPU computing very easy by the
 
 Very recently, 	I got a chance to explore D(which claims to be a better C when considering a Systems Programming Language). I worked on [faster_lmm_d](https://github.com/prasunanand/faster_lmm_d), a GWAS tool, under the mentorship of Pjotr Prins, which is used for analysis of mixed-models. D lacks a mature linear-algebra library. Thanks to my GSoC 2016 project, I could easily build a linear-algebra core from scratch. I intend to release it separately in future as a library called “Dmatrix”.
 
-Working with faster_lmm_d, I have been able to embrace the greatness of Compiler Design. I learnt about **Profile Guided Optimization** getting my hands dirty with how the code executes and how program compilation on LLVM can be improved by profiling it with most use case and use JIT in the interest of getting maximum efficiency. As Knuth said "Early optimizations are the root of all evil.", an experience with **Profile Guided Optimization** will also give me an edge working on the project as after summer, I will be exploring about how ArrayFire can be used to handle real-life data. This project will have a great impact in exploring **Scientific Computing on Ruby**.
+Working with faster_lmm_d, I have been able to embrace the greatness of Compiler Design. I learnt about **Profile Guided Optimization** getting my hands dirty with how the code executes and how program compilation on LLVM can be improved by profiling it with most use case and use JIT in the interest of getting maximum efficiency. As Knuth said, "Early optimizations are the root of all evil.", an experience with **Profile Guided Optimization** will also give me an edge working on the project as after summer, I will be exploring about how ArrayFire can be used to handle real-life data. This project will have a great impact in exploring **Scientific Computing on Ruby**.
 
 **Describe your educational background (school, degree plan, major, past degrees, research area, publications, etc.).**
 
@@ -97,6 +97,7 @@ cater to the needs of Number Crunching.
                   
 5. Faster_lmm_d 
   * A fast LMM for Genome-Wise Association Studies. Since, D currently doesn’t have a mature linear algebra core, I wrote a lot of linear algebra code myself and it will released as a separate library in near future.
+  * Worked on Profile guided Optimization for LLVM.
 
 **Gems Published**
 
