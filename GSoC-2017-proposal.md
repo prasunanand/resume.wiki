@@ -17,7 +17,9 @@ SciRuby bring the best out of two worlds: increased productivity due to Ruby and
 **What do you like about science and why? What area do you like best?**
 
 Science is about how things work. It addresses a fundamental human need of curiosity. Science provides an opportunity for reasoning and creativity to merge into one.
--- add--
+
+I like Mathematics. I love solving problems by thinking of Graphs as if you can visualize a problem as a graph,
+the solution is evident. You just need to know where to look.
 
 **Describe your experience with the following: Ruby, C, C++, other languages.**
 
@@ -38,6 +40,8 @@ After GSoC 2016, I got even more interest in scientific computing and number cru
 I came across some great libraries that have made GPU computing very easy by the set of APIs provided, for example, ArrayFire. The presence of GPU computing libraries for Ruby is next to non-existent. I took the task of creating ArrayFire wrapper for Ruby and was successful in implementing a few of the functionalities.
 
 Very recently, 	I got a chance to explore D(which claims to be a better C when considering a Systems Programming Language). I worked on [faster_lmm_d](https://github.com/prasunanand/faster_lmm_d), a GWAS tool, under the mentorship of Pjotr Prins, which is used for analysis of mixed-models. D lacks a mature linear-algebra library. Thanks to my GSoC 2016 project, I could easily build a linear-algebra core from scratch. I intend to release it separately in future as a library called “Dmatrix”.
+
+Working with faster_lmm_d, I have been able to embrace the greatness of Compiler Design. I learnt about **Profile Guided Optimization** getting my hands dirty with how the code executes and how program compilation on LLVM can be improved by profiling it with most use case and use JIT in the interest of getting maximum efficiency. As Knuth said "Early optimizations are the root of all evil.", an experience with **Profile Guided Optimization** will also give me an edge working on the project as after summer, I will be exploring about how ArrayFire can be used to handle real-life data. This project will have a great impact in exploring **Scientific Computing on Ruby**.
 
 **Describe your educational background (school, degree plan, major, past degrees, research area, publications, etc.).**
 
