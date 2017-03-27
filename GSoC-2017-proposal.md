@@ -342,7 +342,7 @@ The jruby backend will need to ensure:
 2. Coercion of values doesn't take place.
 3. Chaining to Java methods for speed.
 
-### Ruby Frontend:* 
+### Ruby Frontend:
 
 Once the core is implemented, Ruby frontend will be used to enhance the capabilities of the existing methods. 
 `#each_with_indices` will be used to implement `#rank` and `#pretty_print`. Similarly, shortcuts for matrix generation will be implemented , for example `#zeros`, `#ones`, `#diagonal` , etc.
@@ -406,7 +406,7 @@ end
 The test-suite would consist of `creation_spec`, `device_spec`, `BLAS_spec`, `LAPACK_spec`, `math_spec`, `accessors_spec`, `statistics_spec` , `shortcuts_spec` to cover all the ArrayFire functionalities for linear-algebra.
 
 ## Targeted Functionality for End-User
-* 
+
 ```ruby
 require 'arrayfire'
 
@@ -624,11 +624,11 @@ end
 ***
 **JRuby n-dimensional APIs**
 
-### Week 5 (June 27 - July 3)
-
 * Spec
 
 The goal would be to make the tests for `creation_spec`, `math_spec`, `accessors_spec` pass on JRuby.
+
+### Week 5 (June 27 - July 3)
 
 1. Strides and Enumerators
 
@@ -708,8 +708,8 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 
 1. Linear Algebra Support for N-dimensional matrices using ArrayFire on JRuby
 2. NMatrix integrated with ArrayFire with maximum test coverage for dense stype and double dtype.
-
-** Implement Statistics and Reduction APIs for vectors**
+***
+**Implement Statistics and Reduction APIs for vectors**
 
 * Spec 
 
@@ -784,7 +784,7 @@ Regarding what I want to with my life, this last year I have come to appreciate 
 **What else do you think we should have asked but didn't? Propose a question of your own and answer it here.**
 
 **Why should you contribute to open-source software?**
-
+**Optimization and Shortcut methods**
 I think open-source software development is about helping the community with high-quality software engineered with the best ideas and methodologies that we can come-up with. The Open-source community continuously comes up with new ideas and tries to make things better.
 Also, it’s about how one can become a better programmer. Contributing to Open-source software development teaches me to write better code, learn the best coding practices and the latest software stack.
 
