@@ -475,11 +475,16 @@ users expect a GPU library to look like on SciRuby Slack channel. Also, I would 
 
 ## Coding Period
 
-* Week 1 - Week 2 (May 30 - June 14 )
-
 **MRI  n-Dimensional APIs**
 
-* Strides and Enumerators
+* Spec
+
+Tests will be added to `creation_spec`,  `math_spec`, `accessors_spec`, to cover the MRI tests for n-dimensional 
+matrices.
+
+* Week 1 (May 30 - June 6)
+
+1. Strides and Enumerators
 
 Strides and Enumerators are necessary so that it can also be used as an independent library.
 
@@ -490,11 +495,13 @@ The beauty and simplicity of the ArrayFire library will greatly depend on method
 
 `#each_with_indices` can be implemented as [link](https://github.com/SciRuby/nmatrix/blob/fd69224618e80ee3f65543cb78fc296995b0ef07/ext/nmatrix/storage/dense.cpp#L192).
 
-* Helper Functions
+2. Helper Functions
 
 Implement `#pretty_print` and `#to_a` , just like [NMatrix](https://github.com/SciRuby/nmatrix/blob/master/lib/nmatrix/nmatrix.rb#L175).
 
-* Mathematical Functions
+* Week 2(June 7 - June 13 )
+
+1. Mathematical Functions
 
 Implement the following functions using ArrayFire C++ APIs.
 
@@ -537,21 +544,21 @@ static VALUE elementwise_op(arf::ewop_t op, VALUE left_val, VALUE right_val) {
   }
 ```
 
-* Spec
 
-Tests will be added to `creation_spec`,  `math_spec`, `accessors_spec`, to cover the MRI tests for n-dimensional 
-matrices.
 
 ***
  
-
-* Week 3 - Week 4 ( June 15 - June 26)
-
 **JRuby 2-Dimensional APIs**
 
 ArrayFire for JRuby will depend on ArrayFire.jar which will be compiled and packaged from ArrayFire-java. 
 
-* Creation  of Af_Array
+* Spec 
+
+As JRuby will be introduced in this period, I need to make sure that the tests in `creation_spec`, `BLAS_spec`, `LAPACK_spec` pass for JRuby.
+
+* Week 3 (June 14 - June 20)
+
+1. Creation  of Af_Array
 
 An Af_Array can be easily implemented to store the elements of an n-dimensional Ruby. Currently ArrayFire-java uses Array class instead of Af_Array to store the matrix. This results in warnings when importing the Array class. 
 
@@ -569,9 +576,9 @@ class Af_Array
 end
 ```
 
-* BLAS functionalities
+2. BLAS functionalities
 
-Implement BLAS functionalities #matMul #matMulT to get dot of a matrix with another with or without Transpose.
+Implement BLAS functionalities `#matMul` `#matMulT` to get dot of a matrix with another with or without Transpose.
 
 ```ruby
 class BLAS
@@ -585,7 +592,10 @@ class BLAS
 end
 ```
 
-* LAPACK functionalities
+
+* Week 4 (June 21 June 26)
+
+1. LAPACK functionalities
 
 Implement LAPACK functionalities, determinants, LU Factorization, Cholesky Factorization, QR factorization, Singular Vector Decomposition.
 
@@ -604,10 +614,6 @@ end
 
 ***
 
-* Spec 
-
-As JRuby will be introduced in this period, I need to make sure that the tests in `creation_spec`, `BLAS_spec`, `LAPACK_spec` pass for JRuby.
-
 * First Evaluation (June 26 - 30, 2017)
 
 **Deliverables**
@@ -616,21 +622,25 @@ As JRuby will be introduced in this period, I need to make sure that the tests i
 2. Linear Algebra Support for 2-dimensional matrices using ArrayFire on JRuby
 
 ***
-
-* Week 5 - Week 6 (June 27 - July 11)
-
 **JRuby n-dimensional APIs**
 
-* Strides and Enumerators
+* Week 5 (June 27 - July 3)
+
+* Spec
+
+The goal would be to make the tests for `creation_spec`, `math_spec`, `accessors_spec` pass on JRuby.
+
+1. Strides and Enumerators
 
 For enumerators, I will use Java code to prevent any issues with speed and error
 with type coercion. Strides can be calculated just like [NMatrix for JRuby](https://github.com/SciRuby/nmatrix/blob/master/lib/nmatrix/jruby/slice.rb#L59). 
 
-* Helper Functions
+2. Helper Functions
 
 It will be implemented on Ruby frontend and would already be covered by MRI.
 
-* Mathematical Functions
+* Week 6 (July 4 - July 11)
+1. Mathematical Functions
 
 Implement the following functions using ArrayFire Java.
 
@@ -651,9 +661,7 @@ class Af_Array
   end
 end
 ```
-* Spec
 
-The goal would be to make the tests for `creation_spec`, `math_spec`, `accessors_spec` pass on JRuby.
 ***
 
 * Week 7 - Week 8 ( July 12 - July 26)
@@ -701,9 +709,14 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 1. Linear Algebra Support for N-dimensional matrices using ArrayFire on JRuby
 2. NMatrix integrated with ArrayFire with maximum test coverage for dense stype and double dtype.
 
-***
+** Implement Statistics and Reduction APIs for vectors**
 
-* Week 9 - Week 10 (July 27 - August 11 ) 
+*Spec 
+
+Add tests to `statistics_spec` and `math_spec`. NMatrix would be used as reference for specifications to ensure
+full compatibility.
+
+* Week 9 (July 27 - August 3)
 
 * Implementing Basic Statistics functions:
 1. corrcoef
@@ -713,17 +726,14 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 5. stdev
 6. var
 
+Week 10 (August 3 - August 11 ) 
+
 * Searching and Sorting
 
 ArrayFire provides Sorting functionalities using the following methods:
 1. sort
 2. sortByKey
 3. sortIndex
-
-*Spec 
-
-Add tests to `statistics_spec` and `math_spec`. NMatrix would be used as reference for specifications to ensure
-full compatibility.
 
 ***
 
