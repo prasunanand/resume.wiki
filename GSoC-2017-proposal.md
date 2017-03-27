@@ -314,7 +314,7 @@ namespace arf {
 extern "C" {
    #include "arrayfire.c"
 }
-```
+```* * * 
 
 ### JRuby Backend:
 
@@ -342,7 +342,7 @@ The jruby backend will need to ensure:
 2. Coercion of values doesn't take place.
 3. Chaining to Java methods for speed.
 
-### Ruby Frontend:
+### Ruby Frontend:* 
 
 Once the core is implemented, Ruby frontend will be used to enhance the capabilities of the existing methods. 
 `#each_with_indices` will be used to implement `#rank` and `#pretty_print`. Similarly, shortcuts for matrix generation will be implemented , for example `#zeros`, `#ones`, `#diagonal` , etc.
@@ -406,7 +406,7 @@ end
 The test-suite would consist of `creation_spec`, `device_spec`, `BLAS_spec`, `LAPACK_spec`, `math_spec`, `accessors_spec`, `statistics_spec` , `shortcuts_spec` to cover all the ArrayFire functionalities for linear-algebra.
 
 ## Targeted Functionality for End-User
-
+* 
 ```ruby
 require 'arrayfire'
 
@@ -499,7 +499,7 @@ The beauty and simplicity of the ArrayFire library will greatly depend on method
 
 Implement `#pretty_print` and `#to_a` , just like [NMatrix](https://github.com/SciRuby/nmatrix/blob/master/lib/nmatrix/nmatrix.rb#L175).
 
-### Week 2(June 7 - June 13 )
+### Week 2 (June 7 - June 13 )
 
 1. Mathematical Functions
 
@@ -558,7 +558,7 @@ As JRuby will be introduced in this period, I need to make sure that the tests i
 
 ### Week 3 (June 14 - June 20)
 
-1. Creation  of Af_Array
+1. Creation of Af_Array
 
 An Af_Array can be easily implemented to store the elements of an n-dimensional Ruby. Currently ArrayFire-java uses Array class instead of Af_Array to store the matrix. This results in warnings when importing the Array class. 
 
@@ -639,7 +639,8 @@ with type coercion. Strides can be calculated just like [NMatrix for JRuby](http
 
 It will be implemented on Ruby frontend and would already be covered by MRI.
 
-* Week 6 (July 4 - July 11)
+### Week 6 (July 4 - July 11)
+
 1. Mathematical Functions
 
 Implement the following functions using ArrayFire Java.
@@ -663,10 +664,9 @@ end
 ```
 
 ***
+**Interfacing ArrayFire with NMatrix and NArray**
 
 ### Week 7 - Week 8 ( July 12 - July 26)
-
-**Interfacing ArrayFire with NMatrix and NArray**
 
 This is going to be tricky as we need to implement OpenCL backend for Ruby/JRuby. 
 
@@ -697,7 +697,7 @@ Next, add changes to NMatrix tests. All the tests for NMatrix should be cleared.
 
 Test mixed_models(LMM) gem to use NMatrix with OpenCL backend
 
-*Spec 
+* Spec 
 
 When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed_models to pass. NMatrix is a dependency for mixed_models gem. I have to make just a few changes to get mixed_models running on OpenCL. 
 ***
@@ -711,7 +711,7 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 
 ** Implement Statistics and Reduction APIs for vectors**
 
-*Spec 
+* Spec 
 
 Add tests to `statistics_spec` and `math_spec`. NMatrix would be used as reference for specifications to ensure
 full compatibility.
@@ -737,9 +737,9 @@ ArrayFire provides Sorting functionalities using the following methods:
 
 ***
 
-### Week 11 -12 (August 12 - August 26)
-
 **Optimization and Shortcut methods**
+
+### Week 11 - Week 12 (August 12 - August 26)
 
 This period would be used as to optimize the functionalities of ArrayFire by benchmarking them.
 
