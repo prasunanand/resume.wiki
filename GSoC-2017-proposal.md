@@ -482,7 +482,7 @@ users expect a GPU library to look like on SciRuby Slack channel. Also, I would 
 Tests will be added to `creation_spec`,  `math_spec`, `accessors_spec`, to cover the MRI tests for n-dimensional 
 matrices.
 
-* Week 1 (May 30 - June 6)
+### Week 1 (May 30 - June 6)
 
 1. Strides and Enumerators
 
@@ -499,7 +499,7 @@ The beauty and simplicity of the ArrayFire library will greatly depend on method
 
 Implement `#pretty_print` and `#to_a` , just like [NMatrix](https://github.com/SciRuby/nmatrix/blob/master/lib/nmatrix/nmatrix.rb#L175).
 
-* Week 2(June 7 - June 13 )
+### Week 2(June 7 - June 13 )
 
 1. Mathematical Functions
 
@@ -556,7 +556,7 @@ ArrayFire for JRuby will depend on ArrayFire.jar which will be compiled and pack
 
 As JRuby will be introduced in this period, I need to make sure that the tests in `creation_spec`, `BLAS_spec`, `LAPACK_spec` pass for JRuby.
 
-* Week 3 (June 14 - June 20)
+### Week 3 (June 14 - June 20)
 
 1. Creation  of Af_Array
 
@@ -593,7 +593,7 @@ end
 ```
 
 
-* Week 4 (June 21 June 26)
+### Week 4 (June 21 June 26)
 
 1. LAPACK functionalities
 
@@ -614,7 +614,7 @@ end
 
 ***
 
-* First Evaluation (June 26 - 30, 2017)
+### First Evaluation (June 26 - 30, 2017)
 
 **Deliverables**
 
@@ -624,7 +624,7 @@ end
 ***
 **JRuby n-dimensional APIs**
 
-* Week 5 (June 27 - July 3)
+### Week 5 (June 27 - July 3)
 
 * Spec
 
@@ -664,7 +664,7 @@ end
 
 ***
 
-* Week 7 - Week 8 ( July 12 - July 26)
+### Week 7 - Week 8 ( July 12 - July 26)
 
 **Interfacing ArrayFire with NMatrix and NArray**
 
@@ -702,7 +702,7 @@ Test mixed_models(LMM) gem to use NMatrix with OpenCL backend
 When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed_models to pass. NMatrix is a dependency for mixed_models gem. I have to make just a few changes to get mixed_models running on OpenCL. 
 ***
 
-* Second Evaluation July 24 - 28, 2017
+### Second Evaluation July 24 - 28, 2017
 
 **Deliverables**
 
@@ -716,7 +716,7 @@ When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed
 Add tests to `statistics_spec` and `math_spec`. NMatrix would be used as reference for specifications to ensure
 full compatibility.
 
-* Week 9 (July 27 - August 3)
+### Week 9 (July 27 - August 3)
 
 * Implementing Basic Statistics functions:
 1. corrcoef
@@ -726,7 +726,7 @@ full compatibility.
 5. stdev
 6. var
 
-Week 10 (August 3 - August 11 ) 
+### Week 10 (August 3 - August 11 ) 
 
 * Searching and Sorting
 
@@ -737,7 +737,7 @@ ArrayFire provides Sorting functionalities using the following methods:
 
 ***
 
-* Week 11 -12 (August 12 - August 26)
+### Week 11 -12 (August 12 - August 26)
 
 **Optimization and Shortcut methods**
 
@@ -748,7 +748,7 @@ I will work on implementing shortcut methods for ArrayFire, like [NMatrix](https
 
 ***
 
-* Week 13 ( August 26 - August 30 )
+### Week 13 ( August 26 - August 30 )
 
 **Documentation and Tutorials**
 
