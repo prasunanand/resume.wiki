@@ -244,7 +244,10 @@ JRuby has been picking up due to the better concurrency paradigm it offers and a
 
 ## Implementation:
 
-The implementation of ArrayFire-rb is highly inspired by NMatrix and NArray. The architecture of ArrayFire-rb can be represented by Fig. x.x and categorised into three parts:
+The implementation of ArrayFire-rb is highly inspired by NMatrix and NArray. The architecture of ArrayFire-rb can be represented by Fig. 1 and categorised into three parts:
+
+[[https://github.com/prasunanand/resume/blob/master/img/arraf.png|alt=ArrayFire Architecture]]
+Fig. 1
 
 1. Ruby Frontend
 2. MRI Frontend
@@ -358,12 +361,17 @@ Matrix addition and matrix multiplication have been benchmarked using Ruby and J
 RAM consumed is up to 3GB for 1e7 elements for both Ruby/JRuby. I ran some benchmark tests on arrays where it was the fastest of all.
 
 [[https://github.com/prasunanand/resume/blob/master/img/arf/add.png|alt=Matrix Addition]]
+Fig. 2
 
 [[https://github.com/prasunanand/resume/blob/master/img/arf/matmul.png|alt=Matrix Multiplication]]
+Fig. 3
 
 [[https://github.com/prasunanand/resume/blob/master/img/arf/det.png|alt=Matrix Determinat]]
+Fig. 4
 
 [[https://github.com/prasunanand/resume/blob/master/img/arf/lud.png|alt=Matrix LU Decomposition]]
+Fig. 5
+
 
 ## Interfacing with NMatrix
 
@@ -412,7 +420,7 @@ require 'arrayfire'
 
 # Initialization
 a= ArrayFire::Af_Array.identity(3,3)
-pp a
+pp aFig. 1
 # prints =>
 # [
 #   [ 1 , 0 , 0 ]
