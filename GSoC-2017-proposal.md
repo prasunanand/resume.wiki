@@ -6,6 +6,8 @@ Email : prasunanand.bitsp@gmail.com
 
 Github Username: prasunanand
 
+Blog : [www.prasunanand.com](http://www.prasunanand.com)
+
 Phone : 
 
 **Why do you like Ruby, and why do you want to work on SciRuby?**
@@ -54,7 +56,7 @@ I am a fifth-year student at BITS Pilani KK Birla Goa Campus, Goa, India pursuin
 
 I am interested in BioInformatics. It has a vast set of problems that needs to be solved with the help
 of cross-disciplinary knowledge in Biology, Maths and Computer Science. I find it interesting to process
-large amount of data by handling large amount of data where availability of processing resource is a constraint.
+large amount of data by where availability of processing resource is a constraint.
 I also like how visualization tools help in making sense of a large amount of data. Since, last year I have been
 exploring High Performance Computing for fast algorithms and processing Big Data. Hacking the ArrayFire codebase
 was an interesting journey and I still enjoy it.
