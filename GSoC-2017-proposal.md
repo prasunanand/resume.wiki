@@ -18,8 +18,7 @@ SciRuby bring the best out of two worlds: increased productivity due to Ruby and
 
 Science is about how things work. It addresses a fundamental human need of curiosity. Science provides an opportunity for reasoning and creativity to merge into one.
 
-I like Mathematics. I love solving problems by thinking of Graphs as if you can visualize a problem as a graph,
-the solution is evident. You just need to know where to look.
+I like Mathematics, especially Calculus and Algebra.  
 
 **Describe your experience with the following: Ruby, C, C++, other languages.**
 
@@ -781,7 +780,7 @@ After the grant period I intend to add more functionality to the ArrayFire gem b
 
 **What is one long-term vision for something you'd like scientific software to be able to do? Think big picture, not necessarily realistic in the short term.**
 
-I would like the scientific software to decrease the computation time to such an extent that even the largest practical data sets be computed within milli-seconds. Scientific softwares must not make the users wait for the output.
+Scientific Software should be smart. Currently, we aim it to be efficient. However, it should have the ability to suggest what the end-user needs to do.
 
 **What are your hobbies, aside from coding? Tell us a little about yourself that isn't reflected in the rest of your application. What do you want to do with your life (if you have any idea)?**
 
