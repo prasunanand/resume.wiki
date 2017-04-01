@@ -41,7 +41,9 @@ I came across some great libraries that have made GPU computing very easy by the
 
 Very recently, 	I got a chance to explore D(which claims to be a better C when considering a Systems Programming Language). I worked on [faster_lmm_d](https://github.com/prasunanand/faster_lmm_d), a GWAS tool, under the mentorship of Pjotr Prins, which is used for analysis of mixed-models. D lacks a mature linear-algebra library. Thanks to my GSoC 2016 project, I could easily build a linear-algebra core from scratch. I intend to release it separately in future as a library called “Dmatrix”.
 
-Working with faster_lmm_d, I have been able to embrace the greatness of Compiler Design. I learnt about **Profile Guided Optimization** getting my hands dirty with how the code executes and how program compilation on LLVM can be improved by profiling it with most use case and use JIT in the interest of getting maximum efficiency. I created a D library [gperftools_d](https://github.com/prasunanand/gperftools_d) and published it as a [DUB package](https://code.dlang.org/packages/gperftools_d). As Knuth said, "Early optimizations are the root of all evil.", an experience with **Profile Guided Optimization** will also give me an edge working on the project as after mid-summer, I will be exploring about how ArrayFire can be used to handle real-life data. This project will have a great impact in improving **Scientific Computing on Ruby**.
+Working with faster_lmm_d, I have been able to embrace the greatness of Compiler Design. I learnt about **Profile Guided Optimization** getting my hands dirty with how the code executes and how program compilation on LLVM can be improved by profiling it with most use case and use JIT in the interest of getting maximum efficiency. I created a D library [gperftools_d](https://github.com/prasunanand/gperftools_d) and published it as a [DUB package](https://code.dlang.org/packages/gperftools_d). `gperftools_d` is a D binding for Google Performance Tools. It helps in profiling a binary executable. 
+
+As Knuth said, "Early optimizations are the root of all evil.", an experience with **Profiling and Profile Guided Optimization** will also give me an edge working on the project as after mid-summer, I will be more concerned about how ArrayFire can be used to handle real-life data. This project will have a great impact in improving the scenario of **Scientific Computing on Ruby**.
 
 **Describe your educational background (school, degree plan, major, past degrees, research area, publications, etc.).**
 
@@ -318,7 +320,7 @@ namespace arf {
 extern "C" {
    #include "arrayfire.c"
 }
-```* * * 
+```
 
 ### JRuby Backend:
 
@@ -774,6 +776,17 @@ I will work on implementing shortcut methods for ArrayFire, like [NMatrix](https
 2. NMatrix integrated with ArrayFire.
 
 ***
+
+## Challenges
+
+During my previous GSoC, I faced a lot of challenges. To begin with, I was not very good at C and C++. It took me a long time to understand the existing NMatrix codebase. I knew less about automation. For NMatrix JRuby, I had to find solutions of my own by experimenting as there was not much information on Stack-Overflow or online forums. I used to find out how other languages do it. At the end of GSoC, I got good at studying other codebases. When I started working with ArrayFire MRI implementation, I got more familiar with NMatrix -MRI codebase.
+
+For GSoC 2017, I have done intensive ground work. GSoC 2017 will get extremely  challenging for me after mid Summer, when I begin working on optimization and profiling. Also, this year , I would be working with both MRI and JRuby together.
+
+The project would involve working  with around five languages, C, C++, Java, Ruby, OpenCL(in terms of understanding kernel code for optimization). I would be contributing code to four codebases Arrayfire-java, ArrayFire-rb, NMatrix and mixed_models. Also, I would be working on a lot of Optimization problems.
+
+This summer would indeed be more challenging than last year's. However, I am well-prepared to face it.
+
 
 ## Future Work
 
