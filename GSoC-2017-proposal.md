@@ -479,14 +479,14 @@ pp sol
 
 # Timeline
 
-## Community bonding period
+# Community bonding period
 
 I have been active on SciRuby since last year. I would use this period to get more familiarity with what Ruby
 users expect a GPU library to look like on SciRuby Slack channel. Also, I would be interacting more with the ArrayFire team.
 
-## Coding Period
+# Coding Period
 
-**MRI  n-Dimensional APIs**
+## MRI n-Dimensional APIs
 
 * Spec
 
@@ -510,7 +510,7 @@ The beauty and simplicity of the ArrayFire library will greatly depend on method
 
 Implement `#pretty_print` and `#to_a` , just like [NMatrix](https://github.com/SciRuby/nmatrix/blob/master/lib/nmatrix/nmatrix.rb#L175).
 
-### Week 2 (June 7 - June 13 )
+## Week 2 (June 7 - June 13 )
 
 1. Mathematical Functions
 
@@ -554,12 +554,8 @@ static VALUE elementwise_op(arf::ewop_t op, VALUE left_val, VALUE right_val) {
     result->array = res.host<double>();
   }
 ```
-
-
-
-***
  
-**JRuby 2-Dimensional APIs**
+## JRuby 2-Dimensional APIs
 
 ArrayFire for JRuby will depend on ArrayFire.jar which will be compiled and packaged from ArrayFire-java. 
 
@@ -623,17 +619,16 @@ class LAPACK
 end
 ```
 
-***
+**
 
-### First Evaluation (June 26 - 30, 2017)
+## First Evaluation (June 26 - 30, 2017)
 
-**Deliverables**
+### Deliverables
 
 1. Linear Algebra Support for N-dimensional matrices using ArrayFire on MRI
 2. Linear Algebra Support for 2-dimensional matrices using ArrayFire on JRuby
 
-***
-**JRuby n-dimensional APIs**
+## JRuby n-dimensional APIs
 
 * Spec
 
@@ -674,8 +669,7 @@ class Af_Array
 end
 ```
 
-***
-**Interfacing ArrayFire with NMatrix and NArray**
+## Interfacing ArrayFire with NMatrix and NArray
 
 ### Week 7 - Week 8 ( July 12 - July 26)
 
@@ -713,14 +707,14 @@ Test mixed_models(LMM) gem to use NMatrix with OpenCL backend
 When NMatrix is ready with an OpenCL backend, I will get all the tests for mixed_models to pass. NMatrix is a dependency for mixed_models gem. I have to make just a few changes to get mixed_models running on OpenCL. 
 ***
 
-### Second Evaluation July 24 - 28, 2017
+## Second Evaluation July 24 - 28, 2017
 
-**Deliverables**
+### Deliverables
 
 1. Linear Algebra Support for N-dimensional matrices using ArrayFire on JRuby
 2. NMatrix integrated with ArrayFire with maximum test coverage for dense stype and double dtype.
-***
-**Implement Statistics and Reduction APIs for vectors**
+
+## Implement Statistics and Reduction APIs for vectors
 
 * Spec 
 
@@ -746,9 +740,7 @@ ArrayFire provides Sorting functionalities using the following methods:
 2. sortByKey
 3. sortIndex
 
-***
-
-**Optimization and Shortcut methods**
+## Optimization and Shortcut methods
 
 ### Week 11 - Week 12 (August 12 - August 26)
 
@@ -757,42 +749,37 @@ This period would be used as to optimize the functionalities of ArrayFire by ben
 Creating shortcut methods would be an optional deliverable as I would keep this time as a buffer period.
 I will work on implementing shortcut methods for ArrayFire, like [NMatrix](https://github.com/SciRuby/nmatrix/blob/master/lib/nmatrix/shortcuts.rb) that will rely on Ruby frontend only.
 
-***
+## Documentation and Tutorials
 
 ### Week 13 ( August 26 - August 30 )
-
-**Documentation and Tutorials**
 
 * Release docs for the ArrayFire gem.
 * Write blog posts explaining how to utilize the ArrayFire gem for High Performance Computing. This will involve writing iruby notebooks.
 
 ***
 
-* Final Evaluation
+## Final Evaluation
 
-**Deliverables**
+### Deliverables
 
 1. ArrayFire gem for Ruby supported on MRI as well as JRuby.
 2. NMatrix integrated with ArrayFire.
 
-***
-
 ## Challenges
 
-During my previous GSoC, I faced a lot of challenges. To begin with, I was not very good at C and C++. It took me a long time to understand the existing NMatrix codebase. I knew less about automation. For NMatrix JRuby, I had to find solutions of my own by experimenting as there was not much information on Stack-Overflow or online forums. I used to find out how other languages do it. At the end of GSoC, I got good at studying other codebases. When I started working with ArrayFire MRI implementation, I got more familiar with NMatrix -MRI codebase.
+During my previous GSoC, I faced a lot of challenges. To begin with, I was not very good at C and C++. It took me a long time to understand the existing NMatrix codebase. For NMatrix JRuby, I had to find solutions on my own by experimenting as there a very little information on StackOverflow or online forums regarding how other other projects do it. At the end of GSoC, I got good at hacking other codebases. When I started working with ArrayFire MRI implementation, I got even more familiar with NMatrix -MRI codebase.
 
-For GSoC 2017, I have done intensive ground work. GSoC 2017 will get extremely  challenging for me after mid Summer, when I begin working on optimization and profiling. Also, this year , I would be working with both MRI and JRuby together.
+For GSoC 2017, I have done intensive ground work. GSoC 2017 will get extremely  challenging for me after mid Summer, when I begin working on optimization and profiling. Also, this year, I would be working with both MRI and JRuby together.
 
-The project would involve working  with around five languages, C, C++, Java, Ruby, OpenCL(in terms of understanding kernel code for optimization). I would be contributing code to four codebases Arrayfire-java, ArrayFire-rb, NMatrix and mixed_models. Also, I would be working on a lot of Optimization problems.
+The project would involve working  with around five languages, C, C++, Java, Ruby, OpenCL(in terms of understanding kernel code for optimization). I would be contributing code to four codebases `arrayfire-java`, `arrayFire-rb`, `nmatrix` and `mixed_models`. Also, I would be working on a lot of Optimization problems.
 
 This summer would indeed be more challenging than last year's. However, I am well-prepared to face it.
-
 
 ## Future Work
 
 After the grant period I intend to add more functionality to the ArrayFire gem by adding wrappers for Signal Processing and Statistics. In the future, Ruby will have its own rich machine-learning libraries like sci-kit learn. The ArrayFire gem would certainly contribute a lot to the performance of these libraries.
 
-**What is one long-term vision for something you'd like scientific software to be able to do. Think big picture, not necessarily realistic in the short term.**
+**What is one long-term vision for something you'd like scientific software to be able to do? Think big picture, not necessarily realistic in the short term.**
 
 I would like the scientific software to decrease the computation time to such an extent that even the largest practical data sets be computed within milli-seconds. Scientific softwares must not make the users wait for the output.
 
@@ -802,18 +789,16 @@ I was brought up in this typical Indian home where studying was the thing that a
 
 Regarding what I want to with my life, this last year I have come to appreciate Science as a future career prospect and where I want to end up working on. I am highly interested in applying for a Ph.D. program where I can improve and use my skills to work on complex problems, optimize the existing solutions. If not, open-source will always be there to help me to show my skills and creativity.
 
-
 **What else do you think we should have asked but didn't? Propose a question of your own and answer it here.**
 
 **Why should you contribute to open-source software?**
-**Optimization and Shortcut methods**
+
 I think open-source software development is about helping the community with high-quality software engineered with the best ideas and methodologies that we can come-up with. The Open-source community continuously comes up with new ideas and tries to make things better.
 Also, it’s about how one can become a better programmer. Contributing to Open-source software development teaches me to write better code, learn the best coding practices and the latest software stack.
 
 I feel contributing to open-source adds a lot to my own skills and resume. For example, anyone can use a framework for software development; but it’s challenging to develop one. It is also exciting when you successfully develop a framework, and the community appreciates it.
 
 **Bonus question: One aim of the Ruby Science Foundation (SciRuby) is to increase diversity in open source science software development. How do we get more women interested in open source software development and science? How do we get more people from underrepresented groups involved?**
-
 
 * Ruby Science Foundation could have outreach programs for the underrepresented by setting up 48-hours workshops free-of-cost.
 * We could use leading content creators of local fame in specific localities to create awareness regarding Sciruby.
