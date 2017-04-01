@@ -249,6 +249,7 @@ JRuby has been picking up due to the better concurrency paradigm it offers and a
 The implementation of ArrayFire-rb is highly inspired by NMatrix and NArray. The architecture of ArrayFire-rb can be represented by Fig. 1 and categorised into three parts:
 
 [[https://github.com/prasunanand/resume/blob/master/img/arraf.png|alt=ArrayFire Architecture]]
+
 Fig. 1
 
 1. Ruby Frontend
@@ -617,9 +618,6 @@ class LAPACK
   end
 end
 ```
-
-**
-
 ## First Evaluation (June 26 - 30, 2017)
 
 ### Deliverables
