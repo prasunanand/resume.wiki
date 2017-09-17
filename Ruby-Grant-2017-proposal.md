@@ -19,6 +19,14 @@ Phone :
 
    [Slides](https://www.slideshare.net/PrasunAnand2/fosdem2017-scientific-computing-on-jruby)| [Video](https://video.fosdem.org/2017/K.4.201/ruby_scientific_computing_on_jruby.mp4)
 
+3. Presented a poster on [Faster Linear Mixed Models (LMM) ](https://github.com/prasunanand/faster_lmm_d) for online GWAS omics analysis​ at [Complex Trait Community Conference 2017, Memphis, Tennessee, USA](http://www.complextrait.org/ctc2017/).
+
+   [Poster](https://github.com/prasunanand/resume/blob/master/CTC_2017_Poster_Faster_LMM_D.pdf) 
+
+4. Talk selected for [RubyConf Indonesia](http://ruby.id/conf/2017/) on High Performance GPU computing with Ruby.
+
+5. Speaker at Ruby World Conference, 2017, Matsue, Japan to talk about [GPU computing with Ruby](http://2017.rubyworld-conf.org)
+
 # Abstract
 
 
