@@ -1,0 +1,44 @@
+# Contact information
+
+Name : Prasun Anand
+
+Email : prasunanand.bitsp@gmail.com
+
+Github Username: [prasunanand](https://github.com/prasunanand)
+
+Blog : [www.prasunanand.com](http://www.prasunanand.com)
+
+Phone : 
+
+
+**Talks and Presentations:**
+1. Speaker at Ruby Conference India, 2017 to talk about [Scientific Computing on JRuby](http://rubyconfindia.org/program/#prasun-anand).
+
+   [Slides](https://www.slideshare.net/PrasunAnand2/scientific-computing-on-jruby)| [Video](https://www.youtube.com/watch?v=mZEZ13nr-LQ)
+2. Speaker at Ruby DevRoom at FOSDEM, 2017 to talk about [Scientific Computing on JRuby](https://fosdem.org/2017/schedule/event/ruby_scientific_computing_on_jruby/). The trip to Brussels, Belgium was sponsored by [Emerging Technology Trust](https://twitter.com/ETT_India).
+
+   [Slides](https://www.slideshare.net/PrasunAnand2/fosdem2017-scientific-computing-on-jruby)| [Video](https://video.fosdem.org/2017/K.4.201/ruby_scientific_computing_on_jruby.mp4)
+
+# Abstract
+
+
+Few people realise it, but even modest computers today, including mobile phones, have powerful GPUs. And these GPUs can be used serially and in parallel to CPUs, potentially delivering awesome performance.
+
+Ruby being so old and a mature programming is still not preferred for Scientific Computing, mostly because it can’t handle large datasets . 
+
+I created ArrayFire gem which has an outstanding performance and gem can be run on clusters and handle real world problems by crunching huge datasets.
+
+# Background
+
+# Codebase
+
+# Benchmarks
+
+# Technical Overview
+
+
+# Timeline
+
+
+
+# Future-work
