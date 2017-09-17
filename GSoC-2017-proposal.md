@@ -149,7 +149,7 @@ One problem with GPUs is that they are different across platforms. Recent develo
 
 OpenCL is an open source low level API for sending code to GPUs and is now commonly available in software distributions. The ArrayFire accelerated computing library is a free, general-purpose, open-source library that simplifies the process of developing software by abstracting common routines, targeting parallel and massively-parallel architectures including CPUs, GPUs, and other hardware acceleration devices. ArrayFire works on devices from low-powered mobile phones to high-powered GPU-enabled supercomputers, including CPUs from all major vendors (Intel, AMD, ARM), GPUs from the dominant manufacturers (NVIDIA, AMD, and Qualcomm), as well as a variety of other accelerator devices on Windows, Mac, and Linux. Arrayfire is also increasingly available in software distributions.
 
-Currently, the Ruby community has these projects that bind OpenCL to Ruby:
+Currently, the Ruby community has these projects that bind OpenCL/CUDA to Ruby:
 
 1. **opencl-ruby:** https://github.com/Nanosim-LIG/opencl-ruby
 2. **Barracuda:** https://github.com/lsegal/barracuda
