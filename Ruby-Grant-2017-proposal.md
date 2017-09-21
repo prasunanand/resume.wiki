@@ -27,6 +27,8 @@ Phone :
 
 5. Speaker at Ruby World Conference, 2017, Matsue, Japan to talk about [GPU computing with Ruby](http://2017.rubyworld-conf.org)
 
+6. Speaker at RubyConf 2017, New Orleans, USA to talk about [High Performance GPU computing with Ruby](http://rubyconf.org)
+
 # Abstract
 
 
@@ -40,9 +42,32 @@ I created ArrayFire gem which has an outstanding performance and gem can be run 
 
 # Codebase
 
+# Technical Overview
+## Internals:
+Use NMatrix/NArray for storing CPU side arrays.
+
+## CuBLAS library:
+Matrix Multiplication
+Matrix Transpose
+
+## CuMath library
+Elementwise operations
+Reduction/Stastistical operations
+Norm
+
+## CuRand library
+Random engine 
+
+## CuSolver library
+
+LUD
+SVD
+Cholesky
+QR
+
 # Benchmarks
 
-# Technical Overview
+## Custom Kernel Code
 
 
 # Timeline
