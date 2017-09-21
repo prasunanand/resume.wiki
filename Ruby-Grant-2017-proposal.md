@@ -58,6 +58,8 @@ Nvidia has been developing a lot of GPU accelerated libraries for linear algebra
 During the grant period, I will create support for writing customized CUDA kernels for GPU computing and running them in a pure Ruby ecosystem. Next, I will create Ruby bindings for cuBLAS, cuBLASXT, cuSolver, cuRand. I will
 create a comprehensive list of blog posts and examples that will help other Rubyists build other libraries on top of it.
 
+https://developer.nvidia.com/cudnn
+
 RbCUDA would be faster than ArrayFire gem in a general use case( see the benchmarks section). For custom use cases, RbCUDA would be a more favorable option over ArrayFire, as it will provide more control over hardware.
 
 [sgc-ruby-cuda](https://github.com/xman/sgc-ruby-cuda) is an existing alternative for CUDA Ruby bindings. However, this library just helps in executing custom kernels. It also doesn't have support cuBLAS, and other 
