@@ -10,6 +10,9 @@ Blog : [www.prasunanand.com](http://www.prasunanand.com)
 
 Phone : 
 
+# Brief biography
+
+
 
 **Talks and Presentations:**
 1. Speaker at Ruby Conference India, 2017 to talk about [Scientific Computing on JRuby](http://rubyconfindia.org/program/#prasun-anand).
@@ -36,11 +39,16 @@ Few people realise it, but even modest computers today, including mobile phones,
 
 Ruby being so old and a mature programming is still not preferred for Scientific Computing, mostly because it can’t handle large datasets . 
 
-I created ArrayFire gem which has an outstanding performance and gem can be run on clusters and handle real world problems by crunching huge datasets.
+
 
 # Background
 
+I created ArrayFire gem which has an outstanding performance and gem can be run on clusters and handle real world problems by crunching huge datasets.
+
+sgc-ruby-cuda: https://github.com/xman/sgc-ruby-cuda
+
 # Codebase
+https://github.com/prasunanand/rbcuda
 
 # Technical Overview
 ## Internals:
@@ -65,13 +73,24 @@ SVD
 Cholesky
 QR
 
+## TDD
+
+## Targeted Functionality for End-User
+
 # Benchmarks
+
 
 ## Custom Kernel Code
 
 
 # Timeline
 
+Nov
+Dec
+Mid-Term Deliverables(Jan 4, 2018)
+Jan
+February
+Final Deliverables (Mar 10, 2018)
 
 
 # Future-work
