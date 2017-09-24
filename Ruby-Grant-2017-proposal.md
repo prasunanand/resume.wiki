@@ -77,6 +77,28 @@ Use NMatrix/NArray for storing CPU side arrays.
 
 ## CuBLAS library:
 Matrix Multiplication
+
+```
+#creating handle
+struct handler{
+   cublas_handler handler
+}
+
+cudaMalloc
+cudaMemcpy
+cudaFree
+
+```
+defines.c
+
+
+
+```
+```ruby
+rb_define_method(CuBLAS, "cublasdgemmm", (METHOD)gemm, 1)
+
+
+```
 Matrix Transpose
 
 ## CuMath library
