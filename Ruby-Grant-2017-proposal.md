@@ -139,10 +139,33 @@ From GPU to CPU: Once the computation is done, copy the gpu_array and store it i
 ADD CODE HERE
 ```
 
+## Runtime
+
+The RbCUDA::CUDA module is responsible for binding the CUDA runtime to Ruby.
+`cudaSetDevice`, `cudaGetDevice`, `cudaMalloc`, `cudaFree` are the main methods that we need for setting a GPU
+device, transferring data between host and device(gpu) memory.
+
+The implementation is as follows:
+```
+ADD CODE HERE
+```
+Similarly, we will be adding other bindings for `cuda_runtime_apis`. 
+
 
 ## CuBLAS library:
 Matrix Multiplication
+Nvidia provides readymade matrix multiplication for generalised use cases. Matrix Multiplication
+is definitely a critical part of a solution to any big data problem. CuBLAS provides `cublasDgemm`(doubles)
+and `cublasDgemmBatched`. Next is cuBLASXT providing `cublasXtDgemm` routine that takes advantage of multiple
+CPUs on clusters for matrix multiplication.
 
+Implementation of `cublasDgemm` is as follows:
+
+```
+ADD code here
+```
+An example Ruby program that uses cblasdgemm is as follows:
+The benchmarks are in another section.
 ```
 #creating handle
 struct handler{
