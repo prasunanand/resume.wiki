@@ -72,8 +72,73 @@ RbCUDA can be considered as a Ruby analogous library for PyCUDA, CUPY and sklear
 https://github.com/prasunanand/rbcuda
 
 # Technical Overview
-## Internals:
+
+## Project Layout
+
+The project layout is as follows
+
+## Internals
+```
+rbcuda
+├── bin
+│   ├── console
+│   └── setup
+├── CODE_OF_CONDUCT.md
+├── ext
+│   └── rbcuda
+│       ├── blas
+│       │   ├── cublas_api.c
+│       │   ├── cublas.c
+│       │   ├── cublas_v2.c
+│       │   └── cublasXt.c
+│       ├── extconf.rb
+│       ├── interfaces
+│       │   ├── narray.c
+│       │   └── nmatrix.c
+│       ├── internals
+│       │   ├── cuda_runtime_api.c
+│       │   └── vector_types.c
+│       ├── mkmf.rb
+│       ├── profiler
+│       │   └── cuda_profiler_api.c
+│       ├── random
+│       │   └── curand.c
+│       ├── rbcuda.cpp
+│       ├── rbcuda.h
+│       └── ruby_rbcuda.c
+├── Gemfile
+├── Gemfile.lock
+├── lib
+│   ├── rbcuda
+│   │   └── version.rb
+│   ├── rbcuda.rb
+│   └── rbcuda.so
+├── LICENSE
+├── Rakefile
+├── rbcuda.gemspec
+├── README.md
+├── test
+    ├── rbcuda_test.rb
+    └── test_helper.rb
+```
+## Interfaces:
+
 Use NMatrix/NArray for storing CPU side arrays.
+The first choice is using NMatrix.
+
+
+From CPU to GPU: Every NMatrix array can be stored on the gpu memory by copying data to the GPU.
+NMatrix#to_gpu will return a pointer to the gpu array.
+Now use RbCUDA method to operate on the gpu_array.
+
+```
+ADD CODE HERE
+```
+From GPU to CPU: Once the computation is done, copy the gpu_array and store it in a NMatrix struct.
+```
+ADD CODE HERE
+```
+
 
 ## CuBLAS library:
 Matrix Multiplication
