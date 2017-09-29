@@ -128,14 +128,18 @@ Currently, [Faster-LMM-D](https://github.com/prasunanand/faster_lmm_d) uses Arra
 RbCUDA would be faster than ArrayFire gem in a general use case( see the benchmarks section). For custom use cases, RbCUDA would be a more favorable option over ArrayFire, as it will provide more control over hardware.
 
 
-**Matrix Size**
-
-CuBLAS and CuMath libraries allow matrix operations exceeding GPU RAM. It contains a number of critical matrix operations, which we will apply to different sized matrices in real life scenarios.
-
 # Codebase
 https://github.com/prasunanand/rbcuda
 
 # Technical Overview
+
+## Dtypes and Array Dimensions
+
+I will work with only with `double` dtype during the grant period. Arrays upto 3 dimesions would be supported.
+
+## Array Size
+
+CuBLAS and CuMath libraries allow array/matrix operations exceeding GPU RAM. It contains a number of critical matrix operations, which we will apply to different sized matrices in real life scenarios.
 
 ## Project Layout
 
