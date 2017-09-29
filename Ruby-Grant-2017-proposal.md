@@ -12,7 +12,29 @@ Phone :
 
 # Brief biography
 
+I am a SciRuby contributor. Currently, I work as a software engineer for [Genenetwork]() working on
+High Performance Genome scans for GWAS studies.  
 
+** Qualifications ** 
+1. M.Sc. Biological Sciences
+   2012 - 2017, Birla Institute of Technology and Science, Pilani
+2. B.E. Chemical Engineering
+   2012 - 2017, Birla Institute of Technology and Science, Pilani
+
+** Work Experience
+
+I worked twice as a GSoC student with Ruby Science Foundation. During GSoC 2016, I worked on "[Port NMatrix to JRuby]()". During GSoC 2017, I worked on "Creating the fastest math libraries for Ruby using GPU through ArrayFire and OpenCL". Last year and currently, I have been working with Genenetwork on "Faster-LMM-D", an opensource software that helps in GWAS studies. "Faster-LMM-D" is written in D under active development, and has an outstanding performance, compared to other GWAS tools. It is the only GWAS tool with multi-core support and GPU support across all hardware.
+
+Previously, I have contributed to Javascript projects with Jquery and BioJavascript.    
+
+** Projects **
+1. ArrayFire-rb
+2. ArrayFire-d
+3. NMatrix
+4. CUDA_d
+4. Faster-LMM-D
+5. gperftools
+6. RbCUDA
 
 **Talks and Presentations:**
 1. Speaker at Ruby Conference India, 2017 to talk about [Scientific Computing on JRuby](http://rubyconfindia.org/program/#prasun-anand).
