@@ -75,19 +75,36 @@ CUDA® is a parallel computing platform and programming model invented by NVIDIA
 
 A list of CUDA GPUs can be found [here](https://developer.nvidia.com/cuda-gpus).
 
-**Ruby Ecosystem**
-
-In this project, I would like to take another step to **strengthen the Ruby ecosystem for Scientific software**. The RbCUDA gem that I intend to develop would provide more flexibility and power to a programmers/researchers/scientists to harness and optimize their solutions for GPU computing and run across all CUDA powered hardwares. 
 
 **CUDA libraries**
 
 Nvidia has been developing a lot of GPU accelerated libraries for linear algebra(CUDA, cuBLAS, cuSolver), Random Number Generation(cuRand), fast-fourier transform(cuFFT), Parallel Primitives and Data Structures(Thrust) and image processing (NVIDIA Performance Primitives Library). Many Python/Julia/C++ libraries are being built on top of these libraries. RbCUDA would fill this gap in the Ruby ecosystem making it a highly-preferable option for GPU computing. 
 
-** ArrayFire versus RbCUDA**
+**Ruby Ecosystem**
+
+In this project, I would like to take another step to **strengthen the Ruby ecosystem for Scientific software**. The RbCUDA gem that I intend to develop would provide more flexibility and power to a programmers/researchers/scientists to harness and optimize their solutions for GPU computing and run across all CUDA powered hardwares. 
+
+The main objective of RbCUDA would be:
+
+Map all of CUDA into Ruby
+1. Ready-made on-GPU linear algebra, reduction, scan using cuBLAS, cuMath, cuSolver libraries.
+2. Random Numer generator using cuRand
+3. Near-zero wrapping overhead.
+4. CUDA profiler for Ruby.
+
+In the near future:
+
+6. fast-fourier transform(cuFFT)
+7. Parallel Primitives and Data Structures(Thrust)
+8. Image processing (NVIDIA Performance Primitives Library).
+
+**ArrayFire versus RbCUDA**
+
 ArrayFire gem has an outstanding performance. However, ArrayFire provides a lot of abstraction making it very easy for GPU programmers to use, but it takes away the freedom to control the hardware. Also, it takes away the freedom of optimizing. RbCUDA library will provide maximum control over GPU hardware with near zero overheads.
 Ruby bindings will just make it easy to use the CUDA apis.
 
 **RbCUDA versus Python alternatives**
+
 PyCUDA, CuPy(chainer), sklearn.cuda libraries are the Python alternatives of RbCUDA.
 
 During the grant period, I will create support for writing customized CUDA kernels for GPU computing and running them in a pure Ruby ecosystem. Next, I will create Ruby bindings for cuBLAS, cuBLASXT, cuSolver, cuRand. I will
@@ -99,8 +116,6 @@ RbCUDA would be faster than ArrayFire gem in a general use case( see the benchma
 
 [sgc-ruby-cuda](https://github.com/xman/sgc-ruby-cuda) is an existing alternative for CUDA Ruby bindings. However, this library just helps in executing custom kernels. It also doesn't have support cuBLAS, and other 
 cuMath libraries.
-
-RbCUDA can be considered as a Ruby analogous library for PyCUDA, CUPY and sklearn.cublas or sklearn.curand but it would be all-in-one(only the best parts).
 
 
 # Codebase
