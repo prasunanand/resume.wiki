@@ -12,7 +12,7 @@ Phone :
 
 # Brief biography
 
-I am a SciRuby contributor. Currently, I work as a software engineer for [Genenetwork]() working on
+I am an active SciRuby contributor. Currently, I work as a software engineer for [Genenetwork]() working on
 High Performance Genome scans for GWAS studies.  
 
 **Qualifications:** 
@@ -26,7 +26,7 @@ High Performance Genome scans for GWAS studies.
 
 **Work Experience:**
 
-I worked twice as a GSoC student with Ruby Science Foundation. During GSoC 2016, I worked on "[Port NMatrix to JRuby]()". During GSoC 2017, I worked on "Creating the fastest math libraries for Ruby using GPU through ArrayFire and OpenCL". Last year and currently, I have been working with Genenetwork on "Faster-LMM-D", an opensource software that helps in GWAS studies. "Faster-LMM-D" is written in D under active development, and has an outstanding performance, compared to other GWAS tools. It is the only GWAS tool with multi-core support and GPU support across all hardware.
+I worked twice as a GSoC student with Ruby Science Foundation. During GSoC 2016, I worked on [Port NMatrix to JRuby](https://summerofcode.withgoogle.com/archive/2016/organizations/6193060446732288/). During GSoC 2017, I worked on [Creating the fastest math libraries for Ruby using GPU through ArrayFire and OpenCL](https://summerofcode.withgoogle.com/projects/#5070443972132864). Last year and currently, I have been working with Genenetwork on "Faster-LMM-D", an opensource software that helps in GWAS studies. Faster-LMM-D is written in D under active development, and has an outstanding performance, compared to other GWAS tools. It is the only GWAS tool with multi-core support and GPU support across all hardware.
 
 Previously, I have contributed to Javascript projects with Jquery and BioJavascript.    
 
@@ -63,11 +63,9 @@ GPU-accelerated Libraries for High Performance Computing with Ruby.
 
 # Abstract
 
+Few people realise it, but even the modest computers today, including mobile phones, have powerful GPUs. And these GPUs can be used serially and in parallel to CPUs, potentially delivering awesome performance.
 
-Few people realise it, but even modest computers today, including mobile phones, have powerful GPUs. And these GPUs can be used serially and in parallel to CPUs, potentially delivering awesome performance.
-
-
-
+In this project I want to make it possible to combine the beauty of Ruby with transparent GPU processing so that software developers can easily use that power when available, and farm out computations transparently to GPU and CPU. This will work both on Nvidia hardware running on client computers and on servers that make use of TESLA's.
 
 # Background
 
@@ -75,10 +73,22 @@ Ruby being so old and a mature programming is still not preferred for Scientific
 
 CUDA® is a parallel computing platform and programming model invented by NVIDIA. With CUDA, engineers and scientists harness the enormous computing power of graphics processing units (GPUs) through commonly used languages including C, C++, Fortran, Python and MATLAB. GPU-accelerated applications run the sequential part of their workload on the CPU – which is optimized for single-threaded performance – while using CUDA to execute the compute intensive portion of the application on the GPU. GPU-accelerated applications perform many times faster than CPUs.(Source: https://developer.nvidia.com/cuda-zone)
 
-In this project, I would like to take another step to **strengthen the Ruby ecosystem for Scientific software**. The RbCUDA gem that I intend to develop would provide more flexibility and power to a programmer/researcher/scientist to harness and optimize their solutions for GPU computing. Though ArrayFire gem 
-has an outstanding performance, it takes away the freedom of optimizing. 
+A list of CUDA GPUs can be found [here](https://developer.nvidia.com/cuda-gpus).
+
+**Ruby Ecosystem**
+
+In this project, I would like to take another step to **strengthen the Ruby ecosystem for Scientific software**. The RbCUDA gem that I intend to develop would provide more flexibility and power to a programmers/researchers/scientists to harness and optimize their solutions for GPU computing and run across all CUDA powered hardwares. 
+
+**CUDA libraries**
 
 Nvidia has been developing a lot of GPU accelerated libraries for linear algebra(CUDA, cuBLAS, cuSolver), Random Number Generation(cuRand), fast-fourier transform(cuFFT), Parallel Primitives and Data Structures(Thrust) and image processing (NVIDIA Performance Primitives Library). Many Python/Julia/C++ libraries are being built on top of these libraries. RbCUDA would fill this gap in the Ruby ecosystem making it a highly-preferable option for GPU computing. 
+
+** ArrayFire versus RbCUDA**
+ArrayFire gem has an outstanding performance. However, ArrayFire provides a lot of abstraction making it very easy for GPU programmers to use, but it takes away the freedom to control the hardware. Also, it takes away the freedom of optimizing. RbCUDA library will provide maximum control over GPU hardware with near zero overheads.
+Ruby bindings will just make it easy to use the CUDA apis.
+
+**RbCUDA versus Python alternatives**
+PyCUDA, CuPy(chainer), sklearn.cuda libraries are the Python alternatives of RbCUDA.
 
 During the grant period, I will create support for writing customized CUDA kernels for GPU computing and running them in a pure Ruby ecosystem. Next, I will create Ruby bindings for cuBLAS, cuBLASXT, cuSolver, cuRand. I will
 create a comprehensive list of blog posts and examples that will help other Rubyists build other libraries on top of it.
