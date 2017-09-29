@@ -283,12 +283,33 @@ QR
 
 # Timeline
 
-Nov
-Dec
-Mid-Term Deliverables(Jan 4, 2018)
-Jan
-February
-Final Deliverables (Mar 10, 2018)
+**30th Oct - 10th Nov**
+
+**11th Nov - 20th Nov**
+
+**21st Nov - 30th Nov**
+
+**1st Dec - 10th Dec**
+
+**11th Dec - 20th Dec**
+
+**21st Dec - 3rd Jan**
+
+**Mid-Term Deliverables(Jan 4, 2018)**
+
+**5th Jan - 15th Jan**
+
+**16th Jan - 25th Jan**
+
+**16th Jan - 5th Feb**
+
+**6th Feb - 15th Feb**
+
+**16th Feb - 25th Feb**
+
+**26th Feb - 9th March**
+
+**Final Deliverables (Mar 10, 2018)**
 
 
 # Future-work
