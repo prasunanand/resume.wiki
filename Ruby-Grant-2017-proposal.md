@@ -161,8 +161,17 @@ rbcuda
 ```
 
 ## Internals
-* [extconf.rb]() uses the NMatrix way of handling C/C++ files.
 
+* [extconf.rb]() uses the `NMatrix` way of handling `C/C++` files.
+* `GPU_Array` a GPU side array will use a C struct called as `dev_ptr` to store the elements of array on GPU. Like `NMatrix`, C++ would be mostly used to write the Ruby backend to adhere to DRY principles.
+
+If a templated global C++ function needs to be accessed from C (e.g., for either API or the Ruby interface), the following convention is utilized(borrowed from NMatrix):
+
+* The C++ function is placed in a namespace (e.g., namespace rb_ { }) or is declared static if possible. The C function receives the prefix rb_, e.g., rb_cudamemalloc() (this function also happens to be static).
+
+* C macros are capitalized and generally have the prefix RB_, as with RB_CUDTYPE().
+* C functions (and macros, for consistency) are placed within extern "C" { } blocks to turn off C++ mangling.
+* C macros (in extern blocks) may represent C++ constants (which are always defined in namespace af {} or a child thereof).
 
 ## Interfaces:
 
