@@ -105,17 +105,28 @@ Ruby bindings will just make it easy to use the CUDA apis.
 
 **RbCUDA versus Python alternatives**
 
-PyCUDA, CuPy(chainer), sklearn.cuda libraries are the Python alternatives of RbCUDA.
+[PyCUDA](https://github.com/inducer/pycuda), [CuPy](https://github.com/cupy/cupy)(chainer), [scikit-cuda](https://github.com/lebedov/scikit-cuda) libraries are the Python bindings for CUDA.
+
+CuPy is the core of Chainer, a deep-learning framework and Scikit-cuda is the core of Scikit-learn for handling GPU tensors.
+
+[sgc-ruby-cuda](https://github.com/xman/sgc-ruby-cuda) is an existing alternative for CUDA Ruby bindings. However, this library just helps in executing custom kernels. It also doesn't have support cuBLAS, and other 
+cuMath libraries.
+
+
+**Grant Period**
 
 During the grant period, I will create support for writing customized CUDA kernels for GPU computing and running them in a pure Ruby ecosystem. Next, I will create Ruby bindings for cuBLAS, cuBLASXT, cuSolver, cuRand. I will
 create a comprehensive list of blog posts and examples that will help other Rubyists build other libraries on top of it.
 
-https://developer.nvidia.com/cudnn
+
+**Practical Usage**
+Once `RbCUDA` is ready, it will power [cuDNN Accelerated Frameworks](cuDNN Accelerated Frameworks) written in Ruby.  I will use RbCUDA to add GPU support to BioRuby gems. [Bio::FasterLmmD](https://github.com/prasunanand/bio-faster_lmm_d) would be the first to use `RbCUDA` at its core for GPU acceleration, delivering great performance on all Nvidia Hardware.
+
+Currently, [Faster-LMM-D](https://github.com/prasunanand/faster_lmm_d) uses ArrayFire-D for GPU support across all GPU devices. It uses cuda_d for GPU support on Nvidia hardware specifically. Faster-LMM-D using cuda_d backend is 1.5 times faster than Faster-LMM-D using `ArrayFire` backend on a Nvidia GTX 750Ti GPU.   
+
 
 RbCUDA would be faster than ArrayFire gem in a general use case( see the benchmarks section). For custom use cases, RbCUDA would be a more favorable option over ArrayFire, as it will provide more control over hardware.
 
-[sgc-ruby-cuda](https://github.com/xman/sgc-ruby-cuda) is an existing alternative for CUDA Ruby bindings. However, this library just helps in executing custom kernels. It also doesn't have support cuBLAS, and other 
-cuMath libraries.
 
 **Matrix Size**
 
