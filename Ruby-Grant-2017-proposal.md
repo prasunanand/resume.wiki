@@ -86,11 +86,11 @@ In this project, I would like to take another step to **strengthen the Ruby ecos
 
 The main objective of RbCUDA would be:
 
-Map all of CUDA into Ruby
-1. Ready-made on-GPU linear algebra, reduction, scan using cuBLAS, cuMath, cuSolver libraries.
-2. Random Numer generator using cuRand
-3. Near-zero wrapping overhead.
-4. CUDA profiler for Ruby.
+1. Map all of CUDA into Ruby
+2. Ready-made on-GPU linear algebra, reduction, scan using cuBLAS, cuMath, cuSolver libraries.
+3. Random Numer generator using cuRand
+4. Near-zero wrapping overhead.
+5. CUDA profiler for Ruby.
 
 In the near future:
 
@@ -117,6 +117,9 @@ RbCUDA would be faster than ArrayFire gem in a general use case( see the benchma
 [sgc-ruby-cuda](https://github.com/xman/sgc-ruby-cuda) is an existing alternative for CUDA Ruby bindings. However, this library just helps in executing custom kernels. It also doesn't have support cuBLAS, and other 
 cuMath libraries.
 
+**Matrix Size**
+
+CuBLAS and CuMath libraries allow matrix operations exceeding GPU RAM. It contains a number of critical matrix operations, which we will apply to different sized matrices in real life scenarios.
 
 # Codebase
 https://github.com/prasunanand/rbcuda
@@ -127,50 +130,40 @@ https://github.com/prasunanand/rbcuda
 
 The project layout is as follows
 
-## Internals
+
 ```
 rbcuda
-├── bin
-│   ├── console
-│   └── setup
-├── CODE_OF_CONDUCT.md
-├── ext
-│   └── rbcuda
-│       ├── blas
-│       │   ├── cublas_api.c
-│       │   ├── cublas.c
-│       │   ├── cublas_v2.c
-│       │   └── cublasXt.c
-│       ├── extconf.rb
-│       ├── interfaces
-│       │   ├── narray.c
-│       │   └── nmatrix.c
-│       ├── internals
-│       │   ├── cuda_runtime_api.c
-│       │   └── vector_types.c
-│       ├── mkmf.rb
-│       ├── profiler
-│       │   └── cuda_profiler_api.c
-│       ├── random
-│       │   └── curand.c
-│       ├── rbcuda.cpp
-│       ├── rbcuda.h
-│       └── ruby_rbcuda.c
-├── Gemfile
-├── Gemfile.lock
-├── lib
-│   ├── rbcuda
-│   │   └── version.rb
-│   ├── rbcuda.rb
-│   └── rbcuda.so
-├── LICENSE
-├── Rakefile
-├── rbcuda.gemspec
-├── README.md
-├── test
-    ├── rbcuda_test.rb
-    └── test_helper.rb
+└── ext
+    └── rbcuda
+        ├── blas
+        │   ├── cublas_api.c
+        │   ├── cublas.c
+        │   ├── cublas_v2.c
+        │   └── cublasXt.c
+        ├── extconf.rb
+        ├── interfaces
+        │   ├── narray.c
+        │   └── nmatrix.c
+        ├── internals
+        │   ├── cuda.c
+        │   ├── cuda_defines.c
+        │   ├── cuda_runtime_api.c
+        │   └── vector_types.c
+        ├── mkmf.rb
+        ├── profiler
+        │   └── cuda_profiler_api.c
+        ├── random
+        │   └── curand.c
+        ├── rbcuda.cpp
+        ├── rbcuda.h
+        └── ruby_rbcuda.c
+
 ```
+
+## Internals
+* [extconf.rb]() uses the NMatrix way of handling C/C++ files.
+
+
 ## Interfaces:
 
 Use NMatrix/NArray for storing CPU side arrays.
