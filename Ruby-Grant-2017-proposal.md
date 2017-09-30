@@ -120,12 +120,13 @@ create a comprehensive list of blog posts and examples that will help other Ruby
 
 
 **Practical Usage**
+
 Once `RbCUDA` is ready, it will power [cuDNN Accelerated Frameworks](cuDNN Accelerated Frameworks) written in Ruby.  I will use RbCUDA to add GPU support to BioRuby gems. [Bio::FasterLmmD](https://github.com/prasunanand/bio-faster_lmm_d) would be the first to use `RbCUDA` at its core for GPU acceleration, delivering great performance on all Nvidia Hardware.
 
 Currently, [Faster-LMM-D](https://github.com/prasunanand/faster_lmm_d) uses ArrayFire-D for GPU support across all GPU devices. It uses cuda_d for GPU support on Nvidia hardware specifically. Faster-LMM-D using cuda_d backend is 1.5 times faster than Faster-LMM-D using `ArrayFire` backend on a Nvidia GTX 750Ti GPU.   
 
 
-RbCUDA would be faster than ArrayFire gem in a general use case( see the benchmarks section). For custom use cases, RbCUDA would be a more favorable option over ArrayFire, as it will provide more control over hardware.
+RbCUDA is faster than ArrayFire gem( see the benchmarks section). For custom kernels, RbCUDA would be a more favorable option over ArrayFire, as it will provide more control over hardware.
 
 
 # Codebase
