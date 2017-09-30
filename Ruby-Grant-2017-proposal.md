@@ -276,7 +276,7 @@ QR
 ## Targeted Functionality for End-User
 
 # Benchmarks
-
+![rbcuda_gemm](https://github.com/prasunanand/resume/blob/master/img/rbcuda/rbcuda_gemm.png)
 
 ## Custom Kernel Code
 
