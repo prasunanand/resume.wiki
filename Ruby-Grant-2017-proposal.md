@@ -222,12 +222,6 @@ typedef struct DEV_PTR
   double* carray;
 }dev_ptr;
 
-typedef struct RB_CUBLAS_HANDLE
-{
-  cublasHandle_t handle;
-}rb_cublas_handle;
-
-
 Runtime = rb_define_module_under(RbCUDA, "Runtime");
 rb_define_singleton_method(Runtime, "cudaMalloc", (METHOD)rb_cudaMalloc, 1);
 rb_define_singleton_method(Runtime, "cudaMemcpy", (METHOD)rb_cudaMemcpy, 4);
@@ -286,7 +280,51 @@ CPUs on clusters for matrix multiplication.
 Implementation of `cublasDgemm` is as follows:
 
 ```
-ADD code here
+typedef struct RB_CUBLAS_HANDLE
+{
+  cublasHandle_t handle;
+}rb_cublas_handle;
+
+CuBLAS_v2 = rb_define_module_under(RbCUDA, "CuBLAS_v2");
+rb_define_singleton_method(CuBLAS_v2, "cublasCreate_v2", (METHOD)rb_cublasCreate_v2, 0);
+rb_define_singleton_method(CuBLAS_v2, "cublasDgemm_v2", (METHOD)rb_cublasDgemm_v2, 14);
+rb_define_singleton_method(CuBLAS_v2, "cublasDestroy_v2", (METHOD)rb_cublasDestroy_v2, 1);
+
+static VALUE rb_cublasCreate_v2(VALUE self){
+  rb_cublas_handle* handler = ALLOC(rb_cublas_handle);;
+  cublasCreate_v2(&handler->handle);
+  return Data_Wrap_Struct(CuBLASHandler, NULL, rbcu_free, handler);
+}
+
+static VALUE rb_cublasDgemm_v2(VALUE self, VALUE handler_val, VALUE transa, VALUE transb,
+                                VALUE m, VALUE n, VALUE k, VALUE alpha_val,
+                                VALUE a_val, VALUE lda, VALUE b_val, VALUE ldb,
+                                VALUE beta_val, VALUE c_val, VALUE ldc){
+  rb_cublas_handle* handler;
+  Data_Get_Struct(handler_val, rb_cublas_handle, handler);
+  dev_ptr* ptr_a;
+  dev_ptr* ptr_b;
+  dev_ptr* ptr_c;
+  Data_Get_Struct(a_val, dev_ptr, ptr_a);
+  Data_Get_Struct(b_val, dev_ptr, ptr_b);
+  Data_Get_Struct(c_val, dev_ptr, ptr_c);
+
+  const double alf = 1;
+  const double bet = 0;
+  const double *alpha = &alf;
+  const double *beta = &bet;
+
+  cublasDgemm_v2(handler->handle, rbcu_cublasOperation_t(transa), rbcu_cublasOperation_t(transb),
+                                  NUM2INT(m), NUM2INT(n), NUM2INT(k), ptr_a->carray, NUM2INT(lda), 
+                                  ptr_b->carray, NUM2INT(ldb), beta, ptr_c->carray, NUM2INT(ldc));
+  return Qnil;
+}
+static VALUE rb_cublasDestroy_v2(VALUE self, VALUE handler_val){
+  rb_cublas_handle* handler;
+  Data_Get_Struct(handler_val, rb_cublas_handle, handler);
+  cublasDestroy_v2(handler->handle);
+  return Qnil;
+}
 ```
 An example Ruby program that uses cblasdgemm is as follows:
 The benchmarks are in another section.
