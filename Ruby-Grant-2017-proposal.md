@@ -279,7 +279,7 @@ CPUs on clusters for matrix multiplication.
 
 Implementation of `cublasDgemm` is as follows:
 
-```
+```ruby
 typedef struct RB_CUBLAS_HANDLE
 {
   cublasHandle_t handle;
