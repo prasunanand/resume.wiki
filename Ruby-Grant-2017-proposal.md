@@ -227,9 +227,11 @@ typedef struct RB_CUBLAS_HANDLE
   cublasHandle_t handle;
 }rb_cublas_handle;
 
-rb_define_singleton_method(Runtime, "cudaMalloc", (METHOD)rb_cudaMalloc, 1);
 
 Runtime = rb_define_module_under(RbCUDA, "Runtime");
+rb_define_singleton_method(Runtime, "cudaMalloc", (METHOD)rb_cudaMalloc, 1);
+rb_define_singleton_method(Runtime, "cudaMemcpy", (METHOD)rb_cudaMemcpy, 4);
+rb_define_singleton_method(Runtime, "cudaFree", (METHOD)rb_cudaFree, 1);
 
 static VALUE rb_cudaMalloc(VALUE self, VALUE shape){
   dev_ptr* ptr = ALLOC(dev_ptr);
@@ -241,6 +243,35 @@ static VALUE rb_cudaMalloc(VALUE self, VALUE shape){
   cudaMalloc((void **)&ptr->carray, size);
   return Data_Wrap_Struct(Dev_Array, NULL, rbcu_free, ptr);
 }
+
+static VALUE rb_cudaMemcpy(VALUE self, VALUE dest_array, VALUE source_ary, VALUE count_val, VALUE kind){
+  cudaMemcpyKind flag = rbcu_memcopy_kind(kind);
+  size_t count = NUM2UINT(count_val);
+
+  if(flag == cudaMemcpyHostToDevice){
+    dev_ptr* ptr;
+    Data_Get_Struct(dest_array, dev_ptr, ptr);
+    double* host_array = ALLOC_N(double, count);
+    for (size_t index = 0; index < count; index++) {
+      host_array[index] = (double)NUM2DBL(RARRAY_AREF(source_ary, index));
+    }
+
+    cudaMemcpy((void*)ptr->carray, (void*)host_array, sizeof(double)*count, rbcu_memcopy_kind(kind));
+  }else{
+    dev_ptr* ptr;
+    Data_Get_Struct(source_ary, dev_ptr, ptr);
+    double* host_array = ALLOC_N(double, count);
+    cudaMemcpy((void*)host_array, (void*)ptr->carray, sizeof(double)*count, rbcu_memcopy_kind(kind));
+    VALUE* tem = ALLOC_N(VALUE, count);
+    for (size_t index = 0; index < count; index++){
+      tem[index] = DBL2NUM(host_array[index]);
+    }
+    dest_array = rb_ary_new4(count, tem);
+    return dest_array;
+  }
+  return Qnil;
+}
+
 ```
 Similarly, we will be adding other bindings for `cuda_runtime_apis`. 
 
