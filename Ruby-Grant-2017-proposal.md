@@ -59,13 +59,13 @@ Previously, I have contributed to Javascript projects with Jquery and BioJavascr
 
 # Project Title
 
-GPU-accelerated Libraries for High Performance Computing with Ruby. 
+GPU-accelerated Libraries for Ruby to handle very large datasets. 
 
 # Abstract
 
 Few people realise it, but even the modest computers today, including mobile phones, have powerful GPUs. And these GPUs can be used serially and in parallel to CPUs, potentially delivering awesome performance.
 
-In this project I want to make it possible to combine the beauty of Ruby with transparent GPU processing so that software developers can easily use that power when available, and farm out computations transparently to GPU and CPU. This will work both on Nvidia hardware running on client computers and on servers that make use of TESLA's.
+In this project I want to make it possible to combine the beauty of Ruby with transparent GPU processing so that software developers can easily use that power when available, and farm out computations transparently to GPU and CPU. This will work on Nvidia hardware running on client computers and on servers that make use of TESLA's.
 
 # Background
 
@@ -354,8 +354,7 @@ rb_define_method(CuBLAS, "cublasdgemmm", (METHOD)gemm, 1)
 ```
 Matrix Transpose
 
-## CuMath library
-Elementwise operations
+## Elementwise operations
 Reduction/Stastistical operations
 Norm
 
@@ -369,6 +368,95 @@ SVD
 Cholesky
 QR
 
+## Custom Kernel Code
+In production, most of the times, scientific software require custom kernel code that suites to its needs.
+`RbCUDA` will provide the ease of running kernel from a Ruby file, on the fly. The kernel code would be dynamically compiled and run on the GPU hardware to manipulate the array pointers.
+
+ArrayFire doesn't allow injecting a kernel.
+
+Currently, I have wrote an [example](https://github.com/prasunanand/rbcuda/blob/master/examples/kernel_add.rb) that illustrates matrix addition by injecting a kernel with `matSum` function. I am working on generalising it now to handle all possible use cases.
+
+The main logic of injecting custom kernel can be found in the following code from file
+[ext/rbcuda/driver/driver.c](https://github.com/prasunanand/rbcuda/blob/master/ext/rbcuda/driver/driver.c) and
+[examples/kernel_add.rb]()
+
+```
+def self.compile(src_str)
+      src_file = Tempfile.new(["kernel_src", ".cu"])
+      src_file.write(src_str)
+      src_file.close
+
+      out_file = Tempfile.new(["kernel", ".ptx"])
+      out_file.close
+
+      case RbConfig::CONFIG['target_os']
+          system %{nvcc -ptx -Xcompiler -fPIC #{src_file.path} -o #{out_file.path}}
+      end
+
+      out_file
+  end
+```
+`self.compile` takes the kernel code and writes it into a temp file. Next it tries to compile it into a `.ptx` file using `nvcc`. The `.ptx` file is then injected into `CudaModule` in a specified context. This code is being generalized to make it more easy for a Ruby programmer for working with CUDA kernels. 
+
+```ruby
+Driver = rb_define_class_under(RbCUDA, "Driver", rb_cObject);
+rb_define_singleton_method(Driver, "test_kernel", (METHOD)test_kernel, 1);
+
+void initCUDA(char* module_file){
+    int deviceCount = 0;
+    CUresult err = cuInit(0);
+    int major = 0, minor = 0;
+
+    if (err == CUDA_SUCCESS)
+        checkCudaErrors(cuDeviceGetCount(&deviceCount));
+
+    if (deviceCount == 0) {
+        fprintf(stderr, "Error: no devices supporting CUDA\n");
+        exit(-1);
+    }
+
+    // get first CUDA device
+    checkCudaErrors(cuDeviceGet(&device, 0));
+    char name[100];
+    cuDeviceGetName(name, 100, device);
+    printf("> Using device 0: %s\n", name);
+
+    // get compute capabilities and the devicename
+    checkCudaErrors( cuDeviceComputeCapability(&major, &minor, device) );
+    printf("> GPU Device has SM %d.%d compute capability\n", major, minor);
+
+    checkCudaErrors( cuDeviceTotalMem(&totalGlobalMem, device) );
+    printf("  Total amount of global memory:   %llu bytes\n",
+           (unsigned long long)totalGlobalMem);
+    printf("  64-bit Memory Address:           %s\n",
+           (totalGlobalMem > (unsigned long long)4*1024*1024*1024L)?
+           "YES" : "NO");
+
+    err = cuCtxCreate(&context, 0, device);
+    if (err != CUDA_SUCCESS) {
+        fprintf(stderr, "* Error initializing the CUDA context.\n");
+        cuCtxDetach(context);
+        exit(-1);
+    }
+
+    err = cuModuleLoad(&module, module_file);
+    if (err != CUDA_SUCCESS) {
+        fprintf(stderr, "* Error loading the module %s\n", module_file);
+        cuCtxDetach(context);
+        exit(-1);
+    }
+
+    err = cuModuleGetFunction(&function, module, kernel_name);
+
+    if (err != CUDA_SUCCESS) {
+        fprintf(stderr, "* Error getting kernel function %s\n", kernel_name);
+        cuCtxDetach(context);
+        exit(-1);
+    }
+}
+``` 
+
+
 ## TDD
 
 ## Targeted Functionality for End-User
@@ -376,7 +464,6 @@ QR
 # Benchmarks
 ![rbcuda_gemm](https://github.com/prasunanand/resume/blob/master/img/rbcuda/rbcuda_gemm.png)
 
-## Custom Kernel Code
 
 
 # Timeline
