@@ -214,8 +214,33 @@ The RbCUDA::CUDA module is responsible for binding the CUDA runtime to Ruby.
 device, transferring data between host and device(gpu) memory.
 
 The implementation is as follows:
-```
-ADD CODE HERE
+
+```ruby
+
+typedef struct DEV_PTR
+{
+  double* carray;
+}dev_ptr;
+
+typedef struct RB_CUBLAS_HANDLE
+{
+  cublasHandle_t handle;
+}rb_cublas_handle;
+
+rb_define_singleton_method(Runtime, "cudaMalloc", (METHOD)rb_cudaMalloc, 1);
+
+Runtime = rb_define_module_under(RbCUDA, "Runtime");
+
+static VALUE rb_cudaMalloc(VALUE self, VALUE shape){
+  dev_ptr* ptr = ALLOC(dev_ptr);
+  size_t count = 1;
+  for (size_t index = 0; index < 2; index++) {
+    count *= (size_t)FIX2LONG(RARRAY_AREF(shape, index));
+  }
+  size_t size = sizeof(double)*count;
+  cudaMalloc((void **)&ptr->carray, size);
+  return Data_Wrap_Struct(Dev_Array, NULL, rbcu_free, ptr);
+}
 ```
 Similarly, we will be adding other bindings for `cuda_runtime_apis`. 
 
