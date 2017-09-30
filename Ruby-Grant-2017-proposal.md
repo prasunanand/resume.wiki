@@ -103,6 +103,9 @@ In the near future:
 ArrayFire gem has an outstanding performance. However, ArrayFire provides a lot of abstraction making it very easy for GPU programmers to use, but it takes away the freedom to control the hardware. Also, it takes away the freedom of optimizing. RbCUDA library will provide maximum control over GPU hardware with near zero overheads.
 Ruby bindings will just make it easy to use the CUDA apis.
 
+ArrayFire development is focused, on optimizing functionalities like  faster data-transfer and reducing memory bank conflicts. However, the control over these optimizations will make RbCUDA a more viable option for
+Big Data computations.
+
 **RbCUDA versus Python alternatives**
 
 [PyCUDA](https://github.com/inducer/pycuda), [CuPy](https://github.com/cupy/cupy)(chainer), [scikit-cuda](https://github.com/lebedov/scikit-cuda) libraries are the Python bindings for CUDA.
