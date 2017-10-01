@@ -290,7 +290,7 @@ The first choice is using NMatrix.
 From CPU to GPU: Every NMatrix array can be stored on the gpu memory by copying data to the GPU.
 NMatrix#to_dev_ary will return a pointer to the gpu array.
 
-```
+```ruby
   cNMatrix = rb_define_class("NMatrix", rb_cObject);
   rb_define_method(cNMatrix, "to_af_array", (METHOD)rb_nmatrix_to_gpu_ary_method, 0);
 ```
@@ -326,13 +326,14 @@ dev_ptr* rb_nmatrix_to_dev_ary(VALUE nm) {
   return ptr;
 }
 
-```ruby
+```
 From GPU to CPU: Once the computation is done, copy the `Dev_Array`'s `dev_ptr` and store it in a `NMatrix` struct.
 
-```
+```ruby
 Dev_Array = rb_define_class_under(RbCUDA, "Dev_Array", rb_cObject);
 rb_define_method(Dev_Array, "to_nmatrix", (METHOD)rb_dev_ary_to_nmatrix, 1);
 ```
+
 ```
 static VALUE rb_dev_ary_to_nmatrix(VALUE self, VALUE shape) {
   dev_ptr* ptr;
