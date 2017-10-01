@@ -586,7 +586,10 @@ The [examples folder](https://github.com/prasunanand/rbcuda/tree/master/examples
 # Benchmarks
 ![rbcuda_gemm](https://github.com/prasunanand/resume/blob/master/img/rbcuda/rbcuda_gemm.png)
 
+(Note: The above benchmarks have been done on an AMD FX 8350 octacore processor and Nvidia GTX 750Ti GPU. CUDA backend of ArrayFire was used with double floating points.)
+
 **Result**
+
 RbCUDA is the fastest of all the Ruby libraries. The time taken for matrix multiplication is 
 0.000017s on my machine. The plain C code takes me 0.000013s for this calculation. Hence, we have
 an overhead of 0.000004s making it highly efficient Maths library in Ruby.
@@ -595,51 +598,70 @@ an overhead of 0.000004s making it highly efficient Maths library in Ruby.
 
 **30th Oct - 10th Nov**
 
-Add bindings for cuda
+* Add bindings for methods Cuda and Cuda Runtime header files. 
+* This will help in adding support for creating cuda streams, create cuda context, load a ptx file into context and launch kernel. 
+* The cuda.h headers also include APIS to work with Graphics. I would not work on Graphics APIS. 
+* I will create a `RbCUDA::Device` class to query the GPU devices available to the host.  
+* Memory Management: I will add APIs to set the `buffer-size` for `Cudastream` 
 
 **11th Nov - 20th Nov**
 
-Add bindings for cuda runtime
+* When the CUDA headers are in place, I will build complete support for writing `custom` kernels.
+* This would be a critical phase as I would need to create examples for working with 'blocks` and `grids`. 
 
 **21st Nov - 30th Nov**
 
-Add bindings for cublas
+* Add bindings for cublas for calculating matrix transpose, matrix norms, batched matrix multiplication.
+* Add bindings for vector rotation and transformation. 
 
 **1st Dec - 10th Dec**
 
-Add bindings for cublasXT
+* Add bindings for cublas operations that are batched.
+* Add bindings for cublasXT.
+* Add binding for matrix addition `geam` routine. 
 
 **11th Dec - 20th Dec**
 
-Add support for Elementwise operations
+* Add support for Elementwise operations using kernels.
+* Build support for logarithmic, exponential, bitwise operations, etc.
+* Optimize the kernels for maximum support
 
-**21st Dec - 3rd Jan**
+** 21st Dec - 3rd Jan**
 
-Documentation and Examples
-
-Optimization and Benchmarks
+* Documentation and Examples.
+* Optimization and Benchmarks.
+* Refactor the code and write blogs.
 
 **Mid-Term Deliverables(Jan 4, 2018)**
 
 **5th Jan - 15th Jan**
 
-Add bindings for CuRand library
+* Add bindings for CuRand library
+* Add support for different random engines.
 
 **16th Jan - 25th Jan**
 
-Add bindings for CuSolver library
+* Add bindings for CuSolver library
+* Add support for LU, SVD, QR, Cholesky factorization.
 
 **16th Jan - 5th Feb**
 
-Documentation and Examples
+* Add support for Eigen decomposition
+* Add bindings for calculating determinants.
+* Add solve routines. 
 
-Optimization and Benchmarks
+
 
 **6th Feb - 15th Feb**
 
 **16th Feb - 25th Feb**
 
 **26th Feb - 9th March**
+
+
+* Documentation and Examples
+* Optimization and Benchmarks
+* Refactor the code and write blogs.
 
 **Final Deliverables (Mar 10, 2018)**
 
