@@ -523,6 +523,52 @@ I have created a rough example of implementing Arithmetic operations.
 The `CuSolver` library provides a set of routines similar to `Lapack` for factorizing a matrix and solving a
 system of equations.
 
+## Profiler
+
+CUDA profilers apis is a critical part of understanding the code and optimizing it. I have completely implemented the Profiler apis.
+
+```
+Profiler = rb_define_module_under(RbCUDA, "Profiler");
+rb_define_singleton_method(Profiler, "cudaProfilerInitialize", (METHOD)rb_cudaProfilerInitialize, 3);
+rb_define_singleton_method(Profiler, "cudaProfilerStart", (METHOD)rb_cudaProfilerStart, 0);
+rb_define_singleton_method(Profiler, "cudaProfilerStop", (METHOD)rb_cudaProfilerStop, 0);
+
+static VALUE rb_cudaProfilerInitialize(VALUE self, VALUE config_file_val, VALUE output_file_val, VALUE output_mode_val){
+  char* config_file = StringValueCStr(config_file_val);
+  char* output_file = StringValueCStr(output_file_val);
+  cudaProfilerInitialize(config_file, output_file, rb_cuda_output_from_rbsymbol(output_mode_val));
+  return Qtrue;
+}
+
+static VALUE rb_cudaProfilerStart(VALUE self){
+  cudaProfilerStart();
+  return Qtrue;
+}
+
+static VALUE rb_cudaProfilerStop(VALUE self){
+  cudaProfilerStop();
+  return Qtrue;
+}
+
+```
+
+Output of profiling [the matrix multiplication code](https://github.com/prasunanand/rbcuda/blob/master/examples/profiler.rb)
+```
+# CUDA_PROFILE_LOG_VERSION 2.0
+# CUDA_DEVICE 0 GeForce GTX 750 Ti
+# CUDA_CONTEXT 1
+# CUDA_PROFILE_CSV 1
+# TIMESTAMPFACTOR 14e96c2435ce5145
+method,gputime,cputime,occupancy
+memcpyHtoD,16.768,22.108
+memcpyHtoD,16.256,14.542
+memcpyHtoD,1.216,7.016
+_Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i,77.536,12.486,0.469
+_Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i,72.896,6.772,0.469
+_Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i,72.896,5.675,0.469
+_Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i,72.992,5.665,0.469
+_Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i,72.832,5.504,0.469
+``` 
 
 
 ## TDD and Documentation
