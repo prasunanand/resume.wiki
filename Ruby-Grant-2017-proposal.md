@@ -565,7 +565,7 @@ static VALUE rb_elementwise_addition(VALUE self, VALUE array1_val, VALUE array2_
 `CuRand` library is used for Random Number Generation on the GPU on the basis of the engine and seed.
 
 CUDA provides following Random engines:
-1. Mersenne Twister MTGP
+1.Mersenne Twister MTGP
 2.CURAND_RNG_PSEUDO_PHILOX4_32_10
 3.CURAND_RNG_QUASI_SOBOL64
 4.CURAND_RNG_QUASI_SCRAMBLED_SOBOL
