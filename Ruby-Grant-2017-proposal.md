@@ -602,12 +602,12 @@ an overhead of 0.000004s making it highly efficient Maths library in Ruby.
 * This will help in adding support for creating cuda streams, create cuda context, load a ptx file into context and launch kernel. 
 * The cuda.h headers also include APIS to work with Graphics. I would not work on Graphics APIS. 
 * I will create a `RbCUDA::Device` class to query the GPU devices available to the host.  
-* Memory Management: I will add APIs to set the `buffer-size` for `Cudastream` 
 
 **11th Nov - 20th Nov**
 
+* Memory Management: I will add APIs to set the `buffer-size` for `Cudastream` 
 * When the CUDA headers are in place, I will build complete support for writing `custom` kernels.
-* This would be a critical phase as I would need to create examples for working with 'blocks` and `grids`. 
+* This would be a critical phase as I would need to create examples for working with `blocks` and `grids`. 
 
 **21st Nov - 30th Nov**
 
@@ -626,7 +626,7 @@ an overhead of 0.000004s making it highly efficient Maths library in Ruby.
 * Build support for logarithmic, exponential, bitwise operations, etc.
 * Optimize the kernels for maximum support
 
-** 21st Dec - 3rd Jan**
+**21st Dec - 3rd Jan**
 
 * Documentation and Examples.
 * Optimization and Benchmarks.
