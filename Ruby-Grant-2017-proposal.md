@@ -477,20 +477,33 @@ static VALUE rb_cublasDestroy_v2(VALUE self, VALUE handler_val){
 An example Ruby program that can be used for matrix multiplication can be found [here](https://github.com/prasunanand/rbcuda/blob/master/examples/matmul.rb).
 
 ## Elementwise operations
-Reduction/Stastistical operations
-Norm
+
+Rb_CUDA would have inbuilt readymade functions for Elementwise operations. `Dev_Array#method` will provide such functionality.
+
+The following Elementwise operations would be supported.
+
+Arithmetic operations: +,-, *, /, >>, <<
+Exponential and logarithmic functions: exp, log, expm1, log1p, etc.
+Hyperbolic functions: sinh, cosh, tanh, etc.
+Logical operations: &&, ||, |, &, <, >, <=, >=,==, !
+Numeric functions: floor, round, min, max, etc.
+Trigonometric functions: sin, cos, tan, etc.
 
 ## CuRand library
-Random engine 
+`CuRand` library is used for Random Number Generation on the GPU on the basis of the engine and seed.
 
 ## CuSolver library
 
-LUD
-SVD
-Cholesky
-QR
+The `CuSolver` library provides a set of routines similar to `Lapack` for factorizing a matrix and solving a
+system of equations.
+
+
 
 ## TDD
+
+I will use `minitest` for Test Driven Development. 
+
+The test-suite can be found [here](https://github.com/prasunanand/rbcuda/tree/master/test).
 
 ## Targeted Functionality for End-User
 
