@@ -661,14 +661,16 @@ an overhead of 0.000004s making it highly efficient Maths library in Ruby.
 * Add bindings for calculating determinants.
 * Add solve routines. 
 
-
-
 **6th Feb - 15th Feb**
+* Interface RbCUDA with ArrayFire using `ArrayFire::CUDA` class.
+* Interface RbCUDA with NArray to make it more easily adoptable for Ruby developers.
 
 **16th Feb - 25th Feb**
 
-**26th Feb - 9th March**
+* Work on Bio::FasterLmmD to showcase the use of RbCUDA gem.
 
+
+**26th Feb - 9th March**
 
 * Documentation and Examples
 * Optimization and Benchmarks
