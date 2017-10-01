@@ -743,6 +743,14 @@ if I am unable to keep up with other tasks).
 2. CuSolver
 3. RbCUDA - ArrayFire interface
 4. RbCUDA - NMatrix interface
-5. BioFasterLmmD (Optional)
+5. Bio::FasterLmmD (Optional)
 
 # Future-work
+The future work involves working on cuFFT support. Next, we could add support for CUDA Graphics libraries and Image Processing libraries. 
+
+
+# Mentorship
+* I have asked my GSoC mentor Pjotr Prins to mentor me on the project. 
+He is associated with BioRuby project and the Director of Genenetwork.
+
+[Website](http://thebird.nl) 
