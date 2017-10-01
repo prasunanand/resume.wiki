@@ -184,7 +184,7 @@ rbcuda
 * [extconf.rb]() uses the `NMatrix` way of handling `C/C++` files.
 * `GPU_Array` a GPU side array will use a C struct called as `dev_ptr` to store the elements of array on GPU. Like `NMatrix`, C++ would be mostly used to write the Ruby backend to adhere to DRY principles.
 
-If a templated global C++ function needs to be accessed from C (e.g., for either API or the Ruby interface), the following convention is utilized(borrowed from NMatrix):
+* If a templated global C++ function needs to be accessed from C (e.g., for either API or the Ruby interface), the following convention is utilized(borrowed from NMatrix):
 
 * The C++ function is placed in a namespace (e.g., namespace rb_ { }) or is declared static if possible. The C function receives the prefix rb_, e.g., rb_cudamemalloc() (this function also happens to be static).
 
@@ -196,7 +196,7 @@ If a templated global C++ function needs to be accessed from C (e.g., for either
 In production, most of the times, scientific software require custom kernel code that suites to its needs.
 `RbCUDA` will provide the ease of running kernel from a Ruby file, on the fly. The kernel code would be dynamically compiled and run on the GPU hardware to manipulate the array pointers.
 
-ArrayFire doesn't allow injecting a kernel.
+ArrayFire doesn't allow injecting a kernel. However, with RbCUDA, a function can be plugged in the ArrayFire code using `ArrayFire::CUDA` class.
 
 Currently, I have wrote an [example](https://github.com/prasunanand/rbcuda/blob/master/examples/kernel_add.rb) that illustrates matrix addition by injecting a kernel with `matSum` function. I am working on generalising it now to handle all possible use cases.
 
@@ -288,15 +288,70 @@ The first choice is using NMatrix.
 
 
 From CPU to GPU: Every NMatrix array can be stored on the gpu memory by copying data to the GPU.
-NMatrix#to_gpu will return a pointer to the gpu array.
-Now use RbCUDA method to operate on the gpu_array.
+NMatrix#to_dev_ary will return a pointer to the gpu array.
 
 ```
-ADD CODE HERE
+  cNMatrix = rb_define_class("NMatrix", rb_cObject);
+  rb_define_method(cNMatrix, "to_af_array", (METHOD)rb_nmatrix_to_gpu_ary_method, 0);
 ```
-From GPU to CPU: Once the computation is done, copy the gpu_array and store it in a NMatrix struct.
+
+```ruby
+extern VALUE rb_nmatrix_to_gpu_ary_method(VALUE nmatrix) {
+  if (NM_DIM(nmatrix) > 3) {
+    rb_raise(rb_eStandardError,
+      "NMatrix must not have greater than 4 dimensions.");
+  }
+
+  if (NM_DTYPE(nmatrix) == nm::FLOAT64) {
+    return Data_Wrap_Struct(Dev_Array, NULL, rbcu_free, rb_nmatrix_to_dev_ary(nmatrix));
+  }
+  else {
+    rb_raise(rb_eStandardError,
+      "NMatrix should be either :complex64, :complex128, :int32 or :float64 type.");
+  }
+  return Qnil;
+}
+
+
+dev_ptr* rb_nmatrix_to_dev_ary(VALUE nm) {
+  DENSE_STORAGE* nmat = NM_STORAGE_DENSE(nm);
+  dev_ptr* ptr = ALLOC(dev_ptr);
+
+  if (nmat->dtype != nm::FLOAT64) {
+    rb_raise(rb_eStandardError, "requires dtype of :float64 to convert to an Af_Array");
+  }
+
+  cudaMemcpy((void*)ptr->carray, (void*)nmat->elements, sizeof(double) * nmat->count, cudaMemcpyHostToDevice);
+
+  return ptr;
+}
+
+```ruby
+From GPU to CPU: Once the computation is done, copy the `Dev_Array`'s `dev_ptr` and store it in a `NMatrix` struct.
+
 ```
-ADD CODE HERE
+Dev_Array = rb_define_class_under(RbCUDA, "Dev_Array", rb_cObject);
+rb_define_method(Dev_Array, "to_nmatrix", (METHOD)rb_dev_ary_to_nmatrix, 1);
+```
+```
+static VALUE rb_dev_ary_to_nmatrix(VALUE self, VALUE shape) {
+  dev_ptr* ptr;
+  Data_Get_Struct(self, dev_ptr, ptr);
+
+  size_t* shape_ary = ALLOC_N(size_t, 2);
+  size_t count = 1;
+  for (size_t index = 0; index < 2; index++) {
+    shape_ary[index] = (size_t)NUM2LONG(RARRAY_AREF(shape, index));
+    count *= (size_t)NUM2LONG(RARRAY_AREF(shape, index));
+  }
+  size_t size = sizeof(double)*count;
+
+  double* elements = ALLOC_N(double, count);
+
+  cudaMemcpy((void*)elements, (void*)ptr->carray, sizeof(double)*count, cudaMemcpyDeviceToHost);
+
+  return rb_nmatrix_dense_create(nm::FLOAT64, shape_ary, 2, elements, (int)count);
+}
 ```
 
 ## Runtime
@@ -323,7 +378,7 @@ static VALUE rb_cudaMalloc(VALUE self, VALUE shape){
   dev_ptr* ptr = ALLOC(dev_ptr);
   size_t count = 1;
   for (size_t index = 0; index < 2; index++) {
-    count *= (size_t)FIX2LONG(RARRAY_AREF(shape, index));
+    count *= (size_t)NUM2LONG(RARRAY_AREF(shape, index));
   }
   size_t size = sizeof(double)*count;
   cudaMalloc((void **)&ptr->carray, size);
@@ -418,30 +473,7 @@ static VALUE rb_cublasDestroy_v2(VALUE self, VALUE handler_val){
   return Qnil;
 }
 ```
-An example Ruby program that uses cblasdgemm is as follows:
-The benchmarks are in another section.
-```
-#creating handle
-struct handler{
-   cublas_handler handler
-}
-
-cudaMalloc
-cudaMemcpy
-cudaFree
-
-```
-defines.c
-
-
-
-```
-```ruby
-rb_define_method(CuBLAS, "cublasdgemmm", (METHOD)gemm, 1)
-
-
-```
-Matrix Transpose
+An example Ruby program that can be used for matrix multiplication can be found [here](https://github.com/prasunanand/rbcuda/blob/master/examples/matmul.rb).
 
 ## Elementwise operations
 Reduction/Stastistical operations
