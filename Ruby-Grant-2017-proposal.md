@@ -12,7 +12,7 @@ Phone :
 
 # Brief biography
 
-I am an active SciRuby contributor. Currently, I work as a software engineer for [Genenetwork]() working on
+I am an active SciRuby contributor. Currently, I work as a software engineer for [Genenetwork](http://genenetwork.org) working on
 High Performance Genome scans for GWAS studies.  
 
 **Qualifications:** 
@@ -594,7 +594,8 @@ The bindings would be implemented in the same way as CuBLAS apis.
 ## Profiler
 
 CUDA profilers apis is a critical part of understanding the code and optimizing it. I have completely implemented the Profiler apis.
-```
+
+```ruby
 Profiler = rb_define_module_under(RbCUDA, "Profiler");
 rb_define_singleton_method(Profiler, "cudaProfilerInitialize", (METHOD)rb_cudaProfilerInitialize, 3);
 rb_define_singleton_method(Profiler, "cudaProfilerStart", (METHOD)rb_cudaProfilerStart, 0);
