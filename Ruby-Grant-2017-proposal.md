@@ -566,11 +566,11 @@ static VALUE rb_elementwise_addition(VALUE self, VALUE array1_val, VALUE array2_
 
 CUDA provides following Random engines:
 
-1.Mersenne Twister MTGP
-2.CURAND_RNG_PSEUDO_PHILOX4_32_10
-3.CURAND_RNG_QUASI_SOBOL64
-4.CURAND_RNG_QUASI_SCRAMBLED_SOBOL
-5.XORWOW
+1. Mersenne Twister MTGP
+2. CURAND_RNG_PSEUDO_PHILOX4_32_10
+3. CURAND_RNG_QUASI_SOBOL64
+4. CURAND_RNG_QUASI_SCRAMBLED_SOBOL
+5. XORWOW
 
 I will add support for all of them.
 
