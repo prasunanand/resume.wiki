@@ -565,6 +565,7 @@ static VALUE rb_elementwise_addition(VALUE self, VALUE array1_val, VALUE array2_
 `CuRand` library is used for Random Number Generation on the GPU on the basis of the engine and seed.
 
 CUDA provides following Random engines:
+
 1.Mersenne Twister MTGP
 2.CURAND_RNG_PSEUDO_PHILOX4_32_10
 3.CURAND_RNG_QUASI_SOBOL64
@@ -579,6 +580,7 @@ The `CuSolver` library provides a set of routines similar to `Lapack` for factor
 system of equations.
 
 The major features would be:
+
 1. LU Decomposition
 2. QR decomposition
 3. SV decomposition
