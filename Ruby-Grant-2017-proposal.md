@@ -159,6 +159,16 @@ rbcuda
         │   ├── cublas.c
         │   ├── cublas_v2.c
         │   └── cublasXt.c
+        ├── driver
+        │   └── driver.c
+        ├── elementwise
+        │   ├── arithmetic.c
+        │   ├── exponential.c
+        │   ├── hyperbolic.c
+        │   ├── kernel.cu
+        │   ├── kernel.ptx
+        │   ├── numeric.c
+        │   └── trigonometric.c
         ├── extconf.rb
         ├── interfaces
         │   ├── narray.c
@@ -168,14 +178,15 @@ rbcuda
         │   ├── cuda_defines.c
         │   ├── cuda_runtime_api.c
         │   └── vector_types.c
-        ├── mkmf.rb
+        ├── mkmf.rb
         ├── profiler
         │   └── cuda_profiler_api.c
         ├── random
         │   └── curand.c
         ├── rbcuda.cpp
-        ├── rbcuda.h
-        └── ruby_rbcuda.c
+        ├── rbcuda.h
+        ├── ruby_rbcuda.c
+        └── solver
 
 ```
 
