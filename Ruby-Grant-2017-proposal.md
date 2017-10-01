@@ -553,22 +553,22 @@ static VALUE rb_cudaProfilerStop(VALUE self){
 ```
 
 Output of profiling [the matrix multiplication code](https://github.com/prasunanand/rbcuda/blob/master/examples/profiler.rb)
-```
+```json
 # CUDA_PROFILE_LOG_VERSION 2.0
 # CUDA_DEVICE 0 GeForce GTX 750 Ti
 # CUDA_CONTEXT 1
-# CUDA_PROFILE_CSV 1
-# TIMESTAMPFACTOR 14e96c2435ce5145
+# TIMESTAMPFACTOR 14e96c24317d8324
 method,gputime,cputime,occupancy
-memcpyHtoD,16.768,22.108
-memcpyHtoD,16.256,14.542
-memcpyHtoD,1.216,7.016
-_Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i,77.536,12.486,0.469
-_Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i,72.896,6.772,0.469
-_Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i,72.896,5.675,0.469
-_Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i,72.992,5.665,0.469
-_Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i,72.832,5.504,0.469
+method=[ memcpyHtoD ] gputime=[ 16.544 ] cputime=[ 18.705 ] 
+method=[ memcpyHtoD ] gputime=[ 16.288 ] cputime=[ 22.089 ] 
+method=[ memcpyHtoD ] gputime=[ 1.216 ] cputime=[ 6.923 ] 
+method=[ _Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i ] gputime=[ 76.736 ] cputime=[ 11.967 ] occupancy=[ 0.469 ] 
+method=[ _Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i ] gputime=[ 73.024 ] cputime=[ 6.485 ] occupancy=[ 0.469 ] 
+method=[ _Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i ] gputime=[ 72.928 ] cputime=[ 5.739 ] occupancy=[ 0.469 ] 
+method=[ _Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i ] gputime=[ 72.928 ] cputime=[ 5.725 ] occupancy=[ 0.469 ] 
+method=[ _Z19gemm_kernel2x2_coreIdLb0ELb0ELb0ELb0ELb0EEvPT_PKS0_S3_iiiiiiS1_S1_S0_S0_i ] gputime=[ 72.896 ] cputime=[ 5.701 ] occupancy=[ 0.469 ] 
 ``` 
+(Note: The unit of time is microsecond).
 
 
 ## TDD and Documentation
