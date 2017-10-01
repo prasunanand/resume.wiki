@@ -478,16 +478,42 @@ An example Ruby program that can be used for matrix multiplication can be found 
 
 ## Elementwise operations
 
-Rb_CUDA would have inbuilt readymade functions for Elementwise operations. `Dev_Array#method` will provide such functionality.
+Rb_CUDA would have inbuilt readymade functions for Elementwise operations. `Arithmetic#method` will provide such functionality.
 
 The following Elementwise operations would be supported.
 
-1. Arithmetic operations: +,-, *, /, >>, <<
+1. Basic Arithmetic operations: +,-, *, /, >>, <<
 2. Exponential and logarithmic functions: exp, log, expm1, log1p, etc.
 3. Hyperbolic functions: sinh, cosh, tanh, etc.
 4. Logical operations: &&, ||, |, &, <, >, <=, >=,==, !
 5. Numeric functions: floor, round, min, max, etc.
 6. Trigonometric functions: sin, cos, tan, etc.
+
+I have created a rough example of implementing Arithmetic operations.
+
+`cblasdgeam` can be used for adding two vectors. However, there are no such routines for other elementwise operations.
+
+1. Injecting `.ptx` code into `CUDAContext` and launching a function. Currently, I am getting garbage value when I copy data from GPU to CPU after `launchkernel` operation. I am working on it.
+
+```ruby
+ Arithmetic = rb_define_module_under(RbCUDA, "Arithmetic");
+ rb_define_singleton_method(Arithmetic, "add", (METHOD)rb_elementwise_addition, 3);
+```
+```cu
++extern "C" {
+   __global__ void Vector_Addition(int *a, int *b, int *c)
+   {
+     int tid = blockIdx.x;
+     if (tid < 100)
+         c[tid] = a[tid] + b[tid];
+   }
+ }
+```
+
+```ruby
+
+```
+
 
 ## CuRand library
 `CuRand` library is used for Random Number Generation on the GPU on the basis of the engine and seed.
@@ -499,18 +525,25 @@ system of equations.
 
 
 
-## TDD
+## TDD and Documentation
 
 I will use `minitest` for Test Driven Development. 
 
 The test-suite can be found [here](https://github.com/prasunanand/rbcuda/tree/master/test).
 
+I will use `rdocs` for documenting my code.
+
 ## Targeted Functionality for End-User
+
+The [examples folder](https://github.com/prasunanand/rbcuda/tree/master/examples) showcase the ease of using RbCUDA. This syntax is very "Ruby like". 
 
 # Benchmarks
 ![rbcuda_gemm](https://github.com/prasunanand/resume/blob/master/img/rbcuda/rbcuda_gemm.png)
 
-
+**Result**
+RbCUDA is the fastest of all the Ruby libraries. The time taken for matrix multiplication is 
+0.000017s on my machine. The plain C code takes me 0.000013s for this calculation. Hence, we have
+an overhead of 0.000004s making it highly efficient Maths library in Ruby.
 
 # Timeline
 
