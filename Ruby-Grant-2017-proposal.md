@@ -292,7 +292,7 @@ NMatrix#to_dev_ary will return a pointer to the gpu array.
 
 ```ruby
   cNMatrix = rb_define_class("NMatrix", rb_cObject);
-  rb_define_method(cNMatrix, "to_af_array", (METHOD)rb_nmatrix_to_gpu_ary_method, 0);
+  rb_define_method(cNMatrix, "to_dev_array", (METHOD)rb_nmatrix_to_gpu_ary_method, 0);
 ```
 
 ```ruby
@@ -482,12 +482,12 @@ Rb_CUDA would have inbuilt readymade functions for Elementwise operations. `Dev_
 
 The following Elementwise operations would be supported.
 
-Arithmetic operations: +,-, *, /, >>, <<
-Exponential and logarithmic functions: exp, log, expm1, log1p, etc.
-Hyperbolic functions: sinh, cosh, tanh, etc.
-Logical operations: &&, ||, |, &, <, >, <=, >=,==, !
-Numeric functions: floor, round, min, max, etc.
-Trigonometric functions: sin, cos, tan, etc.
+1. Arithmetic operations: +,-, *, /, >>, <<
+2. Exponential and logarithmic functions: exp, log, expm1, log1p, etc.
+3. Hyperbolic functions: sinh, cosh, tanh, etc.
+4. Logical operations: &&, ||, |, &, <, >, <=, >=,==, !
+5. Numeric functions: floor, round, min, max, etc.
+6. Trigonometric functions: sin, cos, tan, etc.
 
 ## CuRand library
 `CuRand` library is used for Random Number Generation on the GPU on the basis of the engine and seed.
@@ -516,23 +516,45 @@ The test-suite can be found [here](https://github.com/prasunanand/rbcuda/tree/ma
 
 **30th Oct - 10th Nov**
 
+Add bindings for cuda
+
 **11th Nov - 20th Nov**
+
+Add bindings for cuda runtime
 
 **21st Nov - 30th Nov**
 
+Add bindings for cublas
+
 **1st Dec - 10th Dec**
+
+Add bindings for cublasXT
 
 **11th Dec - 20th Dec**
 
+Add support for Elementwise operations
+
 **21st Dec - 3rd Jan**
+
+Documentation and Examples
+
+Optimization and Benchmarks
 
 **Mid-Term Deliverables(Jan 4, 2018)**
 
 **5th Jan - 15th Jan**
 
+Add bindings for CuRand library
+
 **16th Jan - 25th Jan**
 
+Add bindings for CuSolver library
+
 **16th Jan - 5th Feb**
+
+Documentation and Examples
+
+Optimization and Benchmarks
 
 **6th Feb - 15th Feb**
 
