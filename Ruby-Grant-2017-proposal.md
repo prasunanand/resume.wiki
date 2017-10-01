@@ -522,6 +522,41 @@ I have created a rough example of implementing Arithmetic operations.
 ```
 
 ```ruby
+static VALUE rb_elementwise_addition(VALUE self, VALUE array1_val, VALUE array2_val, VALUE size){
+
+  char* module_file = "/home/prasun/dev/rbcuda/ext/rbcuda/elementwise/kernel.ptx";
+  char* kernel = "Vector_Addition";
+  dev_ptr* ptr_a;
+  dev_ptr* ptr_b;
+  dev_ptr* ptr_c = ALLOC(dev_ptr);
+  Data_Get_Struct(array1_val, dev_ptr, ptr_a);
+  Data_Get_Struct(array2_val, dev_ptr, ptr_b);
+
+  cudaMalloc((void **)&ptr_c->carray, sizeof(double) * NUM2INT(size));
+  initCUDA(module_file, kernel);
+
+  printf("# Running the kernel...\n");
+
+  // initialize
+  printf("- Initializing...\n");
+  initCUDA(module_file, kernel);
+
+  // allocate memory
+  runKernel2(ptr_a->carray, ptr_b->carray, ptr_c->carray);
+
+  printf("# Kernel complete.\n");
+  finalizeCUDA();
+
+  double elements[100];
+
+  cudaMemcpy((void*)elements, (void*)ptr_c->carray, sizeof(double)* NUM2UINT(size), cudaMemcpyDeviceToHost);
+  for (int i = 0; i < 100; ++i)
+  {
+    printf("%d\n", elements[i]);
+  }
+
+  return Data_Wrap_Struct(Dev_Array, NULL, rbcu_free, ptr_c);
+}
 
 ```
 
@@ -529,15 +564,34 @@ I have created a rough example of implementing Arithmetic operations.
 ## CuRand library
 `CuRand` library is used for Random Number Generation on the GPU on the basis of the engine and seed.
 
+CUDA provides following Random engines:
+1. Mersenne Twister MTGP
+2.CURAND_RNG_PSEUDO_PHILOX4_32_10
+3.CURAND_RNG_QUASI_SOBOL64
+4.CURAND_RNG_QUASI_SCRAMBLED_SOBOL
+5.XORWOW
+
+I will add support for all of them.
+
 ## CuSolver library
 
 The `CuSolver` library provides a set of routines similar to `Lapack` for factorizing a matrix and solving a
 system of equations.
 
+The major features would be:
+1. LU Decomposition
+2. QR decomposition
+3. SV decomposition
+4. Cholesky decomposition
+5. Eigen Decomposition
+6. Determinant calculation
+7. Solve a system of equations
+
+The bindings would be implemented in the same way as CuBLAS apis.
+
 ## Profiler
 
 CUDA profilers apis is a critical part of understanding the code and optimizing it. I have completely implemented the Profiler apis.
-
 ```
 Profiler = rb_define_module_under(RbCUDA, "Profiler");
 rb_define_singleton_method(Profiler, "cudaProfilerInitialize", (METHOD)rb_cudaProfilerInitialize, 3);
@@ -644,6 +698,12 @@ an overhead of 0.000004s making it highly efficient Maths library in Ruby.
 * Refactor the code and write blogs.
 
 **Mid-Term Deliverables(Jan 4, 2018)**
+1. CUDA APIs
+2. CUDA Runtime APIs
+3. Custom kernels for CUDA
+4. CuBLAS
+5. CuBLASXT
+6. Arithmetic Routines for RbCUDA
 
 **5th Jan - 15th Jan**
 
@@ -667,8 +727,9 @@ an overhead of 0.000004s making it highly efficient Maths library in Ruby.
 
 **16th Feb - 25th Feb**
 
-* Work on Bio::FasterLmmD to showcase the use of RbCUDA gem.
-
+* Work on Bio::FasterLmmD to showcase the use of RbCUDA gem. (This will be an optional deliverable
+if I am unable to keep up with other tasks).
+* Buffer period.
 
 **26th Feb - 9th March**
 
@@ -678,5 +739,10 @@ an overhead of 0.000004s making it highly efficient Maths library in Ruby.
 
 **Final Deliverables (Mar 10, 2018)**
 
+1. CuRand
+2. CuSolver
+3. RbCUDA - ArrayFire interface
+4. RbCUDA - NMatrix interface
+5. BioFasterLmmD (Optional)
 
 # Future-work
