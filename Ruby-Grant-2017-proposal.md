@@ -65,7 +65,10 @@ GPU-accelerated Libraries for Ruby to handle very large datasets.
 
 Few people realise it, but even the modest computers today, including mobile phones, have powerful GPUs. And these GPUs can be used serially and in parallel to CPUs, potentially delivering awesome performance.
 
-In this project I want to make it possible to combine the beauty of Ruby with transparent GPU processing so that software developers can easily use that power when available, and farm out computations transparently to GPU and CPU. This will work on Nvidia hardware running on client computers and on servers that make use of TESLA's.
+In this project, I want to make it possible to combine the beauty of Ruby with transparent GPU processing with 
+minimal overheads, so that software developers can easily use that power when available, and farm out computations transparently to GPU and CPU. 
+
+This will work on Nvidia hardware running on client computers and on servers that make use of TESLA's.
 
 # Background
 
@@ -94,7 +97,7 @@ The main objective of RbCUDA would be:
 
 In the near future:
 
-6. fast-fourier transform(cuFFT)
+6. Fast-fourier transform(cuFFT)
 7. Parallel Primitives and Data Structures(Thrust)
 8. Image processing (NVIDIA Performance Primitives Library).
 
