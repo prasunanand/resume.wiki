@@ -28,7 +28,7 @@ High Performance Genome scans for GWAS studies.
 
 I worked twice as a GSoC student with Ruby Science Foundation. During GSoC 2016, I worked on [Port NMatrix to JRuby](https://summerofcode.withgoogle.com/archive/2016/organizations/6193060446732288/). During GSoC 2017, I worked on [Creating the fastest math libraries for Ruby using GPU through ArrayFire and OpenCL](https://summerofcode.withgoogle.com/projects/#5070443972132864). Last year and currently, I have been working with Genenetwork on "Faster-LMM-D", an opensource software that helps in GWAS studies. Faster-LMM-D is written in D under active development, and has an outstanding performance, compared to other GWAS tools. It is the only GWAS tool with multi-core support and GPU support across all hardware.
 
-Previously, I have contributed to Javascript projects with Jquery and BioJavascript.    
+Previously, I have contributed to Javascript projects with Jquery foundation and BioJavascript.    
 
 **Projects:**
 1. ArrayFire-rb
