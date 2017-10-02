@@ -43,7 +43,7 @@ Previously, I have contributed to Javascript projects with Jquery foundation and
 1. Speaker at Ruby Conference India, 2017 to talk about [Scientific Computing on JRuby](http://rubyconfindia.org/program/#prasun-anand).
 
    [Slides](https://www.slideshare.net/PrasunAnand2/scientific-computing-on-jruby)| [Video](https://www.youtube.com/watch?v=mZEZ13nr-LQ)
-2. Speaker at Ruby DevRoom at FOSDEM, 2017 to talk about [Scientific Computing on JRuby](https://fosdem.org/2017/schedule/event/ruby_scientific_computing_on_jruby/). The trip to Brussels, Belgium was sponsored by [Emerging Technology Trust](https://twitter.com/ETT_India).
+2. Speaker at Ruby DevRoom at FOSDEM, 2017 to talk about [Scientific Computing on JRuby](https://fosdem.org/2017/schedule/event/ruby_scientific_computing_on_jruby/)
 
    [Slides](https://www.slideshare.net/PrasunAnand2/fosdem2017-scientific-computing-on-jruby)| [Video](https://video.fosdem.org/2017/K.4.201/ruby_scientific_computing_on_jruby.mp4)
 
