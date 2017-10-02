@@ -662,8 +662,14 @@ The [examples folder](https://github.com/prasunanand/rbcuda/tree/master/examples
 **Result**
 
 RbCUDA is the fastest of all the Ruby libraries. The time taken for matrix multiplication is 
-0.000017s on my machine. The plain C code takes me 0.000013s for this calculation. Hence, we have
-an overhead of 0.000004s making it highly efficient Maths library in Ruby.
+0.000017s on my machine. The plain C code takes me 0.000013s for this calculation.
+
+RbCUDA is 24x faster than ArrayFire for matrix multiplication,
+Most of the speed gain going straight to CUDA is probably from removing an
+interaction layer (and buffers) as well as how the data is organized and fed to the 
+underlying architecture.
+
+Hence, an overhead of 0.000004s over plain C code makes, it highly efficient Maths library in Ruby.
 
 # Timeline
 
