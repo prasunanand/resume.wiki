@@ -82,7 +82,7 @@ Nvidia has been developing a lot of GPU accelerated libraries for linear algebra
 
 **Ruby Ecosystem**
 
-In this project, I would like to take another step to **strengthen the Ruby ecosystem for Scientific software**. The RbCUDA gem that I intend to develop would provide more flexibility and power to a programmers/researchers/scientists to harness and optimize their solutions for GPU computing and run across all CUDA powered hardwares. 
+In this project, I would like to take another step to **strengthen the Ruby ecosystem for Scientific software**. The RbCUDA gem that I intend to develop would provide more flexibility and power to a programmers/researchers/scientists to harness and optimize their solutions for GPU computing and run across all CUDA powered hardwares. RbCUDA interface with ** NMatrix, Numo::Narray and ArrayFire** will make it easily adopted by Rubyists.
 
 The main objective of RbCUDA would be:
 
@@ -124,13 +124,13 @@ create a comprehensive list of blog posts and examples that will help other Ruby
 
 **Practical Usage**
 
-Once `RbCUDA` is ready, it will power [cuDNN Accelerated Frameworks](cuDNN Accelerated Frameworks) written in Ruby.  I will use RbCUDA to add GPU support to BioRuby gems. [Bio::FasterLmmD](https://github.com/prasunanand/bio-faster_lmm_d) would be the first to use `RbCUDA` at its core for GPU acceleration, delivering great performance on all Nvidia Hardware.
+Once `RbCUDA` is ready, it will power [cuDNN Accelerated Frameworks](https://developer.nvidia.com/cudnn) written in Ruby.  I will use RbCUDA to add GPU support to BioRuby gems. [Bio::FasterLmmD](https://github.com/prasunanand/bio-faster_lmm_d) would be the first to use `RbCUDA` at its core for GPU acceleration, delivering great performance on all Nvidia Hardware.
 
 Currently, [Faster-LMM-D](https://github.com/prasunanand/faster_lmm_d) uses ArrayFire-D for GPU support across all GPU devices. It uses cuda_d for GPU support on Nvidia hardware specifically. Faster-LMM-D using cuda_d backend is 1.5 times faster than Faster-LMM-D using `ArrayFire` backend on a Nvidia GTX 750Ti GPU.   
 
-
 RbCUDA is faster than ArrayFire gem( see the benchmarks section). For custom kernels, RbCUDA would be a more favorable option over ArrayFire, as it will provide more control over hardware.
 
+A lot of  Bioinformatics projects prefer Python because they can provide their software as a Web API using django/flask and Scientific Python libraries. With **Rails/Sinatra and NMatrix/ Narray and RbCUDA**, we create a similar stack for researchers to use Ruby for their projects.
 
 # Codebase
 https://github.com/prasunanand/rbcuda
@@ -294,11 +294,10 @@ void initCUDA(char* module_file){
 
 ## Interfaces:
 
-Use NMatrix/NArray for storing CPU side arrays.
+Use NMatrix/ Numo::NArray for storing CPU side arrays.
 The first choice is using NMatrix.
 
-
-From CPU to GPU: Every NMatrix array can be stored on the gpu memory by copying data to the GPU.
+**From CPU to GPU:** Every NMatrix array can be stored on the gpu memory by copying data to the GPU.
 NMatrix#to_dev_ary will return a pointer to the gpu array.
 
 ```ruby
@@ -338,7 +337,7 @@ dev_ptr* rb_nmatrix_to_dev_ary(VALUE nm) {
 }
 
 ```
-From GPU to CPU: Once the computation is done, copy the `Dev_Array`'s `dev_ptr` and store it in a `NMatrix` struct.
+**From GPU to CPU:** Once the computation is done, copy the `Dev_Array`'s `dev_ptr` and store it in a `NMatrix` struct.
 
 ```ruby
 Dev_Array = rb_define_class_under(RbCUDA, "Dev_Array", rb_cObject);
@@ -365,6 +364,7 @@ static VALUE rb_dev_ary_to_nmatrix(VALUE self, VALUE shape) {
   return rb_nmatrix_dense_create(nm::FLOAT64, shape_ary, 2, elements, (int)count);
 }
 ```
+Similarly, I will add interface for `Numo::NArray`.
 
 ## Runtime
 
@@ -504,7 +504,7 @@ I have created a rough example of implementing Arithmetic operations.
 
 `cblasdgeam` can be used for adding two vectors. However, there are no such routines for other elementwise operations.
 
-1. Injecting `.ptx` code into `CUDAContext` and launching a function. Currently, I am getting garbage value when I copy data from GPU to CPU after `launchkernel` operation. I am working on it.
+I am injecting `.ptx` code into `CUDAContext` and launching a function. Currently, I am getting garbage value when I copy data from GPU to CPU after `launchkernel` operation. I am working on it. Its a **work in progress**. When it is ready, it  can be expected as the fastest set of routines for Elementwise operations.
 
 ```ruby
  Arithmetic = rb_define_module_under(RbCUDA, "Arithmetic");
@@ -752,8 +752,8 @@ if I am unable to keep up with other tasks).
 The future work involves working on cuFFT support. Next, we could add support for CUDA Graphics libraries and Image Processing libraries. 
 
 
-# Mentorship
-* I have asked my GSoC mentor Pjotr Prins to mentor me on the project. 
+# Technical Advisor
+I have asked my GSoC mentor Pjotr Prins to advise me on the project. 
 He is associated with BioRuby project and the Director of Genenetwork.
 
 [Website](http://thebird.nl) 
