@@ -16,4 +16,22 @@ The following documentation proposes an end to end solution for processing human
 
 # Technical Description
 
+## Existing VCF parsers
+* Hard calls
+* Genotype probablities
+* Multiple allelic variants
+* QC tools vs Bio-vcf vs Inmemory DMatrix
+* Read parallel 
+
+## IMPUTATION
+
+## Break the file into smaller files
+
+## Read the file from RAM into DMatrix
+
+## Comparing with the existing Apache software
+* Columnar Format with Apache Parquet 
+* Data Serialization with Apache Avro
+* Apache RDD with DMatrix Distributed
+
 # Timeline
