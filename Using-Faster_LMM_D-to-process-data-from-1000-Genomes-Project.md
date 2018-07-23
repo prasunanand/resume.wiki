@@ -16,7 +16,10 @@ The following documentation proposes an end to end solution for processing human
 
 # Technical Description
 
-## Turn Faster_LMM_D into a systemd service
+## Turn Faster_LMM_D into a Interactive service
+Options:
+* Loop the application
+* Build a SystemD service
 
 ## Existing VCF parsers
 * Hard calls
