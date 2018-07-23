@@ -23,7 +23,9 @@ The following documentation proposes an end to end solution for processing human
 * QC tools vs Bio-vcf vs Inmemory DMatrix
 * Read parallel 
 
-## IMPUTATION
+## Reference Genome Data (GRCh38)
+
+## Imputation
 
 ## Break the file into smaller files
 
