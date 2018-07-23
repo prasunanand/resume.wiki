@@ -32,6 +32,9 @@ The following documentation proposes an end to end solution for processing human
 ## Comparing with the existing Apache software
 * Columnar Format with Apache Parquet 
 * Data Serialization with Apache Avro
-* Apache RDD with DMatrix Distributed
+* Apache RDD and Apache Arrow with Persistent in-memory DMatrix Distributed
+
+## Storing the data into a database(disk)
+
 
 # Timeline
