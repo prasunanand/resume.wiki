@@ -1,5 +1,0 @@
-# Background
-
-# Technical Description
-
-# Timeline
